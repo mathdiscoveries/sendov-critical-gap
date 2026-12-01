@@ -1,0 +1,259 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Quantitative Sendov Critical-Gap Bounds: Complex Quartic Lower Bound 31/100, Certified Refutation of the 3/10 Conjecture, and All-Degree Structural Barriers"
+  description: "For n>= 2, let c_n be the largest c such that every complex polynomial of degree n with all zeros in the closed unit disk and a zero a in [0,1] has a critical point within 1-c a(1-a) of a. We prove c_3=1/3 and c_4>= 31/100, so with Miller's boundary expansion c_4 in [31/100,1/3]; the lower bound combines an exact form of Cohn's second inequality with 384 Bernstein certificates. Exact polynomials with Gaussian-rational critical points give c_30<= 7600/26477<3/10, refuting the universal constant 3/10 conjectured in Miller's 2004 preprint. For n>= 3, the two-channel boundary threshold is below 3/(2n) and Borcea's variance bound gives at most 1/n; for n>= 4 and c<1/3, Cohn's inequality excludes the single-cluster configuration near a=1; for n>= 6, a critical point lies within 1-1/2 a(1-a) of a whenever a<= k/(2n) with an integer k>= 1 and 3^k<= n/2. Lean 4 checks 13 of 13 main results and 8 of 8 abstract claims (31 comparator theorems). No human mathematician has yet refereed the proof. See companion page: https://mathdiscoveries.org/results/sendov-critical-gap."
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CV"]
+  msc2020: ["30C15"]
+
+sources:
+  - title: "Quantitative Sendov Critical-Gap Bounds: Complex Quartic Lower Bound 31/100, Certified Refutation of the 3/10 Conjecture, and All-Degree Structural Barriers"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/sendov-critical-gap"
+    type: paper
+    location: "https://mathdiscoveries.org/results/sendov-critical-gap"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion paper. It states and proves in writing the 31 compared statements of this package, covering all 13 of 13 main results and all 8 of 8 abstract claims (among 16 supporting statements, 1 — C27, sc2_single_cluster_eliminates_below_one_third — is named in this comparator, while the other 15 consist of 10 companion-library Lean proofs outside the comparator, 4 written proofs, and 1 companion Python certificate). AI systems generated and checked this formalization. No human mathematician has yet refereed the proof."
+  - title: "On a problem of Ilyeff"
+    authors:
+      - "Z. Rubinstein"
+    id: "https://doi.org/10.2140/pjm.1968.26.159"
+    type: paper
+    location: "https://doi.org/10.2140/pjm.1968.26.159"
+    relationship: independently-proves
+    note: "Pacific J. Math. 26(1) (1968), 159-161. Theorem 1 proves the upper bound d(p, 1) <= 1 (hence r_n(1) <= 1) for polynomials in S_n(1), independently proved in satisfiesSendovGap_one (attainment r_n(1) = 1 is supplied separately in the companion paper by z^n - 1)."
+  - title: "On the zeros of a polynomial and its derivative"
+    authors:
+      - "A. W. Goodman"
+      - "Q. I. Rahman"
+      - "J. S. Ratti"
+    id: "https://doi.org/10.1090/S0002-9939-1969-0239062-6"
+    type: paper
+    location: "https://doi.org/10.1090/S0002-9939-1969-0239062-6"
+    relationship: independently-proves
+    note: "Proc. Amer. Math. Soc. 21(2) (1969), 273-274 (Theorem, pp. 273-274, read in full from AMS PDF). For a polynomial with all zeros in the closed unit disk and a distinguished zero normalized to 1 (equivalently at |z_0| = 1 after rotation, giving |w - z_0/2| <= 1/2), a critical point lies in the closed disk C*(1) = {w : |w - 1/2| <= 1/2}; independently proved as the intermediate step 1 <= ((1 - w_j)^{-1}).re inside SendovGap/Basic.lean:382 (also cited via the 1968 announcement in Meir and Sharma 1969, p. 459)."
+  - title: "On Ilyeff's conjecture"
+    authors:
+      - "A. Meir"
+      - "A. Sharma"
+    id: "https://doi.org/10.2140/pjm.1969.31.459"
+    type: paper
+    location: "https://doi.org/10.2140/pjm.1969.31.459"
+    relationship: independently-proves
+    note: "Pacific J. Math. 31(2) (1969), 459-467 (read in full from MSP PDF). Equation (3.2) on p. 461 establishes the reciprocal-sum identity relating zeros of P and its derivatives; its first-derivative simple-root case is independently proved in SendovGap/Basic.lean:269 (sum_inv_sub_crit_eq_two_mul_sum_inv_sub_root) and invoked in satisfiesSendovGap_one at SendovGap/Basic.lean:363."
+  - title: "Bemerkungen zu einer Vermutung von Ilieff"
+    authors:
+      - "G. Schmeisser"
+    id: "https://doi.org/10.1007/BF01111192"
+    type: paper
+    location: "https://doi.org/10.1007/BF01111192"
+    relationship: independently-proves
+    note: "Math. Z. 111(2) (1969), 121-125 (read in full via GDZ scan). Satz 3 (pp. 124-125) proves Sendov's conjecture for every zero of a polynomial having 0 as a zero, beginning on p. 124 by observing that the zero at 0 itself follows immediately from Gauss-Lucas; satisfiesSendovGap_zero independently proves this specialization directly via gauss_lucas_unit_disk."
+  - title: "On a Conjecture about the Critical Points of a Polynomial"
+    authors:
+      - "B. D. Bojanov"
+      - "Q. I. Rahman"
+      - "J. Szynal"
+    id: "https://doi.org/10.1007/978-3-0348-7376-5_5"
+    type: paper
+    location: "https://doi.org/10.1007/978-3-0348-7376-5_5"
+    relationship: background
+    note: "[to check] — full text unread beyond the free Springer preview pp. 83-84 (which cover only the conjecture statement and Grace's apolarity theorem). In Delay Equations, Approximation and Application, Birkhauser, 1985, pp. 83-93 (distinct from the 1985 Math. Z. journal article). Miller (2004, arXiv:math/0312130, p. 1) attributes the sharp origin bound r_n(0) = n^{-1/(n-1)} (remarked in the companion paper's Introduction; attainment by z^n - z is separate) to this chapter. SendovGap does NOT formalize that sharp bound: satisfiesSendovGap_zero proves only the unit-radius endpoint bound d(p, 0) <= 1 directly via gauss_lucas_unit_disk (matching Schmeisser 1969, p. 124)."
+  - title: "On the zeros of a polynomial and its derivative"
+    authors:
+      - "Q. I. Rahman"
+    id: "https://doi.org/10.2140/pjm.1972.41.525"
+    type: paper
+    location: "https://doi.org/10.2140/pjm.1972.41.525"
+    relationship: independently-proves
+    note: "Pacific J. Math. 41(2) (1972), 525-528. Theorem 2 gives the exact cubic Sendov radius; cubic_sendov_gap_exact independently proves c_3 = 1/3 via a self-contained polar sum-of-squares identity."
+  - title: "The best possible quadratic refinement of Sendov's conjecture"
+    authors:
+      - "M. J. Miller"
+    id: "https://arxiv.org/abs/math/0312130"
+    type: paper
+    location: "https://arxiv.org/abs/math/0312130"
+    relationship: independently-proves
+    note: "arXiv:math/0312130v2 (2004). Theorem 2 proves the cubic lower bound c_3 >= 1/3 independently proved and compared in cubic_sendov_gap_one_third. Conjecture 1 proposes c_n >= 3/10 for all n >= 2, unconditionally refuted by refute_miller_2004_three_tenths via miller_upper_n25 and miller_upper_n30."
+  - title: "A quadratic approximation to the Sendov radius near the unit circle"
+    authors:
+      - "M. J. Miller"
+    id: "https://doi.org/10.1090/S0002-9947-04-03766-3"
+    type: paper
+    location: "https://doi.org/10.1090/S0002-9947-04-03766-3"
+    relationship: independently-proves
+    note: "Trans. Amer. Math. Soc. 357(3) (2005), 851-873 (arXiv:math/0310004v1). Theorem 1 and the Section 2 boundary expansion imply c_4 <= 1/3 and c_5 <= 3/10 < 1/3; the finite degree-5 witness in miller_upper_n5 and refute_universal_one_third independently proves c_5 < 1/3 without formalizing Miller's asymptotic expansion or c_5 <= 3/10."
+  - title: "Seeking a quadratic refinement of Sendov's conjecture"
+    authors:
+      - "M. J. Miller"
+    id: "https://doi.org/10.1016/j.jmaa.2026.131257"
+    type: paper
+    location: "https://doi.org/10.1016/j.jmaa.2026.131257"
+    relationship: independently-proves
+    note: "J. Math. Anal. Appl. 568(1) (2027), 131257 (arXiv:2506.12951v2). Theorem 3 proves c_3 = 1/3 via Rahman's cubic radius (independently reproved in cubic_sendov_gap_exact); also states Conjecture 1, real-quartic Theorem 5, Conjecture 9 (c_4 = 1/3), and uncertified numerical examples below 3/10."
+  - title: "A digestion of the proof of Sendov's conjecture"
+    authors:
+      - "Terence Tao"
+    id: "https://terrytao.wordpress.com/2026/08/12/a-digestion-of-the-proof-of-sendovs-conjecture/"
+    type: web discussion
+    location: "https://terrytao.wordpress.com/2026/08/12/a-digestion-of-the-proof-of-sendovs-conjecture/"
+    relationship: adapts
+    note: "What's new blog post (12 August 2026; companion Lean repository https://github.com/teorth/sendov). In Proposition 10, Tao attributes the raw polar inequality (16) to Mazur (5.1) and identifies (17)-(18) as his own subsequent simplifications; in Proposition 11, Tao attributes the raw origin inequality (19) to Mazur Section 6. Maclaurin and Cauchy-Schwarz enter the proof of (19). Tao obtains (20) from (19) and (18), and (21) from (19). The companion paper and SendovGap adapt the polar inequality from radius 1 to general R > 0 (polar_channel_P_R) and the origin inequality to 0 < a < R <= 1 (origin_channel_exact)."
+  - title: "A Computer-Assisted Proof of Sendov's Conjecture"
+    authors:
+      - "Lech Mazur"
+    id: "https://www.proofatlas.ai/papers/sendov-conjecture/SENDOV_CONJECTURE_PROOF_AUGUST_5_2026.pdf"
+    type: other
+    location: "https://www.proofatlas.ai/papers/sendov-conjecture/SENDOV_CONJECTURE_PROOF_AUGUST_5_2026.pdf"
+    relationship: adapts
+    note: "ProofAtlas manuscript PDF (5 August 2026; self-hosted without a DOI or arXiv identifier, hence typed other). Section 5 (eq. 5.1) establishes the polar forcing inequality and Section 6 (eqs. 6.1-6.4) establishes the defect-error origin inequality at radius R = 1. The companion paper and SendovGap adapt the polar inequality to general R > 0 and the origin inequality to 0 < a < R <= 1."
+  - title: "Über die Anzahl der Wurzeln einer algebraischen Gleichung in einem Kreise"
+    authors:
+      - "A. Cohn"
+    id: "https://doi.org/10.1007/BF01215894"
+    type: paper
+    location: "https://doi.org/10.1007/BF01215894"
+    relationship: independently-proves
+    note: "Math. Z. 14 (1922), 110-148 (complete 39-page article read via Zenodo record 1822597). Chapter I Section 1 ('Die Regel', p. 112) and Section 2 ('Beweise', pp. 114-116) state and prove via Rouche's theorem the unit-disk degree-reduction step formalized in schurCohn_step_open_disk; applying Case I twice yields the second inequality independently proved directly in cohn_SC2_general and used in the quartic lower bound and single-cluster barrier."
+  - title: "Über Potenzreihen, die im Innern des Einheitskreises beschränkt sind"
+    authors:
+      - "J. Schur"
+    id: "https://doi.org/10.1515/crll.1918.148.122"
+    type: paper
+    location: "https://doi.org/10.1515/crll.1918.148.122"
+    relationship: adapts
+    note: "J. Reine Angew. Math. 148 (1918), 122-145 (Part II; byline J. Schur / Issai Schur). Section 13, Satz XVII (pp. 134-137) proves the Hermitian-form and determinant criterion for all roots of a polynomial to lie strictly inside the unit disk, adapted in the exact Schur-Cohn witness certificates of SendovGap."
+  - title: "Über Potenzreihen, die im Innern des Einheitskreises beschränkt sind"
+    authors:
+      - "J. Schur"
+    id: "https://doi.org/10.1515/crll.1917.147.205"
+    type: paper
+    location: "https://doi.org/10.1515/crll.1917.147.205"
+    relationship: background
+    note: "J. Reine Angew. Math. 147 (1917), 205-232 (Part I; byline J. Schur / Issai Schur). Algorithmic precursor introducing the continued-fraction-like Schur algorithm and parameterization underlying Part II Section 13."
+  - title: "Sylvester's identity and multistep integer-preserving Gaussian elimination"
+    authors:
+      - "E. H. Bareiss"
+    id: "https://doi.org/10.1090/S0025-5718-1968-0226829-0"
+    type: paper
+    location: "https://doi.org/10.1090/S0025-5718-1968-0226829-0"
+    relationship: background
+    note: "Math. Comp. 22(103) (1968), 565-578. Credited solely for the fraction-free (integer-preserving) scaling technique used when certifying the exact Gaussian-integer Schur-Cohn witness polynomials; primary full text unavailable to scripts."
+  - title: "Mathlib/Analysis/Complex/Polynomial/GaussLucas.lean"
+    authors:
+      - "Yury Kudryashov"
+    id: "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Complex/Polynomial/GaussLucas.lean"
+    type: other
+    location: "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Complex/Polynomial/GaussLucas.lean"
+    relationship: adapts
+    note: "Pinned Mathlib4 module (commit 56a005855ea17e0b0958f73ec801ae140b0a1679). SendovGap.gauss_lucas_unit_disk directly applies Polynomial.rootSet_derivative_subset_convexHull_rootSet, specializing it via the fact that the convex hull of roots in the closed unit disk lies in that disk."
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Complex/Polynomial/GaussLucas.lean"
+    relationship: builds-on
+    note: "Pinned Mathlib4 Gauss-Lucas formalization (Yury Kudryashov). SendovGap.gauss_lucas_unit_disk directly applies Polynomial.rootSet_derivative_subset_convexHull_rootSet and specializes it to the closed unit disk."
+
+status:
+  scope: "Lean 4 + Mathlib formalization across 417 audited public declarations in SendovGap (zero sorry, zero native_decide, standard axioms only). The 31 comparator theorems cover all 13 of 13 main results and all 8 of 8 abstract claims of the companion paper; among the 16 supporting statements, 1 (C27, sc2_single_cluster_eliminates_below_one_third) is named in this comparator, while the other 15 consist of 10 companion-library Lean proofs outside the comparator, 4 written proofs, and 1 companion Python certificate."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems for mathematical discovery and Lean 4 formalization."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "AI systems generated and checked this formalization. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None on the 31 compared theorems (which cover all 13 of 13 main results, all 8 of 8 abstract claims, and 1 of 16 supporting statements); among the remaining 15 supporting statements, 10 are proved in SendovGap outside the comparator, 4 have written proofs, and 1 rests on a companion Python certificate."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated review)"
+  notes: "Locally verified via SendovGap/Verify.lean (417/417 public declarations, zero sorry, zero native_decide, standard axioms only). Palomar submission and independent mechanical verification report are pending for this commit. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "SendovGap"
+  theorems:
+    - name: "gauss_lucas_unit_disk"
+      informal: "Every critical point of a nonconstant complex polynomial with all roots in the closed unit disk also lies in the closed unit disk (for p in S_n(a), n >= 2)."
+    - name: "satisfiesSendovGap_zero"
+      informal: "Endpoint a = 0: for every n >= 2 and every p in S_n(0), p has a critical point within distance 1 of 0."
+    - name: "satisfiesSendovGap_one"
+      informal: "Endpoint a = 1: for every n >= 2 and every p in S_n(1), p has a critical point within distance 1 of 1."
+    - name: "cubic_sendov_gap_one_third"
+      informal: "Complex cubic lower bound: c_3 >= 1/3."
+    - name: "cubic_sendov_gap_le_one_third"
+      informal: "Complex cubic sharpness upper bound: c_3 <= 1/3."
+    - name: "cubic_sendov_gap_exact"
+      informal: "Exact complex cubic critical-gap constant: c_3 = 1/3."
+    - name: "quartic_sendov_gap_one_sixth"
+      informal: "Computer-free complex quartic SOS lower bound: c_4 >= 1/6."
+    - name: "quartic_sendov_gap_31_100"
+      informal: "Unconditional complex quartic lower bound: c_4 >= 31/100."
+    - name: "miller_upper_n4"
+      informal: "Certified upper bound c_4 <= 3077500/8630697."
+    - name: "miller_upper_n5"
+      informal: "Certified upper bound c_5 <= 318000/999799 < 1/3."
+    - name: "miller_upper_n6"
+      informal: "Certified upper bound c_6 <= 96250/262461."
+    - name: "miller_upper_n8"
+      informal: "Certified upper bound c_8 <= 213125/621072."
+    - name: "miller_upper_n11"
+      informal: "Certified upper bound c_11 <= 1056975/3253639."
+    - name: "miller_upper_n12"
+      informal: "Certified upper bound c_12 <= 690425/2092479."
+    - name: "miller_upper_n15"
+      informal: "Certified upper bound c_15 <= 7150/22899."
+    - name: "miller_upper_n20"
+      informal: "Certified upper bound c_20 <= 835000/2749359."
+    - name: "miller_upper_n25"
+      informal: "Certified upper bound c_25 <= 27086/92391 < 3/10."
+    - name: "miller_upper_n30"
+      informal: "Certified upper bound c_30 <= 7600/26477 < 3/10."
+    - name: "miller_nonconj_qi_n12"
+      informal: "Certified non-conjugate nonreal Q[i] witness at n = 12 yielding c_12 <= 16496/43395."
+    - name: "refute_universal_one_third"
+      informal: "Unconditional refutation of universal c_n >= 1/3."
+    - name: "refute_miller_2004_three_tenths"
+      informal: "Unconditional refutation of Miller's (2004) conjecture c_n >= 3/10."
+    - name: "quartic_two_sided_sandwich"
+      informal: "Unconditional two-sided quartic sandwich 31/100 <= c_4 <= 3077500/8630697."
+    - name: "unconditional_separation_c30_lt_3_10_lt_31_100_le_c4"
+      informal: "Combined unconditional separation c_30 <= 7600/26477 < 27086/92391 < 3/10 < 31/100 <= c_4."
+    - name: "center_window_inv_n"
+      informal: "Doubled all-degree center window [0, 1/n] at c = 1/2 for all n >= 2 and p in S_n(a)."
+    - name: "center_window_log"
+      informal: "Logarithmic all-degree center window [0, k/(2n)] at c = 1/2 for all n >= 6, integers k >= 1 with 2 * 3^k <= n, and p in S_n(a)."
+    - name: "center_window_nat_log"
+      informal: "Concrete Nat.log 3 (n/2) center window [0, floor(log_3(n/2))/(2n)] at c = 1/2 for all n >= 6 and p in S_n(a)."
+    - name: "twoChannelBdryThreshold_lt_three_over_two_n"
+      informal: "Exact two-channel (polar + origin) boundary threshold satisfies c_n^{2ch,bdry} < 3/(2n) for all n >= 3."
+    - name: "polar_strictly_implies_gt_xtGL"
+      informal: "Strict dominance of the polar channel over scalar Gauss-Lucas: for every integer m >= 1, 0 < a < 1, R > 0, xt_GL(a, R) >= -1, and xt >= -1 satisfying 1 <= integral_0^1 P_R(t, xt)^{m/2} dt, we have xt_GL(a, R) < xt."
+    - name: "sc2SingleClusterMargin_tendsto_slope"
+      informal: "Exact right-derivative slope (3c - 1)n of Cohn's SC2 single-cluster margin as eps -> 0+ for all n >= 4 and c < 1/2."
+    - name: "sc2_single_cluster_eliminates_below_one_third"
+      informal: "For all n >= 4 and c < 1/3, Cohn's SC2 inequality eliminates the single-cluster boundary polynomial near a = 1 from S_n(1 - eps)."
+    - name: "borcea_two_variance_cannot_exceed_inv_n"
+      informal: "Exact 1/n boundary cap of Borcea's 2-variance method: for all n >= 3 and c > 1/n, there exists a in (0, 1) where the explicit unit-circle family borceaCapRoots n a has 1 - c a(1-a) < sigma_2."

@@ -1,0 +1,95 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Quantitative Sendov Critical-Gap Bounds: Complex Quartic Lower Bound 31/100, Certified Refutation of the 3/10 Conjecture, and All-Degree Structural Barriers",
+  "description": "For n>= 2, let c_n be the largest c such that every complex polynomial of degree n with all zeros in the closed unit disk and a zero a in [0,1] has a critical point within 1-c a(1-a) of a. We prove c_3=1/3 and c_4>= 31/100, so with Miller's boundary expansion c_4 in [31/100,1/3]; the lower bound combines an exact form of Cohn's second inequality with 384 Bernstein certificates. Exact polynomials with Gaussian-rational critical points give c_30<= 7600/26477<3/10, refuting the universal constant 3/10 conjectured in Miller's 2004 preprint. For n>= 3, the two-channel boundary threshold is below 3/(2n) and Borcea's variance bound gives at most 1/n; for n>= 4 and c<1/3, Cohn's inequality excludes the single-cluster configuration near a=1; for n>= 6, a critical point lies within 1-1/2 a(1-a) of a whenever a<= k/(2n) with an integer k>= 1 and 3^k<= n/2. Lean 4 checks 13 of 13 main results and 8 of 8 abstract claims (31 comparator theorems). No human mathematician has yet refereed the proof. See companion page: https://mathdiscoveries.org/results/sendov-critical-gap",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "complex analysis",
+    "Sendov conjecture",
+    "Schur-Cohn stability"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/sendov-critical-gap",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.2140/pjm.1968.26.159",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1090/S0002-9939-1969-0239062-6",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.2140/pjm.1969.31.459",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/BF01111192",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/978-3-0348-7376-5_5",
+      "relation": "references",
+      "resource_type": "publication-section"
+    },
+    {
+      "identifier": "https://doi.org/10.2140/pjm.1972.41.525",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/math/0312130",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1090/S0002-9947-04-03766-3",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.jmaa.2026.131257",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/BF01215894",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1515/crll.1918.148.122",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1515/crll.1917.147.205",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1090/S0025-5718-1968-0226829-0",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "AI systems generated and checked this formalization. All 13 of 13 main results and all 8 of 8 abstract claims of the companion paper are restated among the 31 comparator theorems; among the 16 supporting statements, 1 is named in this comparator, while the other 15 consist of 10 companion-library Lean proofs outside the comparator, 4 written proofs, and 1 companion Python certificate. All 417 audited public declarations in SendovGap are kernel-checked (zero sorry, zero native_decide, standard axioms only). No human mathematician has yet refereed the proof."
+}

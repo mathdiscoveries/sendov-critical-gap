@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "target": "SendovGap",
+  "verify_file": "SendovGap/Verify.lean",
+  "source_files": 8,
+  "declarations_verified": 417,
+  "allow_native_decide": false,
+  "axioms_stdout_sha256": "253fbf356788b0f14404863d70721793e2768738e99d37c6edb4b12bb2cf3452",
+  "comparator_theorems": 31,
+  "lake_comparator": "PASS",
+  "inputs_sha256": {
+    "SendovGap.lean": "757482e41ed5a5dae1ddfc0cda14e2c7851871f3759b8e9ca1ce0091f371b3d8",
+    "SendovGap/Basic.lean": "3fb375fe1ed1b4a218fbc150b7347cc2485a7a70a3b4fdb542e5fbd9cb1b06f4",
+    "SendovGap/BoundaryAndWindows.lean": "a929a4ba3079762d9ba1cd962af87330b9f10dc7c4655741a98b1511f58a2265",
+    "SendovGap/CubicAndQuartic.lean": "5525dd5a77388190a4e9f5d13c21384ef88ee6293fb156b6dbe109f04627821f",
+    "SendovGap/MillerCert.lean": "011a1a90821173e48c369f8cbaae16a61ac9616d08e1a81d6535804f1e420fa0",
+    "SendovGap/MillerRefutation.lean": "3dc9ff272cee07010013205b234fbb26771d31247d709f9b0006f24c995748be",
+    "SendovGap/QuarticCert.lean": "64b5115b5d6d5bdf757f6add2f10f04e2d1ddefada5cb2d337d86d8d97447cfc",
+    "SendovGap/Verify.lean": "4f7bee5c25e4a31e1816197e9becf820bc7bda1c3ec6a46526374421541278d8",
+    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "palomar_head": "c663f22349f88ecb0f92345623b3871cc117c13a"
+}

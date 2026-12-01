@@ -1,0 +1,43 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SendovGap.gauss_lucas_unit_disk",
+    "SendovGap.satisfiesSendovGap_zero",
+    "SendovGap.satisfiesSendovGap_one",
+    "SendovGap.cubic_sendov_gap_one_third",
+    "SendovGap.cubic_sendov_gap_le_one_third",
+    "SendovGap.cubic_sendov_gap_exact",
+    "SendovGap.quartic_sendov_gap_one_sixth",
+    "SendovGap.quartic_sendov_gap_31_100",
+    "SendovGap.miller_upper_n4",
+    "SendovGap.miller_upper_n5",
+    "SendovGap.miller_upper_n6",
+    "SendovGap.miller_upper_n8",
+    "SendovGap.miller_upper_n11",
+    "SendovGap.miller_upper_n12",
+    "SendovGap.miller_upper_n15",
+    "SendovGap.miller_upper_n20",
+    "SendovGap.miller_upper_n25",
+    "SendovGap.miller_upper_n30",
+    "SendovGap.miller_nonconj_qi_n12",
+    "SendovGap.refute_universal_one_third",
+    "SendovGap.refute_miller_2004_three_tenths",
+    "SendovGap.quartic_two_sided_sandwich",
+    "SendovGap.unconditional_separation_c30_lt_3_10_lt_31_100_le_c4",
+    "SendovGap.center_window_inv_n",
+    "SendovGap.center_window_log",
+    "SendovGap.center_window_nat_log",
+    "SendovGap.twoChannelBdryThreshold_lt_three_over_two_n",
+    "SendovGap.polar_strictly_implies_gt_xtGL",
+    "SendovGap.sc2SingleClusterMargin_tendsto_slope",
+    "SendovGap.sc2_single_cluster_eliminates_below_one_third",
+    "SendovGap.borcea_two_variance_cannot_exceed_inv_n"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

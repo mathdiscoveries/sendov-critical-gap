@@ -1,0 +1,1370 @@
+SendovGap.HasUnitDiskRoots : Polynomial ℂ → ℕ → ℝ → Prop
+'SendovGap.HasUnitDiskRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SatisfiesSendovGap : Polynomial ℂ → ℝ → ℝ → Prop
+'SendovGap.SatisfiesSendovGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.IsValidSendovGapConst : ℕ → ℝ → Prop
+'SendovGap.IsValidSendovGapConst' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.polarQuad : ℝ → ℝ → ℝ → ℝ → ℝ
+'SendovGap.polarQuad' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.originQuad : ℝ → ℝ → ℝ → ℝ → ℝ
+'SendovGap.originQuad' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.originA : ℕ → ℝ → ℝ
+'SendovGap.originA' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.originB : ℕ → ℝ → ℝ → ℝ
+'SendovGap.originB' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.originK : ℕ → ℝ → ℝ → ℝ → ℝ
+'SendovGap.originK' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.list_prod_map_eq_fin_prod : ∀ {α : Type u_1} {β : Type u_2} [inst : CommMonoid β] (l : List α) (f : α → β),
+  (List.map f l).prod = ∏ i, f (l.get i)
+'SendovGap.list_prod_map_eq_fin_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.list_sum_map_range : ∀ {β : Type u_1} [inst : AddCommMonoid β] (n : ℕ) (f : ℕ → β),
+  (List.map f (List.range n)).sum = ∑ i ∈ Finset.range n, f i
+'SendovGap.list_sum_map_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.gauss_lucas_unit_disk : ∀ {p : Polynomial ℂ} {n : ℕ} {a : ℝ},
+  SendovGap.HasUnitDiskRoots p n a → ∀ {w : ℂ}, (Polynomial.derivative p).IsRoot w → ‖w‖ ≤ 1
+'SendovGap.gauss_lucas_unit_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.exists_fin_factorization : ∀ (q : Polynomial ℂ),
+  q ≠ 0 →
+    ∃ r,
+      q = Polynomial.C q.leadingCoeff * ∏ j, (Polynomial.X - Polynomial.C (r j)) ∧
+        ∀ (j : Fin q.natDegree), q.IsRoot (r j)
+'SendovGap.exists_fin_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.exists_roots_and_crit_tuples : ∀ {p : Polynomial ℂ} {m : ℕ} {a : ℝ},
+  1 ≤ m →
+    SendovGap.HasUnitDiskRoots p (m + 1) a →
+      ∃ z w,
+        p = (Polynomial.X - Polynomial.C ↑a) * ∏ k, (Polynomial.X - Polynomial.C (z k)) ∧
+          Polynomial.derivative p = Polynomial.C ↑(m + 1) * ∏ j, (Polynomial.X - Polynomial.C (w j)) ∧
+            (∀ (k : Fin m), ‖z k‖ ≤ 1) ∧
+              (∀ (j : Fin m), ‖w j‖ ≤ 1) ∧
+                Polynomial.eval (↑a) (Polynomial.derivative p) = ∏ k, (↑a - z k) ∧
+                  ∏ k, (↑a - z k) = ↑(m + 1) * ∏ j, (↑a - w j)
+'SendovGap.exists_roots_and_crit_tuples' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.derivative_prod_X_sub_C : ∀ {R : Type u_1} [inst : CommRing R] {ι : Type u_2} [inst_1 : DecidableEq ι]
+  (s : Finset ι) (r : ι → R),
+  Polynomial.derivative (∏ i ∈ s, (Polynomial.X - Polynomial.C (r i))) =
+    ∑ i ∈ s, ∏ j ∈ s.erase i, (Polynomial.X - Polynomial.C (r j))
+'SendovGap.derivative_prod_X_sub_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.coeff_prod_X_sub_C_pred : ∀ {R : Type u_1} [inst : CommRing R] [Nontrivial R] {ι : Type u_2} [DecidableEq ι]
+  (s : Finset ι) (r : ι → R),
+  1 ≤ s.card → (∏ i ∈ s, (Polynomial.X - Polynomial.C (r i))).coeff (s.card - 1) = -∑ i ∈ s, r i
+'SendovGap.coeff_prod_X_sub_C_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.sum_inv_sub_crit_eq_two_mul_sum_inv_sub_root : ∀ {p : Polynomial ℂ} {m : ℕ} {a : ℂ} {z w : Fin m → ℂ},
+  ↑(m + 1) ≠ 0 →
+    p = (Polynomial.X - Polynomial.C a) * ∏ k, (Polynomial.X - Polynomial.C (z k)) →
+      Polynomial.derivative p = Polynomial.C ↑(m + 1) * ∏ j, (Polynomial.X - Polynomial.C (w j)) →
+        Polynomial.eval a (Polynomial.derivative p) ≠ 0 → ∑ j, (a - w j)⁻¹ = 2 * ∑ k, (a - z k)⁻¹
+'SendovGap.sum_inv_sub_crit_eq_two_mul_sum_inv_sub_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.satisfiesSendovGap_zero : ∀ {p : Polynomial ℂ} {n : ℕ},
+  SendovGap.HasUnitDiskRoots p n 0 → SendovGap.SatisfiesSendovGap p 0 1
+'SendovGap.satisfiesSendovGap_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.half_le_re_inv_one_sub : ∀ {z : ℂ}, ‖z‖ ≤ 1 → z ≠ 1 → 1 / 2 ≤ (1 - z)⁻¹.re
+'SendovGap.half_le_re_inv_one_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.satisfiesSendovGap_one : ∀ {p : Polynomial ℂ} {n : ℕ},
+  SendovGap.HasUnitDiskRoots p n 1 → SendovGap.SatisfiesSendovGap p 1 1
+'SendovGap.satisfiesSendovGap_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.real_unit_disk_defect : ∀ {ι : Type u_1} [inst : DecidableEq ι] (s : Finset ι) (r : ι → ℝ),
+  (∀ i ∈ s, 0 ≤ r i) → (∀ i ∈ s, r i ≤ 1) → ∑ i ∈ s, (∏ j ∈ s.erase i, r j) * (1 - r i ^ 2) ≤ 1 - ∏ i ∈ s, r i ^ 2
+'SendovGap.real_unit_disk_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.cohn_SC2_general : ∀ {m : ℕ} (z : Fin m → ℂ),
+  (∀ (j : Fin m), ‖z j‖ ≤ 1) →
+    ‖∑ j, ∏ k ∈ Finset.univ.erase j, z k - (starRingEnd ℂ) (∑ j, z j) * ∏ j, z j‖ ≤ 1 - ‖∏ j, z j‖ ^ 2
+'SendovGap.cohn_SC2_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.polarQuad_ge_sq : ∀ {a R xt t : ℝ},
+  0 < R → 0 ≤ a → a ≤ 1 → 0 ≤ t → -1 ≤ xt → (a - (1 - a ^ 2) / R * t) ^ 2 ≤ SendovGap.polarQuad a R xt t
+'SendovGap.polarQuad_ge_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.polarQuad_nonneg : ∀ {a R xt t : ℝ},
+  0 < R → 0 ≤ a → a ≤ 1 → 0 ≤ t → -1 ≤ xt → 0 ≤ SendovGap.polarQuad a R xt t
+'SendovGap.polarQuad_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.polarQuad_mono_x : ∀ {a R x₁ x₂ t : ℝ},
+  0 < R → 0 ≤ a → a ≤ 1 → 0 ≤ t → x₁ ≤ x₂ → SendovGap.polarQuad a R x₁ t ≤ SendovGap.polarQuad a R x₂ t
+'SendovGap.polarQuad_mono_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.originQuad_ge_sq : ∀ {a R xt t : ℝ},
+  0 < R → 0 ≤ a → 0 ≤ t → xt ≤ 1 → (1 - a / R * t) ^ 2 ≤ SendovGap.originQuad a R xt t
+'SendovGap.originQuad_ge_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.integral_eval_derivative_line : ∀ (p : Polynomial ℂ) (c₀ c₁ : ℂ),
+  ∫ (t : ℝ) in 0..1, Polynomial.eval (c₀ + c₁ * ↑t) (Polynomial.derivative p) * c₁ =
+    Polynomial.eval (c₀ + c₁) p - Polynomial.eval c₀ p
+'SendovGap.integral_eval_derivative_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.polar_channel_complex_identity : ∀ {p : Polynomial ℂ} {m : ℕ} {a R : ℝ} {z w : Fin m → ℂ},
+  0 < a →
+    a < 1 →
+      0 < R →
+        p = (Polynomial.X - Polynomial.C ↑a) * ∏ k, (Polynomial.X - Polynomial.C (z k)) →
+          Polynomial.derivative p = Polynomial.C ↑(m + 1) * ∏ j, (Polynomial.X - Polynomial.C (w j)) →
+            (∀ (j : Fin m), ↑a - w j ≠ 0) →
+              have qt := fun j => ↑R / (↑a - w j);
+              have s₁ := (1 - a ^ 2) / R;
+              ∏ k, (1 - ↑a * z k) / (↑a - z k) = ∫ (t : ℝ) in 0..1, ∏ j, (↑a + ↑(s₁ * t) * qt j)
+'SendovGap.polar_channel_complex_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.polar_channel_P_R : ∀ {p : Polynomial ℂ} {m : ℕ} {a R : ℝ} {z w : Fin m → ℂ},
+  1 ≤ m →
+    0 < a →
+      a < 1 →
+        0 < R →
+          p = (Polynomial.X - Polynomial.C ↑a) * ∏ k, (Polynomial.X - Polynomial.C (z k)) →
+            Polynomial.derivative p = Polynomial.C ↑(m + 1) * ∏ j, (Polynomial.X - Polynomial.C (w j)) →
+              (∀ (k : Fin m), ‖z k‖ ≤ 1) →
+                (∀ (j : Fin m), R ≤ ‖w j - ↑a‖) →
+                  have qt := fun j => ↑R / (↑a - w j);
+                  have xt := 1 / ↑m * ∑ j, (qt j).re;
+                  1 ≤ ∫ (t : ℝ) in 0..1, SendovGap.polarQuad a R xt t ^ (↑m / 2)
+'SendovGap.polar_channel_P_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.polar_channel_scalar_bound : ∀ {p : Polynomial ℂ} {m : ℕ} {a R : ℝ} {z w : Fin m → ℂ},
+  1 ≤ m →
+    0 < a →
+      a < 1 →
+        0 < R →
+          p = (Polynomial.X - Polynomial.C ↑a) * ∏ k, (Polynomial.X - Polynomial.C (z k)) →
+            Polynomial.derivative p = Polynomial.C ↑(m + 1) * ∏ j, (Polynomial.X - Polynomial.C (w j)) →
+              (∀ (k : Fin m), ‖z k‖ ≤ 1) →
+                (∀ (j : Fin m), R ≤ ‖w j - ↑a‖) →
+                  ↑(m + 1) * R ^ m * (1 - a ^ 2) ≤ (a * R + (1 - a ^ 2)) ^ (m + 1) - (a * R) ^ (m + 1)
+'SendovGap.polar_channel_scalar_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.maclaurin_m_sub_one_le : ∀ {m : ℕ},
+  2 ≤ m →
+    ∀ (b : Fin m → ℝ),
+      (∀ (j : Fin m), 0 ≤ b j) → (∑ j, ∏ k ∈ Finset.univ.erase j, b k) / ↑m ≤ ((∑ j, b j) / ↑m) ^ (m - 1)
+'SendovGap.maclaurin_m_sub_one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.origin_channel_tangent_elim : ∀ {A B xt yt P cJ : ℝ},
+  xt ^ 2 + yt ^ 2 ≤ 1 →
+    0 ≤ P →
+      P ≤ 1 →
+        0 ≤ A →
+          0 ≤ B →
+            0 < A - B →
+              0 ≤ cJ →
+                2 * cJ ≤ A - B →
+                  P * √((A - B * xt) ^ 2 + (B * yt) ^ 2) + cJ * (1 - P ^ 2) ≤ A - B + A * B * (1 - xt) / (A - B)
+'SendovGap.origin_channel_tangent_elim' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.origin_F_hasDerivAt : ∀ {m : ℕ} (c : ℂ) (q : Fin m → ℂ) (t : ℝ),
+  HasDerivAt (fun s => ∏ j, (1 - c * ↑s * q j))
+    ((-c * ∑ j, q j) * ∏ j, (1 - c * ↑t * q j) -
+      c ^ 2 * ↑t * ∑ j, q j ^ 2 * ∏ k ∈ Finset.univ.erase j, (1 - c * ↑t * q k))
+    t
+'SendovGap.origin_F_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.origin_channel_exact : ∀ {p : Polynomial ℂ} {m : ℕ} {a R : ℝ} {z w : Fin m → ℂ},
+  2 ≤ m →
+    0 < a →
+      a < R →
+        R ≤ 1 →
+          p = (Polynomial.X - Polynomial.C ↑a) * ∏ k, (Polynomial.X - Polynomial.C (z k)) →
+            Polynomial.derivative p = Polynomial.C ↑(m + 1) * ∏ j, (Polynomial.X - Polynomial.C (w j)) →
+              (∀ (k : Fin m), ‖z k‖ ≤ 1) →
+                (∀ (j : Fin m), R ≤ ‖w j - ↑a‖) →
+                  have qt := fun j => ↑R / (↑a - w j);
+                  have mu := ↑(1 / ↑m) * ∑ j, qt j;
+                  have xt := mu.re;
+                  have Jt := (∏ j, qt j) * ∏ k, z k;
+                  have WR := ↑(SendovGap.originA (m + 1) a) - ↑(SendovGap.originB (m + 1) a R) * mu;
+                  ↑(m + 1) * R ^ m ≤
+                    ‖Jt‖ * ‖WR‖ + a * ↑(m + 1) / ↑m * (1 - ‖Jt‖ ^ 2) +
+                      ↑(m + 1) * ↑m * R ^ m * (a / R) ^ 2 *
+                        ∫ (t : ℝ) in 0..1, t * SendovGap.originQuad a R xt t ^ (↑(m - 1) / 2)
+'SendovGap.origin_channel_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.rootCentroid : {n : ℕ} → (Fin n → ℂ) → ℂ
+'SendovGap.rootCentroid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.rootTwoVarianceSq : {n : ℕ} → (Fin n → ℂ) → ℝ
+'SendovGap.rootTwoVarianceSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.rootTwoVarianceSq_le : ∀ {n : ℕ},
+  1 ≤ n →
+    ∀ (z : Fin n → ℂ) {a : ℝ},
+      0 ≤ a →
+        (∀ (k : Fin n), ‖z k‖ ≤ 1) → ∀ (i₀ : Fin n), z i₀ = ↑a → SendovGap.rootTwoVarianceSq z ≤ 1 - (1 - a ^ 2) / ↑n
+'SendovGap.rootTwoVarianceSq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.borcea_algebraic_identity : ∀ (n : ℕ),
+  1 ≤ n → ∀ (a : ℝ), (1 - a * (1 - a) / ↑n) ^ 2 - (1 - (1 - a ^ 2) / ↑n) = (1 - a) ^ 2 * (↑n + a ^ 2) / ↑n ^ 2
+'SendovGap.borcea_algebraic_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.borcea_two_variance_implies_inv_n : ∀ (n : ℕ),
+  2 ≤ n →
+    (∀ (p : Polynomial ℂ) (a : ℝ),
+        SendovGap.HasUnitDiskRoots p n a →
+          ∀ (z : Fin n → ℂ),
+            p = ∏ k, (Polynomial.X - Polynomial.C (z k)) →
+              ∃ ζ, (Polynomial.derivative p).IsRoot ζ ∧ ‖ζ - ↑a‖ ^ 2 ≤ SendovGap.rootTwoVarianceSq z) →
+      SendovGap.IsValidSendovGapConst n (1 / ↑n)
+'SendovGap.borcea_two_variance_implies_inv_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.qPolyEval : List ℚ → ℝ → ℝ
+'SendovGap.qPolyEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.bernsteinCoeffs01 : List ℚ → List ℚ
+'SendovGap.bernsteinCoeffs01' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.qPolyEval_eq_sum : ∀ (p : List ℚ) (x : ℝ),
+  SendovGap.qPolyEval p x = ∑ k ∈ Finset.range p.length, ↑(p.getD k 0) * x ^ k
+'SendovGap.qPolyEval_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.choose_bernstein_id : ∀ {d j k : ℕ},
+  k ≤ j → j ≤ d → d.choose j * j.choose k = d.choose k * (d - k).choose (j - k)
+'SendovGap.choose_bernstein_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.qPolyEval_eq_bernstein_sum : ∀ (p : List ℚ) (u : ℝ),
+  SendovGap.qPolyEval p u =
+    ∑ j ∈ Finset.range p.length,
+      ↑((SendovGap.bernsteinCoeffs01 p).getD j 0) * ↑((p.length - 1).choose j) * u ^ j * (1 - u) ^ (p.length - 1 - j)
+'SendovGap.qPolyEval_eq_bernstein_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.list_getD_mem : ∀ {α : Type u_1} (l : List α) (j : ℕ) (d : α), j < l.length → l.getD j d ∈ l
+'SendovGap.list_getD_mem' depends on axioms: [propext]
+SendovGap.bernstein_nonneg_of_coeffs_nonneg : ∀ (p : List ℚ),
+  (∀ c ∈ SendovGap.bernsteinCoeffs01 p, 0 ≤ c) → ∀ {u : ℝ}, 0 ≤ u → u ≤ 1 → 0 ≤ SendovGap.qPolyEval p u
+'SendovGap.bernstein_nonneg_of_coeffs_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zPolyEval : List ℤ → ℝ → ℝ
+'SendovGap.zPolyEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zPolyAdd : List ℤ → List ℤ → List ℤ
+'SendovGap.zPolyAdd' does not depend on any axioms
+SendovGap.zPolyScale : ℤ → List ℤ → List ℤ
+'SendovGap.zPolyScale' does not depend on any axioms
+SendovGap.zPolySub : List ℤ → List ℤ → List ℤ
+'SendovGap.zPolySub' does not depend on any axioms
+SendovGap.zPolyMul : List ℤ → List ℤ → List ℤ
+'SendovGap.zPolyMul' does not depend on any axioms
+SendovGap.zPolyPow : List ℤ → ℕ → List ℤ
+'SendovGap.zPolyPow' does not depend on any axioms
+SendovGap.zPolyComposeHomog : List ℤ → ℤ → ℤ → ℤ → List ℤ
+'SendovGap.zPolyComposeHomog' depends on axioms: [propext]
+SendovGap.zBernsteinCoeffs : List ℤ → List ℤ
+'SendovGap.zBernsteinCoeffs' depends on axioms: [propext]
+SendovGap.zBernsteinPosOn : List ℤ → ℤ → ℤ → ℤ → Bool
+'SendovGap.zBernsteinPosOn' depends on axioms: [propext]
+SendovGap.zBernsteinNonnegOn : List ℤ → ℤ → ℤ → ℤ → Bool
+'SendovGap.zBernsteinNonnegOn' depends on axioms: [propext]
+SendovGap.zPolyDiv1mXStep : List ℤ → ℤ → List ℤ
+'SendovGap.zPolyDiv1mXStep' depends on axioms: [propext]
+SendovGap.zPolyDiv1mX : List ℤ → ℕ → List ℤ
+'SendovGap.zPolyDiv1mX' depends on axioms: [propext]
+SendovGap.zPolyTrimAux : List ℤ → List ℤ
+'SendovGap.zPolyTrimAux' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zPolyTrim : List ℤ → List ℤ
+'SendovGap.zPolyTrim' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zPolyEval_add : ∀ (p q : List ℤ) (x : ℝ),
+  SendovGap.zPolyEval (SendovGap.zPolyAdd p q) x = SendovGap.zPolyEval p x + SendovGap.zPolyEval q x
+'SendovGap.zPolyEval_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zPolyEval_scale : ∀ (s : ℤ) (p : List ℤ) (x : ℝ),
+  SendovGap.zPolyEval (SendovGap.zPolyScale s p) x = ↑s * SendovGap.zPolyEval p x
+'SendovGap.zPolyEval_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zPolyEval_sub : ∀ (p q : List ℤ) (x : ℝ),
+  SendovGap.zPolyEval (SendovGap.zPolySub p q) x = SendovGap.zPolyEval p x - SendovGap.zPolyEval q x
+'SendovGap.zPolyEval_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zPolyEval_mul : ∀ (p q : List ℤ) (x : ℝ),
+  SendovGap.zPolyEval (SendovGap.zPolyMul p q) x = SendovGap.zPolyEval p x * SendovGap.zPolyEval q x
+'SendovGap.zPolyEval_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zPolyEval_pow : ∀ (p : List ℤ) (n : ℕ) (x : ℝ),
+  SendovGap.zPolyEval (SendovGap.zPolyPow p n) x = SendovGap.zPolyEval p x ^ n
+'SendovGap.zPolyEval_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zPolyEval_append : ∀ (p q : List ℤ) (x : ℝ),
+  SendovGap.zPolyEval (p ++ q) x = SendovGap.zPolyEval p x + x ^ p.length * SendovGap.zPolyEval q x
+'SendovGap.zPolyEval_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zPolyEval_trimAux_reverse : ∀ (p : List ℤ) (x : ℝ),
+  SendovGap.zPolyEval (SendovGap.zPolyTrimAux p).reverse x = SendovGap.zPolyEval p.reverse x
+'SendovGap.zPolyEval_trimAux_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zPolyEval_trim : ∀ (p : List ℤ) (x : ℝ),
+  SendovGap.zPolyEval (SendovGap.zPolyTrim p) x = SendovGap.zPolyEval p x
+'SendovGap.zPolyEval_trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zPolyEval_composeHomog : ∀ (p : List ℤ) (a0 d1 den : ℤ),
+  ↑den ≠ 0 →
+    ∀ (u : ℝ),
+      SendovGap.zPolyEval (SendovGap.zPolyComposeHomog p a0 d1 den) u =
+        ↑den ^ (p.length - 1) * SendovGap.zPolyEval p ((↑a0 + ↑d1 * u) / ↑den)
+'SendovGap.zPolyEval_composeHomog' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zPolyEval_eq_sum : ∀ (p : List ℤ) (x : ℝ),
+  SendovGap.zPolyEval p x = ∑ k ∈ Finset.range p.length, ↑(p.getD k 0) * x ^ k
+'SendovGap.zPolyEval_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zPolyEval_eq_zBernstein_sum : ∀ (p : List ℤ) (u : ℝ),
+  SendovGap.zPolyEval p u =
+    ∑ j ∈ Finset.range p.length, ↑((SendovGap.zBernsteinCoeffs p).getD j 0) * u ^ j * (1 - u) ^ (p.length - 1 - j)
+'SendovGap.zPolyEval_eq_zBernstein_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zPolyEval_pos_of_zBernsteinPosOn : ∀ (p : List ℤ) (a0 a1 den : ℤ),
+  0 < den →
+    a0 < a1 →
+      SendovGap.zBernsteinPosOn p a0 a1 den = true →
+        ∀ {x : ℝ}, ↑a0 / ↑den ≤ x → x ≤ ↑a1 / ↑den → 0 < SendovGap.zPolyEval p x
+'SendovGap.zPolyEval_pos_of_zBernsteinPosOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zPolyEval_nonneg_of_zBernsteinNonnegOn : ∀ (p : List ℤ) (a0 a1 den : ℤ),
+  0 < den →
+    a0 < a1 →
+      SendovGap.zBernsteinNonnegOn p a0 a1 den = true →
+        ∀ {x : ℝ}, ↑a0 / ↑den ≤ x → x ≤ ↑a1 / ↑den → 0 ≤ SendovGap.zPolyEval p x
+'SendovGap.zPolyEval_nonneg_of_zBernsteinNonnegOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zPolyEval_of_div1mX_eq : ∀ (p q : List ℤ) (k : ℕ),
+  SendovGap.zPolyTrim (SendovGap.zPolyMul (SendovGap.zPolyPow [1, -1] k) q) = SendovGap.zPolyTrim p →
+    ∀ (x : ℝ), SendovGap.zPolyEval p x = (1 - x) ^ k * SendovGap.zPolyEval q x
+'SendovGap.zPolyEval_of_div1mX_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SPoly : Type
+'SendovGap.SPoly' does not depend on any axioms
+SendovGap.SPoly.eval : SendovGap.SPoly → ℝ → ℝ
+'SendovGap.SPoly.eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SPoly.ofInt : ℤ → SendovGap.SPoly
+'SendovGap.SPoly.ofInt' does not depend on any axioms
+SendovGap.SPoly.ofRat : ℤ → ℤ → SendovGap.SPoly
+'SendovGap.SPoly.ofRat' does not depend on any axioms
+SendovGap.SPoly.varX : SendovGap.SPoly
+'SendovGap.SPoly.varX' does not depend on any axioms
+SendovGap.SPoly.add : SendovGap.SPoly → SendovGap.SPoly → SendovGap.SPoly
+'SendovGap.SPoly.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SPoly.scale : ℤ → SendovGap.SPoly → SendovGap.SPoly
+'SendovGap.SPoly.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SPoly.scaleQ : ℤ → ℤ → SendovGap.SPoly → SendovGap.SPoly
+'SendovGap.SPoly.scaleQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SPoly.sub : SendovGap.SPoly → SendovGap.SPoly → SendovGap.SPoly
+'SendovGap.SPoly.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SPoly.mul : SendovGap.SPoly → SendovGap.SPoly → SendovGap.SPoly
+'SendovGap.SPoly.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SPoly.sq : SendovGap.SPoly → SendovGap.SPoly
+'SendovGap.SPoly.sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SPoly.pow : SendovGap.SPoly → ℕ → SendovGap.SPoly
+'SendovGap.SPoly.pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SPoly.posOn : SendovGap.SPoly → ℤ → ℤ → ℤ → Bool
+'SendovGap.SPoly.posOn' depends on axioms: [propext]
+SendovGap.SPoly.nonnegOn : SendovGap.SPoly → ℤ → ℤ → ℤ → Bool
+'SendovGap.SPoly.nonnegOn' depends on axioms: [propext]
+SendovGap.SPoly.div1mXPosOn : SendovGap.SPoly → ℕ → ℤ → ℤ → ℤ → Bool
+'SendovGap.SPoly.div1mXPosOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SPoly.eval_ofInt : ∀ (c : ℤ) (x : ℝ), (SendovGap.SPoly.ofInt c).eval x = ↑c
+'SendovGap.SPoly.eval_ofInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SPoly.eval_ofRat : ∀ (n d : ℤ) (x : ℝ), (SendovGap.SPoly.ofRat n d).eval x = ↑n / ↑d
+'SendovGap.SPoly.eval_ofRat' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SPoly.eval_varX : ∀ (x : ℝ), SendovGap.SPoly.varX.eval x = x
+'SendovGap.SPoly.eval_varX' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SPoly.eval_scale : ∀ (s : ℤ) (p : SendovGap.SPoly) (x : ℝ), (SendovGap.SPoly.scale s p).eval x = ↑s * p.eval x
+'SendovGap.SPoly.eval_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SPoly.eval_scaleQ : ∀ (n d : ℤ) (p : SendovGap.SPoly) (x : ℝ),
+  (SendovGap.SPoly.scaleQ n d p).eval x = ↑n / ↑d * p.eval x
+'SendovGap.SPoly.eval_scaleQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SPoly.eval_add : ∀ (p q : SendovGap.SPoly),
+  0 < p.den → 0 < q.den → ∀ (x : ℝ), (p.add q).eval x = p.eval x + q.eval x
+'SendovGap.SPoly.eval_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SPoly.den_pos_add : ∀ (p q : SendovGap.SPoly), 0 < p.den → 0 < q.den → 0 < (p.add q).den
+'SendovGap.SPoly.den_pos_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SPoly.den_pos_scale : ∀ (s : ℤ) (p : SendovGap.SPoly), 0 < p.den → 0 < (SendovGap.SPoly.scale s p).den
+'SendovGap.SPoly.den_pos_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SPoly.den_pos_scaleQ : ∀ (n d : ℤ),
+  0 < d → ∀ (p : SendovGap.SPoly), 0 < p.den → 0 < (SendovGap.SPoly.scaleQ n d p).den
+'SendovGap.SPoly.den_pos_scaleQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SPoly.den_pos_sub : ∀ (p q : SendovGap.SPoly), 0 < p.den → 0 < q.den → 0 < (p.sub q).den
+'SendovGap.SPoly.den_pos_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SPoly.den_pos_mul : ∀ (p q : SendovGap.SPoly), 0 < p.den → 0 < q.den → 0 < (p.mul q).den
+'SendovGap.SPoly.den_pos_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SPoly.den_pos_pow : ∀ (p : SendovGap.SPoly), 0 < p.den → ∀ (n : ℕ), 0 < (p.pow n).den
+'SendovGap.SPoly.den_pos_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SPoly.eval_sub : ∀ (p q : SendovGap.SPoly),
+  0 < p.den → 0 < q.den → ∀ (x : ℝ), (p.sub q).eval x = p.eval x - q.eval x
+'SendovGap.SPoly.eval_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SPoly.eval_mul : ∀ (p q : SendovGap.SPoly) (x : ℝ), (p.mul q).eval x = p.eval x * q.eval x
+'SendovGap.SPoly.eval_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SPoly.eval_sq : ∀ (p : SendovGap.SPoly) (x : ℝ), p.sq.eval x = p.eval x ^ 2
+'SendovGap.SPoly.eval_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SPoly.eval_pow : ∀ (p : SendovGap.SPoly) (n : ℕ) (x : ℝ), (p.pow n).eval x = p.eval x ^ n
+'SendovGap.SPoly.eval_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SPoly.eval_pos_of_posOn : ∀ (p : SendovGap.SPoly) (a0 a1 den : ℤ),
+  0 < den → a0 < a1 → p.posOn a0 a1 den = true → ∀ {x : ℝ}, ↑a0 / ↑den ≤ x → x ≤ ↑a1 / ↑den → 0 < p.eval x
+'SendovGap.SPoly.eval_pos_of_posOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SPoly.eval_nonneg_of_nonnegOn : ∀ (p : SendovGap.SPoly) (a0 a1 den : ℤ),
+  0 < den → a0 < a1 → p.nonnegOn a0 a1 den = true → ∀ {x : ℝ}, ↑a0 / ↑den ≤ x → x ≤ ↑a1 / ↑den → 0 ≤ p.eval x
+'SendovGap.SPoly.eval_nonneg_of_nonnegOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SPoly.eval_pos_of_div1mXPosOn : ∀ (p : SendovGap.SPoly) (k : ℕ) (a0 a1 den : ℤ),
+  0 < den →
+    a0 < a1 → p.div1mXPosOn k a0 a1 den = true → ∀ {x : ℝ}, ↑a0 / ↑den ≤ x → x ≤ ↑a1 / ↑den → x < 1 → 0 < p.eval x
+'SendovGap.SPoly.eval_pos_of_div1mXPosOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_aP : SendovGap.SPoly
+'SendovGap.q4_aP' does not depend on any axioms
+SendovGap.q4_one : SendovGap.SPoly
+'SendovGap.q4_one' does not depend on any axioms
+SendovGap.q4_oneMA : SendovGap.SPoly
+'SendovGap.q4_oneMA' does not depend on any axioms
+SendovGap.q4_oneMA2 : SendovGap.SPoly
+'SendovGap.q4_oneMA2' does not depend on any axioms
+SendovGap.q4_R : SendovGap.SPoly
+'SendovGap.q4_R' does not depend on any axioms
+SendovGap.q4_a2 : SendovGap.SPoly
+'SendovGap.q4_a2' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_a3 : SendovGap.SPoly
+'SendovGap.q4_a3' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_R2 : SendovGap.SPoly
+'SendovGap.q4_R2' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_R3 : SendovGap.SPoly
+'SendovGap.q4_R3' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_C0 : SendovGap.SPoly
+'SendovGap.q4_C0' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_C1 : SendovGap.SPoly
+'SendovGap.q4_C1' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_C2 : SendovGap.SPoly
+'SendovGap.q4_C2' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_D0 : SendovGap.SPoly
+'SendovGap.q4_D0' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_D1 : SendovGap.SPoly
+'SendovGap.q4_D1' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_D2 : SendovGap.SPoly
+'SendovGap.q4_D2' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_H0 : SendovGap.SPoly
+'SendovGap.q4_H0' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_H1 : SendovGap.SPoly
+'SendovGap.q4_H1' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_H2 : SendovGap.SPoly
+'SendovGap.q4_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_xtPoly : ℤ → ℤ → ℤ → SendovGap.SPoly
+'SendovGap.q4_xtPoly' does not depend on any axioms
+SendovGap.q4_dPoly : ℤ → ℤ → ℤ → SendovGap.SPoly
+'SendovGap.q4_dPoly' does not depend on any axioms
+SendovGap.q4_polarSecantMargin : ℤ → ℤ → ℤ → SendovGap.SPoly
+'SendovGap.q4_polarSecantMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.checkPolarSecantQ4 : ℤ → ℤ → ℤ → ℤ → ℤ → Bool
+'SendovGap.checkPolarSecantQ4' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_A : SendovGap.SPoly
+'SendovGap.q4_A' does not depend on any axioms
+SendovGap.q4_BR : SendovGap.SPoly
+'SendovGap.q4_BR' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_Dp : SendovGap.SPoly
+'SendovGap.q4_Dp' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_cJMargin : SendovGap.SPoly
+'SendovGap.q4_cJMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_originMargin : ℤ → ℤ → ℤ → SendovGap.SPoly
+'SendovGap.q4_originMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.checkPolarOriginPiece : ℤ → ℤ → ℤ → ℤ → ℤ → Bool
+'SendovGap.checkPolarOriginPiece' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SLin : Type
+'SendovGap.SLin' does not depend on any axioms
+SendovGap.SQuad : Type
+'SendovGap.SQuad' does not depend on any axioms
+SendovGap.sLinMul : SendovGap.SLin → SendovGap.SLin → SendovGap.SQuad
+'SendovGap.sLinMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.sQuadAdd : SendovGap.SQuad → SendovGap.SQuad → SendovGap.SQuad
+'SendovGap.sQuadAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.sQuadSub : SendovGap.SQuad → SendovGap.SQuad → SendovGap.SQuad
+'SendovGap.sQuadSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_case2TotQuad : SendovGap.SPoly → ℤ → ℤ → SendovGap.SLin → SendovGap.SQuad
+'SendovGap.q4_case2TotQuad' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.checkCase2Signs : ℤ → ℤ → SendovGap.SPoly → ℤ → SendovGap.SLin → Bool
+'SendovGap.checkCase2Signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.checkCase2Endpoint : ℤ → ℤ → SendovGap.SPoly → ℤ → ℤ → SendovGap.SLin → Bool
+'SendovGap.checkCase2Endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_case1Triple : SendovGap.SPoly → ℤ → ℤ → SendovGap.SPoly × SendovGap.SPoly × SendovGap.SPoly
+'SendovGap.q4_case1Triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.checkPolarGoldenPiece : ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → Bool
+'SendovGap.checkPolarGoldenPiece' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_cert_piece1 : SendovGap.checkPolarSecantQ4 0 735 1 0 1 = true
+'SendovGap.q4_cert_piece1' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_cert_piece2 : SendovGap.checkPolarOriginPiece 735 780 332487 (-44200) 300000 = true
+'SendovGap.q4_cert_piece2' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_cert_piece3 : SendovGap.checkPolarOriginPiece 780 820 106681 (-9450) 100000 = true
+'SendovGap.q4_cert_piece3' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_cert_piece4 : SendovGap.checkPolarOriginPiece 820 860 50628 (-1415) 50000 = true
+'SendovGap.q4_cert_piece4' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_cert_piece5 : SendovGap.checkPolarGoldenPiece 860 890 485593 10155 500000 262 152 = true
+'SendovGap.q4_cert_piece5' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_cert_piece6 : SendovGap.checkPolarGoldenPiece 890 920 469597 28135 500000 255 148 = true
+'SendovGap.q4_cert_piece6' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_cert_piece7 : SendovGap.checkPolarGoldenPiece 920 945 456293 42620 500000 234 136 = true
+'SendovGap.q4_cert_piece7' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_cert_piece8 : SendovGap.checkPolarGoldenPiece 945 965 55784 6655 62500 204 118 = true
+'SendovGap.q4_cert_piece8' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_cert_piece9 : SendovGap.checkPolarGoldenPiece 965 974 880383 119120 1000000 169 98 = true
+'SendovGap.q4_cert_piece9' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_cert_piece10 : SendovGap.checkPolarGoldenPiece 974 982 218377 31545 250000 148 86 = true
+'SendovGap.q4_cert_piece10' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_cert_piece11 : SendovGap.checkPolarGoldenPiece 982 993 866049 133770 1000000 126 73 = true
+'SendovGap.q4_cert_piece11' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_cert_piece12 : SendovGap.checkPolarGoldenPiece 993 1000 17 3 20 81 47 = true
+'SendovGap.q4_cert_piece12' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.cubic_polar_sos_identity : ∀ (a : ℝ),
+  have R := 1 - 1 / 3 * a * (1 - a);
+  12 * (3 * R ^ 2 * (1 - a ^ 2) - ((a * R + (1 - a ^ 2)) ^ 3 - (a * R) ^ 3)) =
+    (1 - a ^ 2) ^ 2 * (1 - a) ^ 2 * ((2 * a - 3) ^ 2 + 15)
+'SendovGap.cubic_polar_sos_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.cubic_polar_bernstein_coeffs : SendovGap.bernsteinCoeffs01 [24, -12, 4] = [24, 18, 16]
+'SendovGap.cubic_polar_bernstein_coeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.cubic_sendov_gap_one_third : SendovGap.IsValidSendovGapConst 3 (1 / 3)
+'SendovGap.cubic_sendov_gap_one_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.cubicSharpPoly : ℝ → Polynomial ℂ
+'SendovGap.cubicSharpPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.unit_circle_roots_of_quad : ∀ {u : ℝ},
+  u ^ 2 < 1 → ∀ {z : ℂ}, (Polynomial.X ^ 2 - Polynomial.C ↑(2 * u) * Polynomial.X + 1).IsRoot z → ‖z‖ = 1
+'SendovGap.unit_circle_roots_of_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.cubicSharpPoly_hasUnitDiskRoots : ∀ {a : ℝ},
+  0 ≤ a → a ≤ 1 → SendovGap.HasUnitDiskRoots (SendovGap.cubicSharpPoly a) 3 a
+'SendovGap.cubicSharpPoly_hasUnitDiskRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.cubicSharpPoly_crit_dist_sq : ∀ {a : ℝ},
+  0 ≤ a →
+    a < 1 →
+      ∀ {ζ : ℂ},
+        (Polynomial.derivative (SendovGap.cubicSharpPoly a)).IsRoot ζ →
+          ‖ζ - ↑a‖ ^ 2 = (2 + 3 * a + 2 * a ^ 2 - a ^ 3) / 6
+'SendovGap.cubicSharpPoly_crit_dist_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.cubic_sharpness_at_999_1000 : ∀ (c : ℝ), SendovGap.IsValidSendovGapConst 3 c → c ≤ 2779 / 8325
+'SendovGap.cubic_sharpness_at_999_1000' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.cubic_sendov_gap_le_one_third : ∀ (c : ℝ), SendovGap.IsValidSendovGapConst 3 c → c ≤ 1 / 3
+'SendovGap.cubic_sendov_gap_le_one_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.cubic_sendov_gap_exact : sSup {c | SendovGap.IsValidSendovGapConst 3 c} = 1 / 3
+'SendovGap.cubic_sendov_gap_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.quartic_scalar_polar_sos_identity : ∀ (a : ℝ),
+  have R := 1 - 1 / 6 * a * (1 - a);
+  216 * (4 * R ^ 3 * (1 - a ^ 2) - ((a * R + (1 - a ^ 2)) ^ 4 - (a * R) ^ 4)) =
+    4 * (1 - a ^ 2) * (1 - a) ^ 3 * (a ^ 6 - 9 * a ^ 5 + 45 * a ^ 4 - 73 * a ^ 3 + 162 * a + 162)
+'SendovGap.quartic_scalar_polar_sos_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.quartic_P6_ge_89 : ∀ {a : ℝ},
+  0 ≤ a → a ≤ 1 → 89 ≤ a ^ 6 - 9 * a ^ 5 + 45 * a ^ 4 - 73 * a ^ 3 + 162 * a + 162
+'SendovGap.quartic_P6_ge_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.quartic_sendov_gap_one_sixth : SendovGap.IsValidSendovGapConst 4 (1 / 6)
+'SendovGap.quartic_sendov_gap_one_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.quartic_golden_identity : ∀ {p : Polynomial ℂ} {a R : ℝ} {z w : Fin 3 → ℂ},
+  0 < R →
+    p = (Polynomial.X - Polynomial.C ↑a) * ∏ k, (Polynomial.X - Polynomial.C (z k)) →
+      Polynomial.derivative p = Polynomial.C 4 * ∏ j, (Polynomial.X - Polynomial.C (w j)) →
+        (∀ (k : Fin 3), ‖z k‖ ≤ 1) →
+          (∀ (j : Fin 3), R ≤ ‖w j - ↑a‖) →
+            have q := fun j => ↑R / (↑a - w j);
+            have μ₁ := (q 0 + q 1 + q 2) / 3;
+            have μ₂ := (q 0 * q 1 + q 1 * q 2 + q 2 * q 0) / 3;
+            have Pi_ := q 0 * q 1 * q 2;
+            have Jt := 4 * ↑R ^ 3 - 6 * ↑a * ↑R ^ 2 * μ₁ + 4 * ↑a ^ 2 * ↑R * μ₂ - ↑a ^ 3 * Pi_;
+            have E2P := 6 * ↑R ^ 2 * μ₁ - 8 * ↑a * ↑R * μ₂ + 3 * ↑a ^ 2 * Pi_;
+            have CE1_bar := 3 * ↑a * (starRingEnd ℂ) Pi_ - 4 * ↑R * (starRingEnd ℂ) μ₂;
+            ‖(starRingEnd ℂ) Pi_ * E2P + CE1_bar * Jt‖ ≤ ‖Pi_‖ ^ 2 - ‖Jt‖ ^ 2
+'SendovGap.quartic_golden_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.rpow_three_halves_secant_le : ∀ {A δ : ℝ},
+  0 < A → 0 ≤ δ → δ ≤ A ^ 2 → (A ^ 2 - δ) ^ (3 / 2) ≤ A ^ 3 - 3 / 2 * A * δ + δ ^ 2 / (2 * A)
+'SendovGap.rpow_three_halves_secant_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.quartic_polar_secant_majorant : ∀ {a R xt : ℝ},
+  0 < a →
+    a < 1 →
+      0 < R →
+        -1 ≤ xt →
+          xt ≤ 1 →
+            1 ≤ ∫ (t : ℝ) in 0..1, SendovGap.polarQuad a R xt t ^ (3 / 2) →
+              12 * R ^ 3 * (1 - a ^ 3) ≤
+                18 * a ^ 2 * R ^ 2 * (1 - a ^ 2) * xt + 12 * a * R * (1 - a ^ 2) ^ 2 * (xt + 2 / 3 * (1 - xt) ^ 2) +
+                  3 * (1 - a ^ 2) ^ 3
+'SendovGap.quartic_polar_secant_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.quartic_polar_secant_at_cut : ∀ {a R xt xt_cut : ℝ},
+  0 < a →
+    a < 1 →
+      0 < R →
+        -1 ≤ xt →
+          xt ≤ xt_cut →
+            xt_cut ≤ 1 →
+              1 ≤ ∫ (t : ℝ) in 0..1, SendovGap.polarQuad a R xt t ^ (3 / 2) →
+                12 * R ^ 3 * (1 - a ^ 3) ≤
+                  18 * a ^ 2 * R ^ 2 * (1 - a ^ 2) * xt_cut +
+                      12 * a * R * (1 - a ^ 2) ^ 2 * (xt_cut + 2 / 3 * (1 - xt_cut) ^ 2) +
+                    3 * (1 - a ^ 2) ^ 3
+'SendovGap.quartic_polar_secant_at_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.quartic_origin_poly_at_cut : ∀ {p : Polynomial ℂ} {a R xt_cut : ℝ} {z w : Fin 3 → ℂ},
+  0 < a →
+    a < R →
+      R ≤ 1 →
+        p = (Polynomial.X - Polynomial.C ↑a) * ∏ k, (Polynomial.X - Polynomial.C (z k)) →
+          Polynomial.derivative p = Polynomial.C 4 * ∏ j, (Polynomial.X - Polynomial.C (w j)) →
+            (∀ (k : Fin 3), ‖z k‖ ≤ 1) →
+              (∀ (j : Fin 3), R ≤ ‖w j - ↑a‖) →
+                xt_cut ≤ (↑(1 / 3) * ∑ j, ↑R / (↑a - w j)).re →
+                  0 ≤ a * (4 * R ^ 2 - 3) →
+                    0 < (3 * a ^ 2 + 1) * R - a * (4 * R ^ 2 - 3) →
+                      0 < 3 * ((3 * a ^ 2 + 1) * R - a * (4 * R ^ 2 - 3)) - 8 * a * R →
+                        have A := 3 * a ^ 2 + 1;
+                        have BR := a * (4 * R ^ 2 - 3);
+                        have Dp := A * R - BR;
+                        have KR_num := Dp ^ 2 + A * BR * R * (1 - xt_cut);
+                        have RI_orig := 6 * R ^ 2 * a ^ 2 - 8 * R * a ^ 3 * xt_cut + 3 * a ^ 4;
+                        4 * Dp * R ^ 4 ≤ KR_num + Dp * RI_orig
+'SendovGap.quartic_origin_poly_at_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_R_den_pos : 0 < SendovGap.q4_R.den
+'SendovGap.q4_R_den_pos' does not depend on any axioms
+SendovGap.q4_C0_den_pos : 0 < SendovGap.q4_C0.den
+'SendovGap.q4_C0_den_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_C1_den_pos : 0 < SendovGap.q4_C1.den
+'SendovGap.q4_C1_den_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_C2_den_pos : 0 < SendovGap.q4_C2.den
+'SendovGap.q4_C2_den_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_D0_den_pos : 0 < SendovGap.q4_D0.den
+'SendovGap.q4_D0_den_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_D1_den_pos : 0 < SendovGap.q4_D1.den
+'SendovGap.q4_D1_den_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_D2_den_pos : 0 < SendovGap.q4_D2.den
+'SendovGap.q4_D2_den_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_H0_den_pos : 0 < SendovGap.q4_H0.den
+'SendovGap.q4_H0_den_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_H1_den_pos : 0 < SendovGap.q4_H1.den
+'SendovGap.q4_H1_den_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_H2_den_pos : 0 < SendovGap.q4_H2.den
+'SendovGap.q4_H2_den_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_A_den_pos : 0 < SendovGap.q4_A.den
+'SendovGap.q4_A_den_pos' does not depend on any axioms
+SendovGap.q4_BR_den_pos : 0 < SendovGap.q4_BR.den
+'SendovGap.q4_BR_den_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_Dp_den_pos : 0 < SendovGap.q4_Dp.den
+'SendovGap.q4_Dp_den_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_R_eval : ∀ (a : ℝ), SendovGap.q4_R.eval a = 1 - 31 / 100 * a * (1 - a)
+'SendovGap.q4_R_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_oneMA_eval : ∀ (a : ℝ), SendovGap.q4_oneMA.eval a = 1 - a
+'SendovGap.q4_oneMA_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_oneMA2_eval : ∀ (a : ℝ), SendovGap.q4_oneMA2.eval a = 1 - a ^ 2
+'SendovGap.q4_oneMA2_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_xtPoly_eval : ∀ (x0 x1 xden : ℤ) (a : ℝ), (SendovGap.q4_xtPoly x0 x1 xden).eval a = (↑x0 + ↑x1 * a) / ↑xden
+'SendovGap.q4_xtPoly_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_dPoly_eval : ∀ (x0 x1 xden : ℤ),
+  ↑xden ≠ 0 → ∀ (a : ℝ), (SendovGap.q4_dPoly x0 x1 xden).eval a = 1 - (SendovGap.q4_xtPoly x0 x1 xden).eval a
+'SendovGap.q4_dPoly_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_C0_eval : ∀ (a : ℝ),
+  SendovGap.q4_C0.eval a =
+    4 * SendovGap.q4_R.eval a ^ 3 - 6 * a * SendovGap.q4_R.eval a ^ 2 + 4 * a ^ 2 * SendovGap.q4_R.eval a - a ^ 3
+'SendovGap.q4_C0_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_C1_eval : ∀ (a : ℝ),
+  SendovGap.q4_C1.eval a = 2 * a * SendovGap.q4_R.eval a ^ 2 - 8 / 3 * a ^ 2 * SendovGap.q4_R.eval a + a ^ 3
+'SendovGap.q4_C1_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_C2_eval : ∀ (a : ℝ), SendovGap.q4_C2.eval a = 4 / 3 * a ^ 2 * SendovGap.q4_R.eval a - a ^ 3
+'SendovGap.q4_C2_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_D0_eval : ∀ (a : ℝ),
+  SendovGap.q4_D0.eval a = 6 * SendovGap.q4_R.eval a ^ 2 - 8 * a * SendovGap.q4_R.eval a + 3 * a ^ 2
+'SendovGap.q4_D0_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_D1_eval : ∀ (a : ℝ),
+  SendovGap.q4_D1.eval a = 16 / 3 * a * SendovGap.q4_R.eval a - 2 * SendovGap.q4_R.eval a ^ 2 - 3 * a ^ 2
+'SendovGap.q4_D1_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_D2_eval : ∀ (a : ℝ), SendovGap.q4_D2.eval a = 3 * a ^ 2 - 8 / 3 * a * SendovGap.q4_R.eval a
+'SendovGap.q4_D2_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_H0_eval : ∀ (a : ℝ), SendovGap.q4_H0.eval a = 3 * a - 4 * SendovGap.q4_R.eval a
+'SendovGap.q4_H0_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_H1_eval : ∀ (a : ℝ), SendovGap.q4_H1.eval a = 8 / 3 * SendovGap.q4_R.eval a - 3 * a
+'SendovGap.q4_H1_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_H2_eval : ∀ (a : ℝ), SendovGap.q4_H2.eval a = 3 * a - 4 / 3 * SendovGap.q4_R.eval a
+'SendovGap.q4_H2_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_A_eval : ∀ (a : ℝ), SendovGap.q4_A.eval a = 3 * a ^ 2 + 1
+'SendovGap.q4_A_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_BR_eval : ∀ (a : ℝ), SendovGap.q4_BR.eval a = a * (4 * SendovGap.q4_R.eval a ^ 2 - 3)
+'SendovGap.q4_BR_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_Dp_eval : ∀ (a : ℝ),
+  SendovGap.q4_Dp.eval a = (3 * a ^ 2 + 1) * SendovGap.q4_R.eval a - a * (4 * SendovGap.q4_R.eval a ^ 2 - 3)
+'SendovGap.q4_Dp_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_cJMargin_eval : ∀ (a : ℝ),
+  SendovGap.q4_cJMargin.eval a = 3 * SendovGap.q4_Dp.eval a - 8 * a * SendovGap.q4_R.eval a
+'SendovGap.q4_cJMargin_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_polarSecantMargin_eval : ∀ (x0 x1 xden : ℤ),
+  0 < xden →
+    ∀ (a : ℝ),
+      have R := SendovGap.q4_R.eval a;
+      have xt := (SendovGap.q4_xtPoly x0 x1 xden).eval a;
+      (SendovGap.q4_polarSecantMargin x0 x1 xden).eval a =
+        12 * R ^ 3 * (1 - a ^ 3) -
+          (18 * a ^ 2 * R ^ 2 * (1 - a ^ 2) * xt + 12 * a * R * (1 - a ^ 2) ^ 2 * (xt + 2 / 3 * (1 - xt) ^ 2) +
+            3 * (1 - a ^ 2) ^ 3)
+'SendovGap.q4_polarSecantMargin_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.q4_originMargin_eval : ∀ (x0 x1 xden : ℤ),
+  0 < xden →
+    ∀ (a : ℝ),
+      have R := SendovGap.q4_R.eval a;
+      have A := 3 * a ^ 2 + 1;
+      have BR := a * (4 * R ^ 2 - 3);
+      have Dp := A * R - BR;
+      have xt := (SendovGap.q4_xtPoly x0 x1 xden).eval a;
+      (SendovGap.q4_originMargin x0 x1 xden).eval a =
+        4 * Dp * R ^ 4 - (Dp ^ 2 + A * BR * R * (1 - xt) + Dp * (6 * R ^ 2 * a ^ 2 - 8 * R * a ^ 3 * xt + 3 * a ^ 4))
+'SendovGap.q4_originMargin_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.quartic_polar_secant_cert_sound : ∀ {a0 a1 x0 x1 xden : ℤ},
+  a0 < a1 →
+    SendovGap.checkPolarSecantQ4 a0 a1 x0 x1 xden = true →
+      ∀ {p : Polynomial ℂ} {a : ℝ} {z w : Fin 3 → ℂ},
+        0 < a →
+          a < 1 →
+            ↑a0 / 1000 ≤ a →
+              a ≤ ↑a1 / 1000 →
+                p = (Polynomial.X - Polynomial.C ↑a) * ∏ k, (Polynomial.X - Polynomial.C (z k)) →
+                  Polynomial.derivative p = Polynomial.C 4 * ∏ j, (Polynomial.X - Polynomial.C (w j)) →
+                    (∀ (k : Fin 3), ‖z k‖ ≤ 1) →
+                      (∀ (j : Fin 3), SendovGap.q4_R.eval a ≤ ‖w j - ↑a‖) →
+                        have qt := fun j => ↑(SendovGap.q4_R.eval a) / (↑a - w j);
+                        have xt := 1 / 3 * ∑ j, (qt j).re;
+                        (SendovGap.q4_xtPoly x0 x1 xden).eval a < xt ∧
+                          -1 ≤ (SendovGap.q4_xtPoly x0 x1 xden).eval a ∧ (SendovGap.q4_xtPoly x0 x1 xden).eval a ≤ 1
+'SendovGap.quartic_polar_secant_cert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.quartic_polar_origin_cert_sound : ∀ {a0 a1 x0 x1 xden : ℤ},
+  a0 < a1 →
+    SendovGap.checkPolarOriginPiece a0 a1 x0 x1 xden = true →
+      ∀ {p : Polynomial ℂ} {a : ℝ} {z w : Fin 3 → ℂ},
+        0 < a →
+          a < 1 →
+            ↑a0 / 1000 ≤ a →
+              a ≤ ↑a1 / 1000 →
+                p = (Polynomial.X - Polynomial.C ↑a) * ∏ k, (Polynomial.X - Polynomial.C (z k)) →
+                  Polynomial.derivative p = Polynomial.C 4 * ∏ j, (Polynomial.X - Polynomial.C (w j)) →
+                    (∀ (k : Fin 3), ‖z k‖ ≤ 1) → (∀ (j : Fin 3), SendovGap.q4_R.eval a ≤ ‖w j - ↑a‖) → False
+'SendovGap.quartic_polar_origin_cert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.quartic_u_perturbation_bounds : ∀ {q : Fin 3 → ℂ},
+  (∀ (j : Fin 3), ‖q j‖ ≤ 1) →
+    ∀ {m6 m2 : ℝ},
+      0 < m6 →
+        0 < m2 →
+          6 * (1 - ((q 0 + q 1 + q 2) / 3).re) ≤ m6 ^ 2 →
+            2 * (1 - ((q 0 + q 1 + q 2) / 3).re) ≤ m2 ^ 2 →
+              have u := fun j => 1 - q j;
+              have μ₁ := (q 0 + q 1 + q 2) / 3;
+              have μ₂ := (q 0 * q 1 + q 1 * q 2 + q 2 * q 0) / 3;
+              have Pi_ := q 0 * q 1 * q 2;
+              have d := 1 - μ₁.re;
+              have yt := μ₁.im;
+              have U₁ := u 0 + u 1 + u 2;
+              have V₂ := u 0 * u 1 + u 1 * u 2 + u 2 * u 0;
+              have U₃ := u 0 * u 1 * u 2;
+              have ab := (u 0).re * (u 0).im + (u 1).re * (u 1).im + (u 2).re * (u 2).im;
+              0 ≤ d ∧
+                |yt| ≤ m2 ∧
+                  U₁.re = 3 * d ∧
+                    U₁.im = -3 * yt ∧
+                      3 * μ₁ = 3 - U₁ ∧
+                        3 * μ₂ = 3 - 2 * U₁ + V₂ ∧
+                          Pi_ = 1 - U₁ + V₂ - U₃ ∧
+                            -3 * yt ^ 2 ≤ V₂.re ∧
+                              V₂.re ≤ 3 * d + 3 * d ^ 2 ∧
+                                V₂.im = -9 * d * yt - ab ∧ |ab| ≤ 3 * m6 * d ∧ ‖U₃‖ ≤ 2 * m2 * d ∧ ‖Pi_‖ ≤ 1
+'SendovGap.quartic_u_perturbation_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.quad_le_max_endpoints : ∀ {A B C lo hi x : ℝ},
+  0 ≤ A → lo ≤ x → x ≤ hi → A * x ^ 2 + B * x + C ≤ max (A * lo ^ 2 + B * lo + C) (A * hi ^ 2 + B * hi + C)
+'SendovGap.quad_le_max_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.quad_neg_on_unit_interval : ∀ {q0 q1 q2 lam : ℝ},
+  0 ≤ lam → lam ≤ 1 → 0 < -q0 → 0 < -(q0 + q1 / 2) → 0 < -(q0 + q1 + q2) → q0 + q1 * lam + q2 * lam ^ 2 < 0
+'SendovGap.quad_neg_on_unit_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.sLinEval : SendovGap.SLin → ℝ → ℝ → ℝ
+'SendovGap.sLinEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.sQuadEval : SendovGap.SQuad → ℝ → ℝ → ℝ
+'SendovGap.sQuadEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.sLinMul_eval : ∀ (la lb : SendovGap.SLin),
+  0 < la.1.den →
+    0 < la.2.den →
+      0 < lb.1.den →
+        0 < lb.2.den →
+          ∀ (a lam : ℝ),
+            SendovGap.sQuadEval (SendovGap.sLinMul la lb) a lam =
+              SendovGap.sLinEval la a lam * SendovGap.sLinEval lb a lam
+'SendovGap.sLinMul_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.sQuadAdd_eval : ∀ (qa qb : SendovGap.SQuad),
+  0 < qa.1.den →
+    0 < qa.2.1.den →
+      0 < qa.2.2.den →
+        0 < qb.1.den →
+          0 < qb.2.1.den →
+            0 < qb.2.2.den →
+              ∀ (a lam : ℝ),
+                SendovGap.sQuadEval (SendovGap.sQuadAdd qa qb) a lam =
+                  SendovGap.sQuadEval qa a lam + SendovGap.sQuadEval qb a lam
+'SendovGap.sQuadAdd_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.sQuadSub_eval : ∀ (qa qb : SendovGap.SQuad),
+  0 < qa.1.den →
+    0 < qa.2.1.den →
+      0 < qa.2.2.den →
+        0 < qb.1.den →
+          0 < qb.2.1.den →
+            0 < qb.2.2.den →
+              ∀ (a lam : ℝ),
+                SendovGap.sQuadEval (SendovGap.sQuadSub qa qb) a lam =
+                  SendovGap.sQuadEval qa a lam - SendovGap.sQuadEval qb a lam
+'SendovGap.sQuadSub_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.SLinDenPos : SendovGap.SLin → Prop
+'SendovGap.SLinDenPos' does not depend on any axioms
+SendovGap.SQuadDenPos : SendovGap.SQuad → Prop
+'SendovGap.SQuadDenPos' does not depend on any axioms
+@SendovGap.sLinMul_denPos : ∀ {la lb : SendovGap.SLin},
+  SendovGap.SLinDenPos la → SendovGap.SLinDenPos lb → SendovGap.SQuadDenPos (SendovGap.sLinMul la lb)
+'SendovGap.sLinMul_denPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.sQuadAdd_denPos : ∀ {qa qb : SendovGap.SQuad},
+  SendovGap.SQuadDenPos qa → SendovGap.SQuadDenPos qb → SendovGap.SQuadDenPos (SendovGap.sQuadAdd qa qb)
+'SendovGap.sQuadAdd_denPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.sQuadSub_denPos : ∀ {qa qb : SendovGap.SQuad},
+  SendovGap.SQuadDenPos qa → SendovGap.SQuadDenPos qb → SendovGap.SQuadDenPos (SendovGap.sQuadSub qa qb)
+'SendovGap.sQuadSub_denPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.sLinMul_eval_of_denPos : ∀ {la lb : SendovGap.SLin},
+  SendovGap.SLinDenPos la →
+    SendovGap.SLinDenPos lb →
+      ∀ (a lam : ℝ),
+        SendovGap.sQuadEval (SendovGap.sLinMul la lb) a lam = SendovGap.sLinEval la a lam * SendovGap.sLinEval lb a lam
+'SendovGap.sLinMul_eval_of_denPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.sQuadAdd_eval_of_denPos : ∀ {qa qb : SendovGap.SQuad},
+  SendovGap.SQuadDenPos qa →
+    SendovGap.SQuadDenPos qb →
+      ∀ (a lam : ℝ),
+        SendovGap.sQuadEval (SendovGap.sQuadAdd qa qb) a lam =
+          SendovGap.sQuadEval qa a lam + SendovGap.sQuadEval qb a lam
+'SendovGap.sQuadAdd_eval_of_denPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.sQuadSub_eval_of_denPos : ∀ {qa qb : SendovGap.SQuad},
+  SendovGap.SQuadDenPos qa →
+    SendovGap.SQuadDenPos qb →
+      ∀ (a lam : ℝ),
+        SendovGap.sQuadEval (SendovGap.sQuadSub qa qb) a lam =
+          SendovGap.sQuadEval qa a lam - SendovGap.sQuadEval qb a lam
+'SendovGap.sQuadSub_eval_of_denPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.quartic_polar_golden_cert_sound : ∀ {a0 a1 x0 x1 xden m6n m2n : ℤ},
+  a0 < a1 →
+    SendovGap.checkPolarGoldenPiece a0 a1 x0 x1 xden m6n m2n = true →
+      ∀ {p : Polynomial ℂ} {a : ℝ} {z w : Fin 3 → ℂ},
+        0 < a →
+          a < 1 →
+            ↑a0 / 1000 ≤ a →
+              a ≤ ↑a1 / 1000 →
+                p = (Polynomial.X - Polynomial.C ↑a) * ∏ k, (Polynomial.X - Polynomial.C (z k)) →
+                  Polynomial.derivative p = Polynomial.C 4 * ∏ j, (Polynomial.X - Polynomial.C (w j)) →
+                    (∀ (k : Fin 3), ‖z k‖ ≤ 1) → (∀ (j : Fin 3), SendovGap.q4_R.eval a ≤ ‖w j - ↑a‖) → False
+'SendovGap.quartic_polar_golden_cert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.quartic_sendov_gap_31_100 : SendovGap.IsValidSendovGapConst 4 (31 / 100)
+'SendovGap.quartic_sendov_gap_31_100' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.quartic_two_channel_defeat_witness : 1 / 4 < 59 / 228 ∧
+  59 / 228 < 3 / 10 ∧
+    3 / 10 < 31 / 100 ∧
+      ∀ c ∈ [3 / 10, 31 / 100],
+        have a := 99999 / 100000;
+        have xt := 999999 / 1000000;
+        have R := 1 - c * a * (1 - a);
+        have s1 := (1 - a ^ 2) / R;
+        have pol_lb := ((a + s1 * xt) ^ 4 - a ^ 4) / (4 * s1 * xt);
+        have A := 3 * a ^ 2 + 1;
+        have B := a * (4 * R - 3 / R);
+        have w_sq := A ^ 2 - 2 * A * B * xt + B ^ 2;
+        have at_ := a / R;
+        have orig_int := 12 * R * a ^ 2 * (1 / 2 - 2 / 3 * at_ * xt + 1 / 4 * at_ ^ 2);
+        have rem := 4 * R ^ 3 - orig_int;
+        1 < pol_lb ∧ (rem ≤ 0 ∨ rem ^ 2 < w_sq)
+'SendovGap.quartic_two_channel_defeat_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zDerivAux : ℕ → List ℤ → List ℤ
+'SendovGap.zDerivAux' does not depend on any axioms
+SendovGap.zDeriv : List ℤ → List ℤ
+'SendovGap.zDeriv' does not depend on any axioms
+SendovGap.zHomogEval : List ℤ → ℤ → ℤ → ℤ
+'SendovGap.zHomogEval' depends on axioms: [propext]
+SendovGap.zQuadFacPoly : ℤ → ℤ → ℤ → List ℤ
+'SendovGap.zQuadFacPoly' does not depend on any axioms
+SendovGap.zLinFacPoly : ℤ → ℤ → List ℤ
+'SendovGap.zLinFacPoly' does not depend on any axioms
+SendovGap.zFacProd : ℤ → List (ℤ × ℤ × ℕ) → List (ℤ × ℕ) → List ℤ
+'SendovGap.zFacProd' does not depend on any axioms
+SendovGap.zSchurCohnStep : List ℤ → ℤ → Option (List ℤ)
+'SendovGap.zSchurCohnStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zSchurCohnLoop : ℕ → List ℤ → ℕ → ℤ → Bool
+'SendovGap.zSchurCohnLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zSchurCohnCheck : List ℤ → Bool
+'SendovGap.zSchurCohnCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.checkRealWitness : ℕ → ℤ → ℤ → ℤ → ℤ → ℤ → List ℤ → List (ℤ × ℤ × ℕ) → List (ℤ × ℕ) → Bool
+'SendovGap.checkRealWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.ZI : Type
+'SendovGap.ZI' does not depend on any axioms
+SendovGap.ziAdd : SendovGap.ZI → SendovGap.ZI → SendovGap.ZI
+'SendovGap.ziAdd' does not depend on any axioms
+SendovGap.ziSub : SendovGap.ZI → SendovGap.ZI → SendovGap.ZI
+'SendovGap.ziSub' does not depend on any axioms
+SendovGap.ziMul : SendovGap.ZI → SendovGap.ZI → SendovGap.ZI
+'SendovGap.ziMul' does not depend on any axioms
+SendovGap.ziConj : SendovGap.ZI → SendovGap.ZI
+'SendovGap.ziConj' does not depend on any axioms
+SendovGap.ziNormSq : SendovGap.ZI → ℤ
+'SendovGap.ziNormSq' does not depend on any axioms
+SendovGap.ziScaleZ : ℤ → SendovGap.ZI → SendovGap.ZI
+'SendovGap.ziScaleZ' does not depend on any axioms
+SendovGap.ziPolyAdd : List SendovGap.ZI → List SendovGap.ZI → List SendovGap.ZI
+'SendovGap.ziPolyAdd' does not depend on any axioms
+SendovGap.ziPolyScale : SendovGap.ZI → List SendovGap.ZI → List SendovGap.ZI
+'SendovGap.ziPolyScale' does not depend on any axioms
+SendovGap.ziPolyScaleZ : ℤ → List SendovGap.ZI → List SendovGap.ZI
+'SendovGap.ziPolyScaleZ' does not depend on any axioms
+SendovGap.ziPolyMul : List SendovGap.ZI → List SendovGap.ZI → List SendovGap.ZI
+'SendovGap.ziPolyMul' does not depend on any axioms
+SendovGap.ziPolyPow : List SendovGap.ZI → ℕ → List SendovGap.ZI
+'SendovGap.ziPolyPow' does not depend on any axioms
+SendovGap.ziDerivAux : ℕ → List SendovGap.ZI → List SendovGap.ZI
+'SendovGap.ziDerivAux' does not depend on any axioms
+SendovGap.ziDeriv : List SendovGap.ZI → List SendovGap.ZI
+'SendovGap.ziDeriv' does not depend on any axioms
+SendovGap.ziHomogEval : List SendovGap.ZI → ℤ → ℤ → SendovGap.ZI
+'SendovGap.ziHomogEval' depends on axioms: [propext]
+SendovGap.ziLinFacPoly : ℤ → ℤ → ℤ → List SendovGap.ZI
+'SendovGap.ziLinFacPoly' does not depend on any axioms
+SendovGap.ziFacProd : ℤ → List (ℤ × ℤ × ℕ) → List SendovGap.ZI
+'SendovGap.ziFacProd' does not depend on any axioms
+SendovGap.ziSchurCohnStep : List SendovGap.ZI → ℤ → Option (List SendovGap.ZI)
+'SendovGap.ziSchurCohnStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.ziSchurCohnLoop : ℕ → List SendovGap.ZI → ℕ → ℤ → Bool
+'SendovGap.ziSchurCohnLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.ziSchurCohnCheck : List SendovGap.ZI → Bool
+'SendovGap.ziSchurCohnCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.checkQIWitness : ℕ → ℤ → ℤ → ℤ → ℤ → ℤ → List SendovGap.ZI → List (ℤ × ℤ × ℕ) → Bool
+'SendovGap.checkQIWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.millerCs_n4 : List ℤ
+'SendovGap.millerCs_n4' does not depend on any axioms
+SendovGap.millerQuads_n4 : List (ℤ × ℤ × ℕ)
+'SendovGap.millerQuads_n4' does not depend on any axioms
+SendovGap.millerLins_n4 : List (ℤ × ℕ)
+'SendovGap.millerLins_n4' does not depend on any axioms
+SendovGap.miller_cert_n4 : SendovGap.checkRealWitness 4 48761 50000 991383 1000000 50000 SendovGap.millerCs_n4
+    SendovGap.millerQuads_n4 SendovGap.millerLins_n4 =
+  true
+'SendovGap.miller_cert_n4' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.millerCs_n5 : List ℤ
+'SendovGap.millerCs_n5' does not depend on any axioms
+SendovGap.millerQuads_n5 : List (ℤ × ℤ × ℕ)
+'SendovGap.millerQuads_n5' does not depend on any axioms
+SendovGap.millerLins_n5 : List (ℤ × ℕ)
+'SendovGap.millerLins_n5' does not depend on any axioms
+SendovGap.miller_cert_n5 : SendovGap.checkRealWitness 5 9899 10000 49841 50000 50000 SendovGap.millerCs_n5
+    SendovGap.millerQuads_n5 SendovGap.millerLins_n5 =
+  true
+'SendovGap.miller_cert_n5' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.millerCs_n6 : List ℤ
+'SendovGap.millerCs_n6' does not depend on any axioms
+SendovGap.millerQuads_n6 : List (ℤ × ℤ × ℕ)
+'SendovGap.millerQuads_n6' does not depend on any axioms
+SendovGap.millerLins_n6 : List (ℤ × ℕ)
+'SendovGap.millerLins_n6' does not depend on any axioms
+SendovGap.miller_cert_n6 : SendovGap.checkRealWitness 6 983 1250 1173 1250 2500 SendovGap.millerCs_n6
+    SendovGap.millerQuads_n6 SendovGap.millerLins_n6 =
+  true
+'SendovGap.miller_cert_n6' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.millerCs_n8 : List ℤ
+'SendovGap.millerCs_n8' does not depend on any axioms
+SendovGap.millerQuads_n8 : List (ℤ × ℤ × ℕ)
+'SendovGap.millerQuads_n8' does not depend on any axioms
+SendovGap.millerLins_n8 : List (ℤ × ℕ)
+'SendovGap.millerLins_n8' does not depend on any axioms
+SendovGap.miller_cert_n8 : SendovGap.checkRealWitness 8 454 625 4659 5000 5000 SendovGap.millerCs_n8
+    SendovGap.millerQuads_n8 SendovGap.millerLins_n8 =
+  true
+'SendovGap.miller_cert_n8' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.millerCs_n11 : List ℤ
+'SendovGap.millerCs_n11' does not depend on any axioms
+SendovGap.millerQuads_n11 : List (ℤ × ℤ × ℕ)
+'SendovGap.millerQuads_n11' does not depend on any axioms
+SendovGap.millerLins_n11 : List (ℤ × ℕ)
+'SendovGap.millerLins_n11' does not depend on any axioms
+SendovGap.miller_cert_n11 : SendovGap.checkRealWitness 11 4231 5000 957721 1000000 5000 SendovGap.millerCs_n11
+    SendovGap.millerQuads_n11 SendovGap.millerLins_n11 =
+  true
+'SendovGap.miller_cert_n11' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.millerCs_n12 : List ℤ
+'SendovGap.millerCs_n12' does not depend on any axioms
+SendovGap.millerQuads_n12 : List (ℤ × ℤ × ℕ)
+'SendovGap.millerQuads_n12' does not depend on any axioms
+SendovGap.millerLins_n12 : List (ℤ × ℕ)
+'SendovGap.millerLins_n12' does not depend on any axioms
+SendovGap.miller_cert_n12 : SendovGap.checkRealWitness 12 4539 5000 972383 1000000 5000 SendovGap.millerCs_n12
+    SendovGap.millerQuads_n12 SendovGap.millerLins_n12 =
+  true
+'SendovGap.miller_cert_n12' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.millerCs_n15 : List ℤ
+'SendovGap.millerCs_n15' does not depend on any axioms
+SendovGap.millerQuads_n15 : List (ℤ × ℤ × ℕ)
+'SendovGap.millerQuads_n15' does not depend on any axioms
+SendovGap.millerLins_n15 : List (ℤ × ℕ)
+'SendovGap.millerLins_n15' does not depend on any axioms
+SendovGap.miller_cert_n15 : SendovGap.checkRealWitness 15 449 500 4857 5000 5000 SendovGap.millerCs_n15
+    SendovGap.millerQuads_n15 SendovGap.millerLins_n15 =
+  true
+'SendovGap.miller_cert_n15' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.millerCs_n20 : List ℤ
+'SendovGap.millerCs_n20' does not depend on any axioms
+SendovGap.millerQuads_n20 : List (ℤ × ℤ × ℕ)
+'SendovGap.millerQuads_n20' does not depend on any axioms
+SendovGap.millerLins_n20 : List (ℤ × ℕ)
+'SendovGap.millerLins_n20' does not depend on any axioms
+SendovGap.miller_cert_n20 : SendovGap.checkRealWitness 20 4371 5000 4833 5000 5000 SendovGap.millerCs_n20
+    SendovGap.millerQuads_n20 SendovGap.millerLins_n20 =
+  true
+'SendovGap.miller_cert_n20' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.millerCs_n25 : List ℤ
+'SendovGap.millerCs_n25' does not depend on any axioms
+SendovGap.millerQuads_n25 : List (ℤ × ℤ × ℕ)
+'SendovGap.millerQuads_n25' does not depend on any axioms
+SendovGap.millerLins_n25 : List (ℤ × ℕ)
+'SendovGap.millerLins_n25' does not depend on any axioms
+SendovGap.miller_cert_n25 : SendovGap.checkRealWitness 25 897 1000 486457 500000 5000 SendovGap.millerCs_n25
+    SendovGap.millerQuads_n25 SendovGap.millerLins_n25 =
+  true
+'SendovGap.miller_cert_n25' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.millerCs_n30 : List ℤ
+'SendovGap.millerCs_n30' does not depend on any axioms
+SendovGap.millerQuads_n30 : List (ℤ × ℤ × ℕ)
+'SendovGap.millerQuads_n30' does not depend on any axioms
+SendovGap.millerLins_n30 : List (ℤ × ℕ)
+'SendovGap.millerLins_n30' does not depend on any axioms
+SendovGap.miller_cert_n30 : SendovGap.checkRealWitness 30 913 1000 2443 2500 5000 SendovGap.millerCs_n30
+    SendovGap.millerQuads_n30 SendovGap.millerLins_n30 =
+  true
+'SendovGap.miller_cert_n30' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.millerCs_n12_qi : List SendovGap.ZI
+'SendovGap.millerCs_n12_qi' does not depend on any axioms
+SendovGap.millerFacs_n12_qi : List (ℤ × ℤ × ℕ)
+'SendovGap.millerFacs_n12_qi' does not depend on any axioms
+SendovGap.miller_cert_n12_qi : SendovGap.checkQIWitness 12 789 800 198969 200000 20000 SendovGap.millerCs_n12_qi
+    SendovGap.millerFacs_n12_qi =
+  true
+'SendovGap.miller_cert_n12_qi' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.miller_cert_n12_qi_nonreal : (SendovGap.millerCs_n12_qi.any fun c => c.2 != 0) = true
+'SendovGap.miller_cert_n12_qi_nonreal' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.poly_exists_root_of_sphere_bound : ∀ (P : Polynomial ℂ) (z₀ : ℂ) {ε m : ℝ},
+  0 < ε →
+    0 < m →
+      ‖Polynomial.eval z₀ P‖ < m →
+        (∀ z ∈ Metric.sphere z₀ ε, m ≤ ‖Polynomial.eval z P‖) → ∃ z ∈ Metric.closedBall z₀ ε, Polynomial.eval z P = 0
+'SendovGap.poly_exists_root_of_sphere_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.polyRev : ℕ → Polynomial ℂ → Polynomial ℂ
+'SendovGap.polyRev' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.polyRev_coeff : ∀ (d : ℕ) (p : Polynomial ℂ) (k : ℕ),
+  (SendovGap.polyRev d p).coeff k = if k ≤ d then (starRingEnd ℂ) (p.coeff (d - k)) else 0
+'SendovGap.polyRev_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.polyRev_natDegree_le : ∀ (d : ℕ) (p : Polynomial ℂ), (SendovGap.polyRev d p).natDegree ≤ d
+'SendovGap.polyRev_natDegree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.polyRev_eval_unit_circle : ∀ {d : ℕ} {p : Polynomial ℂ},
+  p.natDegree ≤ d →
+    ∀ {z : ℂ}, ‖z‖ = 1 → Polynomial.eval z (SendovGap.polyRev d p) = z ^ d * (starRingEnd ℂ) (Polynomial.eval z p)
+'SendovGap.polyRev_eval_unit_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.polyRev_norm_unit_circle : ∀ {d : ℕ} {p : Polynomial ℂ},
+  p.natDegree ≤ d → ∀ {z : ℂ}, ‖z‖ = 1 → ‖Polynomial.eval z (SendovGap.polyRev d p)‖ = ‖Polynomial.eval z p‖
+'SendovGap.polyRev_norm_unit_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.schurCohn_step_open_disk : ∀ {d : ℕ} {p q : Polynomial ℂ},
+  1 ≤ d →
+    p.natDegree ≤ d →
+      ‖p.coeff 0‖ < ‖p.coeff d‖ →
+        Polynomial.X * q =
+            Polynomial.C ((starRingEnd ℂ) (p.coeff d)) * p - Polynomial.C (p.coeff 0) * SendovGap.polyRev d p →
+          (∀ (z : ℂ), Polynomial.eval z q = 0 → ‖z‖ < 1) → ∀ (z : ℂ), Polynomial.eval z p = 0 → ‖z‖ < 1
+'SendovGap.schurCohn_step_open_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zPolyToC : List ℤ → Polynomial ℂ
+'SendovGap.zPolyToC' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zPolyToC_coeff : ∀ (cs : List ℤ) (k : ℕ), (SendovGap.zPolyToC cs).coeff k = ↑(cs.getD k 0)
+'SendovGap.zPolyToC_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zPolyToC_natDegree_le : ∀ (cs : List ℤ), (SendovGap.zPolyToC cs).natDegree ≤ cs.length - 1
+'SendovGap.zPolyToC_natDegree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.list_getD_last_eq : ∀ {α : Type u_1} [inst : Inhabited α] (l : List α),
+  l ≠ [] → ∀ (d : α), l.getD (l.length - 1) d = l.getLast!
+'SendovGap.list_getD_last_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zPolyToC_natDegree_eq : ∀ (cs : List ℤ),
+  cs ≠ [] →
+    cs.getLast! ≠ 0 →
+      (SendovGap.zPolyToC cs).natDegree = cs.length - 1 ∧ (SendovGap.zPolyToC cs).leadingCoeff = ↑cs.getLast!
+'SendovGap.zPolyToC_natDegree_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zPolyToC_add : ∀ (p q : List ℤ),
+  SendovGap.zPolyToC (SendovGap.zPolyAdd p q) = SendovGap.zPolyToC p + SendovGap.zPolyToC q
+'SendovGap.zPolyToC_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zPolyToC_scale : ∀ (s : ℤ) (p : List ℤ),
+  SendovGap.zPolyToC (SendovGap.zPolyScale s p) = Polynomial.C ↑s * SendovGap.zPolyToC p
+'SendovGap.zPolyToC_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zPolyToC_mul : ∀ (p q : List ℤ),
+  SendovGap.zPolyToC (SendovGap.zPolyMul p q) = SendovGap.zPolyToC p * SendovGap.zPolyToC q
+'SendovGap.zPolyToC_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zPolyToC_pow : ∀ (p : List ℤ) (m : ℕ), SendovGap.zPolyToC (SendovGap.zPolyPow p m) = SendovGap.zPolyToC p ^ m
+'SendovGap.zPolyToC_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zDerivAux_getD : ∀ (k : ℕ) (cs : List ℤ) (i : ℕ), (SendovGap.zDerivAux k cs).getD i 0 = ↑(k + i) * cs.getD i 0
+'SendovGap.zDerivAux_getD' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zPolyToC_deriv : ∀ (cs : List ℤ),
+  Polynomial.derivative (SendovGap.zPolyToC cs) = SendovGap.zPolyToC (SendovGap.zDeriv cs)
+'SendovGap.zPolyToC_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zHomogEval_eq : ∀ (cs : List ℤ) (aN aD : ℤ),
+  ↑aD ≠ 0 →
+    ↑(SendovGap.zHomogEval cs aN aD) = ↑aD ^ (cs.length - 1) * Polynomial.eval (↑aN / ↑aD) (SendovGap.zPolyToC cs)
+'SendovGap.zHomogEval_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.zSchurCohnStep_sound : ∀ {cs nxt : List ℤ} {divK : ℤ},
+  SendovGap.zSchurCohnStep cs divK = some nxt →
+    2 ≤ cs.length ∧
+      nxt.length = cs.length - 1 ∧
+        0 < divK ∧
+          ‖(SendovGap.zPolyToC cs).coeff 0‖ < ‖(SendovGap.zPolyToC cs).coeff (cs.length - 1)‖ ∧
+            Polynomial.X * (Polynomial.C ↑divK * SendovGap.zPolyToC nxt) =
+              Polynomial.C ((starRingEnd ℂ) ((SendovGap.zPolyToC cs).coeff (cs.length - 1))) * SendovGap.zPolyToC cs -
+                Polynomial.C ((SendovGap.zPolyToC cs).coeff 0) *
+                  SendovGap.polyRev (cs.length - 1) (SendovGap.zPolyToC cs)
+'SendovGap.zSchurCohnStep_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zSchurCohnLoop_sound : ∀ (fuel : ℕ) (cs : List ℤ) (stepIdx : ℕ) (prevLead : ℤ),
+  SendovGap.zSchurCohnLoop fuel cs stepIdx prevLead = true →
+    ∀ (z : ℂ), Polynomial.eval z (SendovGap.zPolyToC cs) = 0 → ‖z‖ < 1
+'SendovGap.zSchurCohnLoop_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.zSchurCohnCheck_sound : ∀ {cs : List ℤ},
+  SendovGap.zSchurCohnCheck cs = true → ∀ (z : ℂ), Polynomial.eval z (SendovGap.zPolyToC cs) = 0 → ‖z‖ < 1
+'SendovGap.zSchurCohnCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.realWitness_upper_bound : ∀ {deg : ℕ} {aN aD rN rD wD : ℤ} {cs : List ℤ} {quads : List (ℤ × ℤ × ℕ)}
+  {lins : List (ℤ × ℕ)},
+  SendovGap.checkRealWitness deg aN aD rN rD wD cs quads lins = true →
+    ∀ (c : ℝ), SendovGap.IsValidSendovGapConst deg c → c ≤ (1 - ↑rN / ↑rD) / (↑aN / ↑aD * (1 - ↑aN / ↑aD))
+'SendovGap.realWitness_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.ziToC : SendovGap.ZI → ℂ
+'SendovGap.ziToC' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.ziPolyToC : List SendovGap.ZI → Polynomial ℂ
+'SendovGap.ziPolyToC' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.ziToC_add : ∀ (x y : SendovGap.ZI),
+  SendovGap.ziToC (SendovGap.ziAdd x y) = SendovGap.ziToC x + SendovGap.ziToC y
+'SendovGap.ziToC_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.ziToC_sub : ∀ (x y : SendovGap.ZI),
+  SendovGap.ziToC (SendovGap.ziSub x y) = SendovGap.ziToC x - SendovGap.ziToC y
+'SendovGap.ziToC_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.ziToC_mul : ∀ (x y : SendovGap.ZI),
+  SendovGap.ziToC (SendovGap.ziMul x y) = SendovGap.ziToC x * SendovGap.ziToC y
+'SendovGap.ziToC_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.ziToC_conj : ∀ (x : SendovGap.ZI), SendovGap.ziToC (SendovGap.ziConj x) = (starRingEnd ℂ) (SendovGap.ziToC x)
+'SendovGap.ziToC_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.ziToC_scaleZ : ∀ (s : ℤ) (x : SendovGap.ZI), SendovGap.ziToC (SendovGap.ziScaleZ s x) = ↑s * SendovGap.ziToC x
+'SendovGap.ziToC_scaleZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.ziToC_norm_sq : ∀ (x : SendovGap.ZI), ‖SendovGap.ziToC x‖ ^ 2 = ↑(SendovGap.ziNormSq x)
+'SendovGap.ziToC_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.ziPolyToC_coeff : ∀ (cs : List SendovGap.ZI) (k : ℕ),
+  (SendovGap.ziPolyToC cs).coeff k = SendovGap.ziToC (cs.getD k (0, 0))
+'SendovGap.ziPolyToC_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.ziPolyToC_natDegree_le : ∀ (cs : List SendovGap.ZI), (SendovGap.ziPolyToC cs).natDegree ≤ cs.length - 1
+'SendovGap.ziPolyToC_natDegree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.ziPolyToC_natDegree_eq : ∀ (cs : List SendovGap.ZI),
+  cs ≠ [] →
+    SendovGap.ziToC cs.getLast! ≠ 0 →
+      (SendovGap.ziPolyToC cs).natDegree = cs.length - 1 ∧
+        (SendovGap.ziPolyToC cs).leadingCoeff = SendovGap.ziToC cs.getLast!
+'SendovGap.ziPolyToC_natDegree_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.ziPolyToC_add : ∀ (p q : List SendovGap.ZI),
+  SendovGap.ziPolyToC (SendovGap.ziPolyAdd p q) = SendovGap.ziPolyToC p + SendovGap.ziPolyToC q
+'SendovGap.ziPolyToC_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.ziPolyToC_scale : ∀ (c : SendovGap.ZI) (p : List SendovGap.ZI),
+  SendovGap.ziPolyToC (SendovGap.ziPolyScale c p) = Polynomial.C (SendovGap.ziToC c) * SendovGap.ziPolyToC p
+'SendovGap.ziPolyToC_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.ziPolyToC_scaleZ : ∀ (s : ℤ) (p : List SendovGap.ZI),
+  SendovGap.ziPolyToC (SendovGap.ziPolyScaleZ s p) = Polynomial.C ↑s * SendovGap.ziPolyToC p
+'SendovGap.ziPolyToC_scaleZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.ziPolyToC_mul : ∀ (p q : List SendovGap.ZI),
+  SendovGap.ziPolyToC (SendovGap.ziPolyMul p q) = SendovGap.ziPolyToC p * SendovGap.ziPolyToC q
+'SendovGap.ziPolyToC_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.ziPolyToC_pow : ∀ (p : List SendovGap.ZI) (m : ℕ),
+  SendovGap.ziPolyToC (SendovGap.ziPolyPow p m) = SendovGap.ziPolyToC p ^ m
+'SendovGap.ziPolyToC_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.ziDerivAux_getD : ∀ (k : ℕ) (cs : List SendovGap.ZI) (i : ℕ),
+  (SendovGap.ziDerivAux k cs).getD i (0, 0) = SendovGap.ziScaleZ (↑(k + i)) (cs.getD i (0, 0))
+'SendovGap.ziDerivAux_getD' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.ziPolyToC_deriv : ∀ (cs : List SendovGap.ZI),
+  Polynomial.derivative (SendovGap.ziPolyToC cs) = SendovGap.ziPolyToC (SendovGap.ziDeriv cs)
+'SendovGap.ziPolyToC_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.ziHomogEval_eq : ∀ (cs : List SendovGap.ZI) (aN aD : ℤ),
+  ↑aD ≠ 0 →
+    SendovGap.ziToC (SendovGap.ziHomogEval cs aN aD) =
+      ↑aD ^ (cs.length - 1) * Polynomial.eval (↑aN / ↑aD) (SendovGap.ziPolyToC cs)
+'SendovGap.ziHomogEval_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.ziSchurCohnStep_sound : ∀ {cs nxt : List SendovGap.ZI} {divK : ℤ},
+  SendovGap.ziSchurCohnStep cs divK = some nxt →
+    2 ≤ cs.length ∧
+      nxt.length = cs.length - 1 ∧
+        0 < divK ∧
+          ‖(SendovGap.ziPolyToC cs).coeff 0‖ < ‖(SendovGap.ziPolyToC cs).coeff (cs.length - 1)‖ ∧
+            Polynomial.X * (Polynomial.C ↑divK * SendovGap.ziPolyToC nxt) =
+              Polynomial.C ((starRingEnd ℂ) ((SendovGap.ziPolyToC cs).coeff (cs.length - 1))) * SendovGap.ziPolyToC cs -
+                Polynomial.C ((SendovGap.ziPolyToC cs).coeff 0) *
+                  SendovGap.polyRev (cs.length - 1) (SendovGap.ziPolyToC cs)
+'SendovGap.ziSchurCohnStep_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.ziSchurCohnLoop_sound : ∀ (fuel : ℕ) (cs : List SendovGap.ZI) (stepIdx : ℕ) (prevLead : ℤ),
+  SendovGap.ziSchurCohnLoop fuel cs stepIdx prevLead = true →
+    ∀ (z : ℂ), Polynomial.eval z (SendovGap.ziPolyToC cs) = 0 → ‖z‖ < 1
+'SendovGap.ziSchurCohnLoop_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.ziSchurCohnCheck_sound : ∀ {cs : List SendovGap.ZI},
+  SendovGap.ziSchurCohnCheck cs = true → ∀ (z : ℂ), Polynomial.eval z (SendovGap.ziPolyToC cs) = 0 → ‖z‖ < 1
+'SendovGap.ziSchurCohnCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.qiWitness_upper_bound : ∀ {deg : ℕ} {aN aD rN rD wD : ℤ} {cs : List SendovGap.ZI} {facs : List (ℤ × ℤ × ℕ)},
+  SendovGap.checkQIWitness deg aN aD rN rD wD cs facs = true →
+    ∃ p,
+      SendovGap.HasUnitDiskRoots p deg (↑aN / ↑aD) ∧
+        (∀ (ζ : ℂ), (Polynomial.derivative p).IsRoot ζ → ↑rN / ↑rD ≤ ‖ζ - ↑↑aN / ↑↑aD‖) ∧
+          ((cs.any fun c => c.2 != 0) = true → ∃ k, (p.coeff k).im ≠ 0) ∧
+            ∀ (c : ℝ), SendovGap.IsValidSendovGapConst deg c → c ≤ (1 - ↑rN / ↑rD) / (↑aN / ↑aD * (1 - ↑aN / ↑aD))
+'SendovGap.qiWitness_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.miller_upper_n4 : ∀ (c : ℝ), SendovGap.IsValidSendovGapConst 4 c → c ≤ 3077500 / 8630697
+'SendovGap.miller_upper_n4' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.miller_upper_n5 : ∀ (c : ℝ), SendovGap.IsValidSendovGapConst 5 c → c ≤ 318000 / 999799
+'SendovGap.miller_upper_n5' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.miller_upper_n6 : ∀ (c : ℝ), SendovGap.IsValidSendovGapConst 6 c → c ≤ 96250 / 262461
+'SendovGap.miller_upper_n6' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.miller_upper_n8 : ∀ (c : ℝ), SendovGap.IsValidSendovGapConst 8 c → c ≤ 213125 / 621072
+'SendovGap.miller_upper_n8' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.miller_upper_n11 : ∀ (c : ℝ), SendovGap.IsValidSendovGapConst 11 c → c ≤ 1056975 / 3253639
+'SendovGap.miller_upper_n11' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.miller_upper_n12 : ∀ (c : ℝ), SendovGap.IsValidSendovGapConst 12 c → c ≤ 690425 / 2092479
+'SendovGap.miller_upper_n12' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.miller_upper_n15 : ∀ (c : ℝ), SendovGap.IsValidSendovGapConst 15 c → c ≤ 7150 / 22899
+'SendovGap.miller_upper_n15' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.miller_upper_n20 : ∀ (c : ℝ), SendovGap.IsValidSendovGapConst 20 c → c ≤ 835000 / 2749359
+'SendovGap.miller_upper_n20' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.miller_upper_n25 : ∀ (c : ℝ), SendovGap.IsValidSendovGapConst 25 c → c ≤ 27086 / 92391
+'SendovGap.miller_upper_n25' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.miller_upper_n30 : ∀ (c : ℝ), SendovGap.IsValidSendovGapConst 30 c → c ≤ 7600 / 26477
+'SendovGap.miller_upper_n30' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.miller_nonconj_qi_n12 : ∃ p,
+  SendovGap.HasUnitDiskRoots p 12 (789 / 800) ∧
+    (∃ k, (p.coeff k).im ≠ 0) ∧
+      (∀ (ζ : ℂ), (Polynomial.derivative p).IsRoot ζ → 198969 / 200000 ≤ ‖ζ - ↑(789 / 800)‖) ∧
+        ∀ (c : ℝ), SendovGap.IsValidSendovGapConst 12 c → c ≤ 16496 / 43395
+'SendovGap.miller_nonconj_qi_n12' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.refute_universal_one_third : ¬∀ n ≥ 3, SendovGap.IsValidSendovGapConst n (1 / 3)
+'SendovGap.refute_universal_one_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.refute_miller_2004_three_tenths : ¬∀ n ≥ 2, SendovGap.IsValidSendovGapConst n (3 / 10)
+'SendovGap.refute_miller_2004_three_tenths' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.quartic_two_sided_sandwich : SendovGap.IsValidSendovGapConst 4 (31 / 100) ∧
+  ∀ (c : ℝ), SendovGap.IsValidSendovGapConst 4 c → c ≤ 3077500 / 8630697
+'SendovGap.quartic_two_sided_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.unconditional_separation_c30_lt_3_10_lt_31_100_le_c4 : (∀ (c : ℝ),
+    SendovGap.IsValidSendovGapConst 30 c → c ≤ 7600 / 26477) ∧
+  (∀ (c : ℝ), SendovGap.IsValidSendovGapConst 25 c → c ≤ 27086 / 92391) ∧
+    7600 / 26477 < 27086 / 92391 ∧
+      27086 / 92391 < 3 / 10 ∧ 3 / 10 < 31 / 100 ∧ SendovGap.IsValidSendovGapConst 4 (31 / 100)
+'SendovGap.unconditional_separation_c30_lt_3_10_lt_31_100_le_c4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SendovGap.twoChannelBdryThreshold : ℕ → ℝ
+'SendovGap.twoChannelBdryThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.xiPol : ℕ → ℝ → ℝ
+'SendovGap.xiPol' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.xiOrig : ℕ → ℝ → ℝ
+'SendovGap.xiOrig' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.twoChannelBdryThreshold_denom_pos : ∀ {n : ℕ}, 3 ≤ n → 0 < ↑n ^ 3 - 4 * ↑n ^ 2 + 6 * ↑n - 5
+'SendovGap.twoChannelBdryThreshold_denom_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.twoChannelBdryThreshold_pos : ∀ {n : ℕ}, 3 ≤ n → 0 < SendovGap.twoChannelBdryThreshold n
+'SendovGap.twoChannelBdryThreshold_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.twoChannelBdryThreshold_at_3 : SendovGap.twoChannelBdryThreshold 3 = 1 / 3
+'SendovGap.twoChannelBdryThreshold_at_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.twoChannelBdryThreshold_at_4 : SendovGap.twoChannelBdryThreshold 4 = 59 / 228
+'SendovGap.twoChannelBdryThreshold_at_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.twoChannelBdryThreshold_lt_three_over_two_n : ∀ {n : ℕ},
+  3 ≤ n → SendovGap.twoChannelBdryThreshold n < 3 / (2 * ↑n)
+'SendovGap.twoChannelBdryThreshold_lt_three_over_two_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.xiOrig_lt_xiPol_iff : ∀ {n : ℕ},
+  3 ≤ n → ∀ (c : ℝ), SendovGap.xiOrig n c < SendovGap.xiPol n c ↔ SendovGap.twoChannelBdryThreshold n < c
+'SendovGap.xiOrig_lt_xiPol_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.xtGL : ℝ → ℝ → ℝ
+'SendovGap.xtGL' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.gauss_lucas_x_tilde_lower_bound : ∀ {p : Polynomial ℂ} {m : ℕ} {a R : ℝ} {w : Fin m → ℂ},
+  1 ≤ m →
+    0 < a →
+      a < 1 →
+        0 < R →
+          SendovGap.HasUnitDiskRoots p (m + 1) a →
+            Polynomial.derivative p = Polynomial.C ↑(m + 1) * ∏ j, (Polynomial.X - Polynomial.C (w j)) →
+              (∀ (j : Fin m), R ≤ ‖w j - ↑a‖) → SendovGap.xtGL a R ≤ 1 / ↑m * ∑ j, (↑R / (↑a - w j)).re
+'SendovGap.gauss_lucas_x_tilde_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.polarQuad_at_xtGL : ∀ {a R t : ℝ},
+  0 < a →
+    0 < R →
+      SendovGap.polarQuad a R (SendovGap.xtGL a R) t = 1 - (1 - a ^ 2) * (1 - t) - ((1 - a ^ 2) / R) ^ 2 * t * (1 - t)
+'SendovGap.polarQuad_at_xtGL' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.polarQuad_at_xtGL_lt_one : ∀ {a R t : ℝ},
+  0 < a → a < 1 → 0 < R → 0 ≤ t → t < 1 → SendovGap.polarQuad a R (SendovGap.xtGL a R) t < 1
+'SendovGap.polarQuad_at_xtGL_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.polar_integral_at_xtGL_lt_one : ∀ {m : ℕ} {a R : ℝ},
+  1 ≤ m →
+    0 < a →
+      a < 1 →
+        0 < R →
+          -1 ≤ SendovGap.xtGL a R → ∫ (t : ℝ) in 0..1, SendovGap.polarQuad a R (SendovGap.xtGL a R) t ^ (↑m / 2) < 1
+'SendovGap.polar_integral_at_xtGL_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.polar_strictly_implies_gt_xtGL : ∀ {m : ℕ} {a R xt : ℝ},
+  1 ≤ m →
+    0 < a →
+      a < 1 →
+        0 < R →
+          -1 ≤ SendovGap.xtGL a R →
+            -1 ≤ xt → 1 ≤ ∫ (t : ℝ) in 0..1, SendovGap.polarQuad a R xt t ^ (↑m / 2) → SendovGap.xtGL a R < xt
+'SendovGap.polar_strictly_implies_gt_xtGL' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.singleClusterPoly : ℕ → ℝ → ℝ → Polynomial ℂ
+'SendovGap.singleClusterPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.sc2SingleClusterQ0 : ℕ → ℝ → ℝ → ℝ
+'SendovGap.sc2SingleClusterQ0' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.sc2SingleClusterQp0 : ℕ → ℝ → ℝ → ℝ
+'SendovGap.sc2SingleClusterQp0' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.sc2SingleClusterE1 : ℕ → ℝ → ℝ → ℝ
+'SendovGap.sc2SingleClusterE1' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.sc2SingleClusterMargin : ℕ → ℝ → ℝ → ℝ
+'SendovGap.sc2SingleClusterMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.sc2SingleClusterMargin_nonneg_of_unit_disk : ∀ {m : ℕ},
+  2 ≤ m →
+    ∀ {c ε : ℝ},
+      0 < ε →
+        ε < 1 →
+          SendovGap.HasUnitDiskRoots (SendovGap.singleClusterPoly (m + 1) (1 - ε) (1 - c * (1 - ε) * ε)) (m + 1)
+              (1 - ε) →
+            0 ≤ SendovGap.sc2SingleClusterMargin (m + 1) c ε
+'SendovGap.sc2SingleClusterMargin_nonneg_of_unit_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.hasDerivAt_sc2SingleClusterQ0 : ∀ {n : ℕ},
+  4 ≤ n → ∀ (c : ℝ), HasDerivAt (SendovGap.sc2SingleClusterQ0 n c) (1 - ↑n * c) 0
+'SendovGap.hasDerivAt_sc2SingleClusterQ0' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.hasDerivAt_sc2SingleClusterQp0 : ∀ {n : ℕ},
+  4 ≤ n → ∀ (c : ℝ), HasDerivAt (SendovGap.sc2SingleClusterQp0 n c) (2 - ↑n * c) 0
+'SendovGap.hasDerivAt_sc2SingleClusterQp0' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.sc2SingleClusterMargin_tendsto_slope : ∀ {n : ℕ},
+  4 ≤ n →
+    ∀ {c : ℝ},
+      c < 1 / 2 →
+        Filter.Tendsto (fun ε => SendovGap.sc2SingleClusterMargin n c ε / ε) (nhdsWithin 0 (Set.Ioi 0))
+          (nhds ((3 * c - 1) * ↑n))
+'SendovGap.sc2SingleClusterMargin_tendsto_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.sc2_single_cluster_eliminates_below_one_third : ∀ {n : ℕ},
+  4 ≤ n →
+    ∀ {c : ℝ},
+      c < 1 / 3 →
+        ∃ ε₀ > 0,
+          ∀ ε ∈ Set.Ioo 0 ε₀,
+            ¬SendovGap.HasUnitDiskRoots (SendovGap.singleClusterPoly n (1 - ε) (1 - c * (1 - ε) * ε)) n (1 - ε)
+'SendovGap.sc2_single_cluster_eliminates_below_one_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.sc2_single_cluster_feasible_above_one_third : ∀ {n : ℕ},
+  4 ≤ n → ∀ {c : ℝ}, 1 / 3 < c → c < 1 / 2 → ∃ ε₀ > 0, ∀ ε ∈ Set.Ioo 0 ε₀, 0 < SendovGap.sc2SingleClusterMargin n c ε
+'SendovGap.sc2_single_cluster_feasible_above_one_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.quadratic_sendov_gap_half : SendovGap.IsValidSendovGapConst 2 (1 / 2)
+'SendovGap.quadratic_sendov_gap_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zCenterMarginPoly : ℕ → List ℤ
+'SendovGap.zCenterMarginPoly' does not depend on any axioms
+SendovGap.zCenterMarginPoly_eval : ∀ (m : ℕ) (a : ℝ),
+  have R := 1 - 1 / 2 * a * (1 - a);
+  SendovGap.zPolyEval (SendovGap.zCenterMarginPoly m) a =
+    2 ^ (m + 1) * (↑(m + 1) * R ^ m * (1 - a ^ 2) - ((a * R + (1 - a ^ 2)) ^ (m + 1) - (a * R) ^ (m + 1)))
+'SendovGap.zCenterMarginPoly_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.zCenterMarginPoly_cert_3 : SendovGap.zBernsteinPosOn (SendovGap.zCenterMarginPoly 2) 0 1 3 = true
+'SendovGap.zCenterMarginPoly_cert_3' depends on axioms: [propext]
+SendovGap.zCenterMarginPoly_cert_4 : SendovGap.zBernsteinPosOn (SendovGap.zCenterMarginPoly 3) 0 1 4 = true
+'SendovGap.zCenterMarginPoly_cert_4' depends on axioms: [propext]
+SendovGap.choose_div_pow_le_inv_factorial : ∀ (n j : ℕ), 1 ≤ n → ↑(n.choose j) / ↑n ^ j ≤ 1 / ↑j.factorial
+'SendovGap.choose_div_pow_le_inv_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.two_pow_pred_le_factorial : ∀ (j : ℕ), 1 ≤ j → 2 ^ (j - 1) ≤ j.factorial
+'SendovGap.two_pow_pred_le_factorial' depends on axioms: [propext, Quot.sound]
+SendovGap.factorial_ge_24_mul_five_pow : ∀ (j : ℕ), 4 ≤ j → 24 * 5 ^ (j - 4) ≤ j.factorial
+'SendovGap.factorial_ge_24_mul_five_pow' depends on axioms: [propext, Quot.sound]
+@SendovGap.one_add_inv_pow_lt_three : ∀ {n : ℕ}, 1 ≤ n → (1 + 1 / ↑n) ^ n < 3
+'SendovGap.one_add_inv_pow_lt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.pow_one_add_five_over_three_n_le : ∀ {n : ℕ}, 6 ≤ n → (1 + 5 / (3 * ↑n)) ^ n ≤ 6881 / 1296
+'SendovGap.pow_one_add_five_over_three_n_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.center_window_inv_n : ∀ {n : ℕ},
+  2 ≤ n →
+    ∀ {p : Polynomial ℂ} {a : ℝ},
+      SendovGap.HasUnitDiskRoots p n a → a ≤ 1 / ↑n → SendovGap.SatisfiesSendovGap p a (1 - 1 / 2 * a * (1 - a))
+'SendovGap.center_window_inv_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.le_three_pow_pred : ∀ (k : ℕ), 1 ≤ k → k ≤ 3 ^ (k - 1)
+'SendovGap.le_three_pow_pred' depends on axioms: [propext, Quot.sound]
+@SendovGap.center_window_log : ∀ {n k : ℕ},
+  6 ≤ n →
+    1 ≤ k →
+      2 * 3 ^ k ≤ n →
+        ∀ {p : Polynomial ℂ} {a : ℝ},
+          SendovGap.HasUnitDiskRoots p n a →
+            a ≤ ↑k / (2 * ↑n) → SendovGap.SatisfiesSendovGap p a (1 - 1 / 2 * a * (1 - a))
+'SendovGap.center_window_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.center_window_nat_log : ∀ {n : ℕ},
+  6 ≤ n →
+    ∀ {p : Polynomial ℂ} {a : ℝ},
+      SendovGap.HasUnitDiskRoots p n a →
+        a ≤ ↑(Nat.log 3 (n / 2)) / (2 * ↑n) → SendovGap.SatisfiesSendovGap p a (1 - 1 / 2 * a * (1 - a))
+'SendovGap.center_window_nat_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.borceaOddOmega : ℝ → ℂ
+'SendovGap.borceaOddOmega' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.borceaEvenOmega : ℝ → ℂ
+'SendovGap.borceaEvenOmega' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.norm_borceaOddOmega : ∀ {a : ℝ}, 0 ≤ a → a ≤ 1 → ‖SendovGap.borceaOddOmega a‖ = 1
+'SendovGap.norm_borceaOddOmega' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.norm_borceaEvenOmega : ∀ {a : ℝ}, 0 ≤ a → a ≤ 1 → ‖SendovGap.borceaEvenOmega a‖ = 1
+'SendovGap.norm_borceaEvenOmega' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.borceaCapRoots : (n : ℕ) → ℝ → Fin n → ℂ
+'SendovGap.borceaCapRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.borceaCapPoly : ℕ → ℝ → Polynomial ℂ
+'SendovGap.borceaCapPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.sum_alt_pm_one : ∀ (r : ℕ), (∑ i ∈ Finset.range (2 * r), if i % 2 = 0 then 1 else -1) = 0
+'SendovGap.sum_alt_pm_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.borceaCapRoots_norm_rest : ∀ {n : ℕ},
+  3 ≤ n → ∀ {a : ℝ}, 0 ≤ a → a ≤ 1 → ∀ (k : Fin n), ↑k ≠ 0 → ‖SendovGap.borceaCapRoots n a k‖ = 1
+'SendovGap.borceaCapRoots_norm_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.borceaCapPoly_hasUnitDiskRoots : ∀ {n : ℕ},
+  3 ≤ n → ∀ {a : ℝ}, 0 ≤ a → a ≤ 1 → SendovGap.HasUnitDiskRoots (SendovGap.borceaCapPoly n a) n a
+'SendovGap.borceaCapPoly_hasUnitDiskRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.borceaCapRoots_centroid_zero : ∀ {n : ℕ},
+  3 ≤ n → ∀ (a : ℝ), SendovGap.rootCentroid (SendovGap.borceaCapRoots n a) = 0
+'SendovGap.borceaCapRoots_centroid_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.borceaCapRoots_twoVarianceSq : ∀ {n : ℕ},
+  3 ≤ n → ∀ {a : ℝ}, 0 ≤ a → a ≤ 1 → SendovGap.rootTwoVarianceSq (SendovGap.borceaCapRoots n a) = 1 - (1 - a ^ 2) / ↑n
+'SendovGap.borceaCapRoots_twoVarianceSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.borcea_two_variance_cannot_exceed_inv_n : ∀ {n : ℕ},
+  3 ≤ n →
+    ∀ {c : ℝ},
+      1 / ↑n < c →
+        ∃ a ∈ Set.Ioo 0 1, 1 - c * a * (1 - a) < √(SendovGap.rootTwoVarianceSq (SendovGap.borceaCapRoots n a))
+'SendovGap.borcea_two_variance_cannot_exceed_inv_n' depends on axioms: [propext, Classical.choice, Quot.sound]
