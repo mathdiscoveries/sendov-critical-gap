@@ -190,7 +190,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated review)"
-  notes: "Verified via SendovGap/Verify.lean (429/429 public declarations, zero sorry, zero native_decide, standard axioms only), SendovGap/Sanity.lean, and official lake comparator (45/45 compared theorems). Blind cross-family statement-fidelity audit and Palomar submission are pending for this commit. No human mathematician has yet refereed the proof."
+  notes: "Verified via SendovGap/Verify.lean (429/429 public declarations, zero sorry, zero native_decide, standard axioms only), SendovGap/Sanity.lean, official lake comparator (45/45 compared theorems), and blind cross-family statement-fidelity audit (SendovGap/fidelity.json and SendovGap/audit.md). Palomar submission is pending for this commit. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "SendovGap"
