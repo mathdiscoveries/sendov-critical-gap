@@ -344,6 +344,14 @@
       "kind": "junk_value_api"
     },
     {
+      "declaration": "SendovGap.companion_two_channel_bounds_4_to_20",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
       "declaration": "SendovGap.cubic_sendov_gap_exact",
       "details": [
         "HDiv.hDiv",
@@ -895,6 +903,15 @@
       "statement": "∀ {m : ℕ} (z : Fin m → ℂ), (∀ (j : Fin m), ‖z j‖ ≤ 1) → ‖∑ j : Fin m, ∏ k ∈ Finset.univ.erase j, z k - (starRingEnd ℂ) (∑ j : Fin m, z j) * ∏ j : Fin m, z j‖ ≤ 1 - ‖∏ j : Fin m, z j‖ ^ 2",
       "statement_sha256": "7f2deb50134fc0f49aed6f058fbb7ccc491c5340ccc28a9950a8761e006247d4",
       "statement_typed": "∀ {m : ℕ} (z : Fin m → ℂ), (∀ (j : Fin m), ‖z j‖ ≤ 1) → ‖∑ j : Fin m, ∏ k ∈ Finset.univ.erase j, z k - (starRingEnd ℂ : ℂ → ℂ) (∑ j : Fin m, z j) * ∏ j : Fin m, z j‖ ≤ 1 - ‖∏ j : Fin m, z j‖ ^ 2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SendovGap.companion_two_channel_bounds_4_to_20",
+      "statement": "SendovGap.IsValidSendovGapConst 4 (11 / 50) ∧ ∀ (n : ℕ), 5 ≤ n → n ≤ 20 → SendovGap.IsValidSendovGapConst n (1 / ↑n)",
+      "statement_sha256": "392cab7121eccc6bad4214ba65c07c0fa54d85d1b54ba17c0c499f0c9f23818a",
+      "statement_typed": "SendovGap.IsValidSendovGapConst 4 (11 / 50) ∧ ∀ (n : ℕ), 5 ≤ n → n ≤ 20 → SendovGap.IsValidSendovGapConst n (1 / (↑n : ℝ))"
     },
     {
       "name": "SendovGap.cubic_sendov_gap_exact",

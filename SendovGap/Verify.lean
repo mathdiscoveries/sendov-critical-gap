@@ -11,8 +11,10 @@ public import SendovGap
 # SendovGap.Verify
 
 Pure-kernel declaration & axiom audit covering 100% of public declarations
-across every module of `SendovGap` (`Basic`, `QuarticCert`, `CubicAndQuartic`,
-`MillerCert`, `MillerRefutation`, `BoundaryAndWindows`, `Supporting`).
+across every module of `SendovGap` (`Defs`, `Basic`, `QuarticCert`, `CubicAndQuartic`,
+`MillerCert`, `MillerRefutation`, `BoundaryAndWindows`, `Supporting`, `PackedHorner`,
+`CompanionAnalytic`, `CompanionCertA`, `CompanionCertB`, `CompanionCertC`,
+`CompanionCertD`, `CompanionTwoChannel`).
 -/
 
 -- === Basic.lean (74 public declarations) ===
@@ -886,3 +888,561 @@ across every module of `SendovGap` (`Basic`, `QuarticCert`, `CubicAndQuartic`,
 #print axioms SendovGap.two_channel_boundary_feasible
 #check @SendovGap.isValidSendovGapConst_neg_two_mul
 #print axioms SendovGap.isValidSendovGapConst_neg_two_mul
+
+-- === PackedHorner.lean (44 public declarations) ===
+#check @SendovGap.listNorm1
+#print axioms SendovGap.listNorm1
+#check @SendovGap.evalDescZAux
+#print axioms SendovGap.evalDescZAux
+#check @SendovGap.evalDescZ
+#print axioms SendovGap.evalDescZ
+#check @SendovGap.evalDescRealAux
+#print axioms SendovGap.evalDescRealAux
+#check @SendovGap.evalDescReal
+#print axioms SendovGap.evalDescReal
+#check @SendovGap.toPolyDescAux
+#print axioms SendovGap.toPolyDescAux
+#check @SendovGap.toPolyDesc
+#print axioms SendovGap.toPolyDesc
+#check @SendovGap.toPolyDescAux_eval
+#print axioms SendovGap.toPolyDescAux_eval
+#check @SendovGap.toPolyDesc_eval
+#print axioms SendovGap.toPolyDesc_eval
+#check @SendovGap.toPolyDescAux_aeval
+#print axioms SendovGap.toPolyDescAux_aeval
+#check @SendovGap.toPolyDesc_aeval
+#print axioms SendovGap.toPolyDesc_aeval
+#check @SendovGap.polyNorm1
+#print axioms SendovGap.polyNorm1
+#check @SendovGap.polyNorm1_eq_sum_range
+#print axioms SendovGap.polyNorm1_eq_sum_range
+#check @SendovGap.polyNorm1_coeff_le
+#print axioms SendovGap.polyNorm1_coeff_le
+#check @SendovGap.polyNorm1_sum_range_le
+#print axioms SendovGap.polyNorm1_sum_range_le
+#check @SendovGap.polyNorm1_zero
+#print axioms SendovGap.polyNorm1_zero
+#check @SendovGap.polyNorm1_C
+#print axioms SendovGap.polyNorm1_C
+#check @SendovGap.polyNorm1_one
+#print axioms SendovGap.polyNorm1_one
+#check @SendovGap.polyNorm1_X
+#print axioms SendovGap.polyNorm1_X
+#check @SendovGap.polyNorm1_neg
+#print axioms SendovGap.polyNorm1_neg
+#check @SendovGap.polyNorm1_add_le
+#print axioms SendovGap.polyNorm1_add_le
+#check @SendovGap.polyNorm1_sub_le
+#print axioms SendovGap.polyNorm1_sub_le
+#check @SendovGap.polyNorm1_finset_sum_le
+#print axioms SendovGap.polyNorm1_finset_sum_le
+#check @SendovGap.polyNorm1_C_mul
+#print axioms SendovGap.polyNorm1_C_mul
+#check @SendovGap.polyNorm1_X_mul
+#print axioms SendovGap.polyNorm1_X_mul
+#check @SendovGap.polyNorm1_X_pow_mul
+#print axioms SendovGap.polyNorm1_X_pow_mul
+#check @SendovGap.polyNorm1_mul_le
+#print axioms SendovGap.polyNorm1_mul_le
+#check @SendovGap.polyNorm1_pow_le
+#print axioms SendovGap.polyNorm1_pow_le
+#check @SendovGap.polyNorm1_toPolyDescAux_le
+#print axioms SendovGap.polyNorm1_toPolyDescAux_le
+#check @SendovGap.polyNorm1_toPolyDesc_le
+#print axioms SendovGap.polyNorm1_toPolyDesc_le
+#check @SendovGap.poly_eq_zero_of_eval_big
+#print axioms SendovGap.poly_eq_zero_of_eval_big
+#check @SendovGap.poly_eq_of_eval_big
+#print axioms SendovGap.poly_eq_of_eval_big
+#check @SendovGap.packedHornerAux
+#print axioms SendovGap.packedHornerAux
+#check @SendovGap.packedHorner
+#print axioms SendovGap.packedHorner
+#check @SendovGap.posDigits
+#print axioms SendovGap.posDigits
+#check @SendovGap.goodBox
+#print axioms SendovGap.goodBox
+#check @SendovGap.evalHomogRealAux
+#print axioms SendovGap.evalHomogRealAux
+#check @SendovGap.packedPolyAux
+#print axioms SendovGap.packedPolyAux
+#check @SendovGap.packedPoly
+#print axioms SendovGap.packedPoly
+#check @SendovGap.goodBox_sound
+#print axioms SendovGap.goodBox_sound
+#check @SendovGap.BoxSpec
+#print axioms SendovGap.BoxSpec
+#check @SendovGap.checkBoxesChain
+#print axioms SendovGap.checkBoxesChain
+#check @SendovGap.checkBoxesCover
+#print axioms SendovGap.checkBoxesCover
+#check @SendovGap.checkBoxesCover_sound
+#print axioms SendovGap.checkBoxesCover_sound
+
+-- === CompanionAnalytic.lean (66 public declarations) ===
+#check @SendovGap.lcmUpTo
+#print axioms SendovGap.lcmUpTo
+#check @SendovGap.lcmUpTo_pos
+#print axioms SendovGap.lcmUpTo_pos
+#check @SendovGap.dvd_lcmUpTo
+#print axioms SendovGap.dvd_lcmUpTo
+#check @SendovGap.lAdd
+#print axioms SendovGap.lAdd
+#check @SendovGap.lScale
+#print axioms SendovGap.lScale
+#check @SendovGap.convQuad
+#print axioms SendovGap.convQuad
+#check @SendovGap.convCubic
+#print axioms SendovGap.convCubic
+#check @SendovGap.lEval
+#print axioms SendovGap.lEval
+#check @SendovGap.lIntWeighted
+#print axioms SendovGap.lIntWeighted
+#check @SendovGap.lIntWeightedZ
+#print axioms SendovGap.lIntWeightedZ
+#check @SendovGap.lIntWeightedZ_eq
+#print axioms SendovGap.lIntWeightedZ_eq
+#check @SendovGap.lAdd_map
+#print axioms SendovGap.lAdd_map
+#check @SendovGap.lScale_map
+#print axioms SendovGap.lScale_map
+#check @SendovGap.convQuad_map
+#print axioms SendovGap.convQuad_map
+#check @SendovGap.convCubic_map
+#print axioms SendovGap.convCubic_map
+#check @SendovGap.lIntWeighted_map
+#print axioms SendovGap.lIntWeighted_map
+#check @SendovGap.lAdd_length_le
+#print axioms SendovGap.lAdd_length_le
+#check @SendovGap.convQuad_length_le
+#print axioms SendovGap.convQuad_length_le
+#check @SendovGap.convCubic_length_le
+#print axioms SendovGap.convCubic_length_le
+#check @SendovGap.lEval_lAdd
+#print axioms SendovGap.lEval_lAdd
+#check @SendovGap.lEval_lScale
+#print axioms SendovGap.lEval_lScale
+#check @SendovGap.lEval_convQuad
+#print axioms SendovGap.lEval_convQuad
+#check @SendovGap.lEval_convCubic
+#print axioms SendovGap.lEval_convCubic
+#check @SendovGap.lIntWeighted_eq_integral
+#print axioms SendovGap.lIntWeighted_eq_integral
+#check @SendovGap.listPolyNorm1
+#print axioms SendovGap.listPolyNorm1
+#check @SendovGap.listPolyNorm1_lAdd_le
+#print axioms SendovGap.listPolyNorm1_lAdd_le
+#check @SendovGap.listPolyNorm1_lScale_le
+#print axioms SendovGap.listPolyNorm1_lScale_le
+#check @SendovGap.listPolyNorm1_convQuad_le
+#print axioms SendovGap.listPolyNorm1_convQuad_le
+#check @SendovGap.listPolyNorm1_convCubic_le
+#print axioms SendovGap.listPolyNorm1_convCubic_le
+#check @SendovGap.polyNorm1_lIntWeighted_le
+#print axioms SendovGap.polyNorm1_lIntWeighted_le
+#check @SendovGap.nR2mList
+#print axioms SendovGap.nR2mList
+#check @SendovGap.dpList
+#print axioms SendovGap.dpList
+#check @SendovGap.growList
+#print axioms SendovGap.growList
+#check @SendovGap.capList
+#print axioms SendovGap.capList
+#check @SendovGap.nR2mList_eval
+#print axioms SendovGap.nR2mList_eval
+#check @SendovGap.dpList_eval
+#print axioms SendovGap.dpList_eval
+#check @SendovGap.growList_eval
+#print axioms SendovGap.growList_eval
+#check @SendovGap.capList_eval
+#print axioms SendovGap.capList_eval
+#check @SendovGap.polarMarginGen
+#print axioms SendovGap.polarMarginGen
+#check @SendovGap.polarMarginEvalZ
+#print axioms SendovGap.polarMarginEvalZ
+#check @SendovGap.polarMarginPoly
+#print axioms SendovGap.polarMarginPoly
+#check @SendovGap.polarMarginBound
+#print axioms SendovGap.polarMarginBound
+#check @SendovGap.polarMarginGen_map
+#print axioms SendovGap.polarMarginGen_map
+#check @SendovGap.polarMarginPoly_eval
+#print axioms SendovGap.polarMarginPoly_eval
+#check @SendovGap.polarMarginPoly_aeval
+#print axioms SendovGap.polarMarginPoly_aeval
+#check @SendovGap.polyNorm1_polarMarginPoly_le
+#print axioms SendovGap.polyNorm1_polarMarginPoly_le
+#check @SendovGap.originMarginGen
+#print axioms SendovGap.originMarginGen
+#check @SendovGap.originMarginEvalZ
+#print axioms SendovGap.originMarginEvalZ
+#check @SendovGap.originMarginPoly
+#print axioms SendovGap.originMarginPoly
+#check @SendovGap.originMarginBound
+#print axioms SendovGap.originMarginBound
+#check @SendovGap.originMarginGen_map
+#print axioms SendovGap.originMarginGen_map
+#check @SendovGap.originMarginPoly_eval
+#print axioms SendovGap.originMarginPoly_eval
+#check @SendovGap.originMarginPoly_aeval
+#print axioms SendovGap.originMarginPoly_aeval
+#check @SendovGap.polyNorm1_originMarginPoly_le
+#print axioms SendovGap.polyNorm1_originMarginPoly_le
+#check @SendovGap.intervalIntegral_mul_sq_le
+#print axioms SendovGap.intervalIntegral_mul_sq_le
+#check @SendovGap.rpow_three_halves_add_le
+#print axioms SendovGap.rpow_three_halves_add_le
+#check @SendovGap.originQuad_anti_x
+#print axioms SendovGap.originQuad_anti_x
+#check @SendovGap.polar_cut_contradiction
+#print axioms SendovGap.polar_cut_contradiction
+#check @SendovGap.origin_cut_contradiction
+#print axioms SendovGap.origin_cut_contradiction
+#check @SendovGap.CutMode
+#print axioms SendovGap.CutMode
+#check @SendovGap.CutSpec
+#print axioms SendovGap.CutSpec
+#check @SendovGap.checkGlobal
+#print axioms SendovGap.checkGlobal
+#check @SendovGap.checkPartitionChain
+#print axioms SendovGap.checkPartitionChain
+#check @SendovGap.checkPartition
+#print axioms SendovGap.checkPartition
+#check @SendovGap.checkCut
+#print axioms SendovGap.checkCut
+#check @SendovGap.isValidSendovGapConst_of_cuts
+#print axioms SendovGap.isValidSendovGapConst_of_cuts
+
+-- === CompanionCertA.lean (63 public declarations) ===
+#check @SendovGap.globalBoxes_n4
+#print axioms SendovGap.globalBoxes_n4
+#check @SendovGap.cut_n4_0
+#print axioms SendovGap.cut_n4_0
+#check @SendovGap.cuts_n4
+#print axioms SendovGap.cuts_n4
+#check @SendovGap.companion_valid_n4
+#print axioms SendovGap.companion_valid_n4
+#check @SendovGap.globalBoxes_n5
+#print axioms SendovGap.globalBoxes_n5
+#check @SendovGap.cut_n5_0
+#print axioms SendovGap.cut_n5_0
+#check @SendovGap.cut_n5_1
+#print axioms SendovGap.cut_n5_1
+#check @SendovGap.cut_n5_2
+#print axioms SendovGap.cut_n5_2
+#check @SendovGap.cut_n5_3
+#print axioms SendovGap.cut_n5_3
+#check @SendovGap.cut_n5_4
+#print axioms SendovGap.cut_n5_4
+#check @SendovGap.cut_n5_5
+#print axioms SendovGap.cut_n5_5
+#check @SendovGap.cut_n5_6
+#print axioms SendovGap.cut_n5_6
+#check @SendovGap.cut_n5_7
+#print axioms SendovGap.cut_n5_7
+#check @SendovGap.cuts_n5
+#print axioms SendovGap.cuts_n5
+#check @SendovGap.companion_valid_n5
+#print axioms SendovGap.companion_valid_n5
+#check @SendovGap.globalBoxes_n6
+#print axioms SendovGap.globalBoxes_n6
+#check @SendovGap.cut_n6_0
+#print axioms SendovGap.cut_n6_0
+#check @SendovGap.cuts_n6
+#print axioms SendovGap.cuts_n6
+#check @SendovGap.companion_valid_n6
+#print axioms SendovGap.companion_valid_n6
+#check @SendovGap.globalBoxes_n7
+#print axioms SendovGap.globalBoxes_n7
+#check @SendovGap.cut_n7_0
+#print axioms SendovGap.cut_n7_0
+#check @SendovGap.cut_n7_1
+#print axioms SendovGap.cut_n7_1
+#check @SendovGap.cut_n7_2
+#print axioms SendovGap.cut_n7_2
+#check @SendovGap.cut_n7_3
+#print axioms SendovGap.cut_n7_3
+#check @SendovGap.cut_n7_4
+#print axioms SendovGap.cut_n7_4
+#check @SendovGap.cut_n7_5
+#print axioms SendovGap.cut_n7_5
+#check @SendovGap.cut_n7_6
+#print axioms SendovGap.cut_n7_6
+#check @SendovGap.cuts_n7
+#print axioms SendovGap.cuts_n7
+#check @SendovGap.companion_valid_n7
+#print axioms SendovGap.companion_valid_n7
+#check @SendovGap.globalBoxes_n8
+#print axioms SendovGap.globalBoxes_n8
+#check @SendovGap.cut_n8_0
+#print axioms SendovGap.cut_n8_0
+#check @SendovGap.cuts_n8
+#print axioms SendovGap.cuts_n8
+#check @SendovGap.companion_valid_n8
+#print axioms SendovGap.companion_valid_n8
+#check @SendovGap.globalBoxes_n9
+#print axioms SendovGap.globalBoxes_n9
+#check @SendovGap.cut_n9_0
+#print axioms SendovGap.cut_n9_0
+#check @SendovGap.cut_n9_1
+#print axioms SendovGap.cut_n9_1
+#check @SendovGap.cut_n9_2
+#print axioms SendovGap.cut_n9_2
+#check @SendovGap.cut_n9_3
+#print axioms SendovGap.cut_n9_3
+#check @SendovGap.cut_n9_4
+#print axioms SendovGap.cut_n9_4
+#check @SendovGap.cut_n9_5
+#print axioms SendovGap.cut_n9_5
+#check @SendovGap.cuts_n9
+#print axioms SendovGap.cuts_n9
+#check @SendovGap.companion_valid_n9
+#print axioms SendovGap.companion_valid_n9
+#check @SendovGap.globalBoxes_n10
+#print axioms SendovGap.globalBoxes_n10
+#check @SendovGap.cut_n10_0
+#print axioms SendovGap.cut_n10_0
+#check @SendovGap.cut_n10_1
+#print axioms SendovGap.cut_n10_1
+#check @SendovGap.cut_n10_2
+#print axioms SendovGap.cut_n10_2
+#check @SendovGap.cut_n10_3
+#print axioms SendovGap.cut_n10_3
+#check @SendovGap.cut_n10_4
+#print axioms SendovGap.cut_n10_4
+#check @SendovGap.cut_n10_5
+#print axioms SendovGap.cut_n10_5
+#check @SendovGap.cut_n10_6
+#print axioms SendovGap.cut_n10_6
+#check @SendovGap.cut_n10_7
+#print axioms SendovGap.cut_n10_7
+#check @SendovGap.cuts_n10
+#print axioms SendovGap.cuts_n10
+#check @SendovGap.companion_valid_n10
+#print axioms SendovGap.companion_valid_n10
+#check @SendovGap.globalBoxes_n11
+#print axioms SendovGap.globalBoxes_n11
+#check @SendovGap.cut_n11_0
+#print axioms SendovGap.cut_n11_0
+#check @SendovGap.cut_n11_1
+#print axioms SendovGap.cut_n11_1
+#check @SendovGap.cut_n11_2
+#print axioms SendovGap.cut_n11_2
+#check @SendovGap.cut_n11_3
+#print axioms SendovGap.cut_n11_3
+#check @SendovGap.cut_n11_4
+#print axioms SendovGap.cut_n11_4
+#check @SendovGap.cut_n11_5
+#print axioms SendovGap.cut_n11_5
+#check @SendovGap.cut_n11_6
+#print axioms SendovGap.cut_n11_6
+#check @SendovGap.cuts_n11
+#print axioms SendovGap.cuts_n11
+#check @SendovGap.companion_valid_n11
+#print axioms SendovGap.companion_valid_n11
+
+-- === CompanionCertB.lean (41 public declarations) ===
+#check @SendovGap.globalBoxes_n12
+#print axioms SendovGap.globalBoxes_n12
+#check @SendovGap.cut_n12_0
+#print axioms SendovGap.cut_n12_0
+#check @SendovGap.cut_n12_1
+#print axioms SendovGap.cut_n12_1
+#check @SendovGap.cut_n12_2
+#print axioms SendovGap.cut_n12_2
+#check @SendovGap.cut_n12_3
+#print axioms SendovGap.cut_n12_3
+#check @SendovGap.cut_n12_4
+#print axioms SendovGap.cut_n12_4
+#check @SendovGap.cut_n12_5
+#print axioms SendovGap.cut_n12_5
+#check @SendovGap.cuts_n12
+#print axioms SendovGap.cuts_n12
+#check @SendovGap.companion_valid_n12
+#print axioms SendovGap.companion_valid_n12
+#check @SendovGap.globalBoxes_n13
+#print axioms SendovGap.globalBoxes_n13
+#check @SendovGap.cut_n13_0
+#print axioms SendovGap.cut_n13_0
+#check @SendovGap.cut_n13_1
+#print axioms SendovGap.cut_n13_1
+#check @SendovGap.cut_n13_2
+#print axioms SendovGap.cut_n13_2
+#check @SendovGap.cut_n13_3
+#print axioms SendovGap.cut_n13_3
+#check @SendovGap.cut_n13_4
+#print axioms SendovGap.cut_n13_4
+#check @SendovGap.cut_n13_5
+#print axioms SendovGap.cut_n13_5
+#check @SendovGap.cut_n13_6
+#print axioms SendovGap.cut_n13_6
+#check @SendovGap.cuts_n13
+#print axioms SendovGap.cuts_n13
+#check @SendovGap.companion_valid_n13
+#print axioms SendovGap.companion_valid_n13
+#check @SendovGap.globalBoxes_n14
+#print axioms SendovGap.globalBoxes_n14
+#check @SendovGap.cut_n14_0
+#print axioms SendovGap.cut_n14_0
+#check @SendovGap.cut_n14_1
+#print axioms SendovGap.cut_n14_1
+#check @SendovGap.cut_n14_2
+#print axioms SendovGap.cut_n14_2
+#check @SendovGap.cut_n14_3
+#print axioms SendovGap.cut_n14_3
+#check @SendovGap.cut_n14_4
+#print axioms SendovGap.cut_n14_4
+#check @SendovGap.cut_n14_5
+#print axioms SendovGap.cut_n14_5
+#check @SendovGap.cuts_n14
+#print axioms SendovGap.cuts_n14
+#check @SendovGap.companion_valid_n14
+#print axioms SendovGap.companion_valid_n14
+#check @SendovGap.globalBoxes_n15
+#print axioms SendovGap.globalBoxes_n15
+#check @SendovGap.cut_n15_0
+#print axioms SendovGap.cut_n15_0
+#check @SendovGap.cut_n15_1
+#print axioms SendovGap.cut_n15_1
+#check @SendovGap.cut_n15_2
+#print axioms SendovGap.cut_n15_2
+#check @SendovGap.cut_n15_3
+#print axioms SendovGap.cut_n15_3
+#check @SendovGap.cut_n15_4
+#print axioms SendovGap.cut_n15_4
+#check @SendovGap.cut_n15_5
+#print axioms SendovGap.cut_n15_5
+#check @SendovGap.cut_n15_6
+#print axioms SendovGap.cut_n15_6
+#check @SendovGap.cut_n15_7
+#print axioms SendovGap.cut_n15_7
+#check @SendovGap.cut_n15_8
+#print axioms SendovGap.cut_n15_8
+#check @SendovGap.cut_n15_9
+#print axioms SendovGap.cut_n15_9
+#check @SendovGap.cuts_n15
+#print axioms SendovGap.cuts_n15
+#check @SendovGap.companion_valid_n15
+#print axioms SendovGap.companion_valid_n15
+
+-- === CompanionCertC.lean (35 public declarations) ===
+#check @SendovGap.globalBoxes_n16
+#print axioms SendovGap.globalBoxes_n16
+#check @SendovGap.cut_n16_0
+#print axioms SendovGap.cut_n16_0
+#check @SendovGap.cut_n16_1
+#print axioms SendovGap.cut_n16_1
+#check @SendovGap.cut_n16_2
+#print axioms SendovGap.cut_n16_2
+#check @SendovGap.cut_n16_3
+#print axioms SendovGap.cut_n16_3
+#check @SendovGap.cut_n16_4
+#print axioms SendovGap.cut_n16_4
+#check @SendovGap.cut_n16_5
+#print axioms SendovGap.cut_n16_5
+#check @SendovGap.cut_n16_6
+#print axioms SendovGap.cut_n16_6
+#check @SendovGap.cut_n16_7
+#print axioms SendovGap.cut_n16_7
+#check @SendovGap.cuts_n16
+#print axioms SendovGap.cuts_n16
+#check @SendovGap.companion_valid_n16
+#print axioms SendovGap.companion_valid_n16
+#check @SendovGap.globalBoxes_n17
+#print axioms SendovGap.globalBoxes_n17
+#check @SendovGap.cut_n17_0
+#print axioms SendovGap.cut_n17_0
+#check @SendovGap.cut_n17_1
+#print axioms SendovGap.cut_n17_1
+#check @SendovGap.cut_n17_2
+#print axioms SendovGap.cut_n17_2
+#check @SendovGap.cut_n17_3
+#print axioms SendovGap.cut_n17_3
+#check @SendovGap.cut_n17_4
+#print axioms SendovGap.cut_n17_4
+#check @SendovGap.cut_n17_5
+#print axioms SendovGap.cut_n17_5
+#check @SendovGap.cut_n17_6
+#print axioms SendovGap.cut_n17_6
+#check @SendovGap.cut_n17_7
+#print axioms SendovGap.cut_n17_7
+#check @SendovGap.cut_n17_8
+#print axioms SendovGap.cut_n17_8
+#check @SendovGap.cuts_n17
+#print axioms SendovGap.cuts_n17
+#check @SendovGap.companion_valid_n17
+#print axioms SendovGap.companion_valid_n17
+#check @SendovGap.globalBoxes_n18
+#print axioms SendovGap.globalBoxes_n18
+#check @SendovGap.cut_n18_0
+#print axioms SendovGap.cut_n18_0
+#check @SendovGap.cut_n18_1
+#print axioms SendovGap.cut_n18_1
+#check @SendovGap.cut_n18_2
+#print axioms SendovGap.cut_n18_2
+#check @SendovGap.cut_n18_3
+#print axioms SendovGap.cut_n18_3
+#check @SendovGap.cut_n18_4
+#print axioms SendovGap.cut_n18_4
+#check @SendovGap.cut_n18_5
+#print axioms SendovGap.cut_n18_5
+#check @SendovGap.cut_n18_6
+#print axioms SendovGap.cut_n18_6
+#check @SendovGap.cut_n18_7
+#print axioms SendovGap.cut_n18_7
+#check @SendovGap.cut_n18_8
+#print axioms SendovGap.cut_n18_8
+#check @SendovGap.cuts_n18
+#print axioms SendovGap.cuts_n18
+#check @SendovGap.companion_valid_n18
+#print axioms SendovGap.companion_valid_n18
+
+-- === CompanionCertD.lean (22 public declarations) ===
+#check @SendovGap.globalBoxes_n19
+#print axioms SendovGap.globalBoxes_n19
+#check @SendovGap.cut_n19_0
+#print axioms SendovGap.cut_n19_0
+#check @SendovGap.cut_n19_1
+#print axioms SendovGap.cut_n19_1
+#check @SendovGap.cut_n19_2
+#print axioms SendovGap.cut_n19_2
+#check @SendovGap.cut_n19_3
+#print axioms SendovGap.cut_n19_3
+#check @SendovGap.cut_n19_4
+#print axioms SendovGap.cut_n19_4
+#check @SendovGap.cut_n19_5
+#print axioms SendovGap.cut_n19_5
+#check @SendovGap.cut_n19_6
+#print axioms SendovGap.cut_n19_6
+#check @SendovGap.cut_n19_7
+#print axioms SendovGap.cut_n19_7
+#check @SendovGap.cuts_n19
+#print axioms SendovGap.cuts_n19
+#check @SendovGap.companion_valid_n19
+#print axioms SendovGap.companion_valid_n19
+#check @SendovGap.globalBoxes_n20
+#print axioms SendovGap.globalBoxes_n20
+#check @SendovGap.cut_n20_0
+#print axioms SendovGap.cut_n20_0
+#check @SendovGap.cut_n20_1
+#print axioms SendovGap.cut_n20_1
+#check @SendovGap.cut_n20_2
+#print axioms SendovGap.cut_n20_2
+#check @SendovGap.cut_n20_3
+#print axioms SendovGap.cut_n20_3
+#check @SendovGap.cut_n20_4
+#print axioms SendovGap.cut_n20_4
+#check @SendovGap.cut_n20_5
+#print axioms SendovGap.cut_n20_5
+#check @SendovGap.cut_n20_6
+#print axioms SendovGap.cut_n20_6
+#check @SendovGap.cut_n20_7
+#print axioms SendovGap.cut_n20_7
+#check @SendovGap.cuts_n20
+#print axioms SendovGap.cuts_n20
+#check @SendovGap.companion_valid_n20
+#print axioms SendovGap.companion_valid_n20
+
+-- === CompanionTwoChannel.lean (1 public declaration) ===
+#check @SendovGap.companion_two_channel_bounds_4_to_20
+#print axioms SendovGap.companion_two_channel_bounds_4_to_20

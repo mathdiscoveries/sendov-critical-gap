@@ -13,12 +13,20 @@ public import SendovGap.MillerCert
 public import SendovGap.MillerRefutation
 public import SendovGap.BoundaryAndWindows
 public import SendovGap.Supporting
+public import SendovGap.PackedHorner
+public import SendovGap.CompanionAnalytic
+public import SendovGap.CompanionCertA
+public import SendovGap.CompanionCertB
+public import SendovGap.CompanionCertC
+public import SendovGap.CompanionCertD
+public import SendovGap.CompanionTwoChannel
 
 /-!
 # SendovGap
 
 Pure-kernel Lean 4 (`v4.35.0`) formalization of quantitative Sendov critical-gap
-constants `c_n` (`sendov-critical-gap`):
+constants `c_n` (`sendov-critical-gap`), covering 29 of 29 paper claims (`100%`,
+46 Palomar-compared theorems, `0 sorry`, `0 native_decide`, standard 3 axioms only):
 
 - `SendovGap.Basic`: Unit-disk polynomial framework (`HasUnitDiskRoots`,
   `SatisfiesSendovGap`, `IsValidSendovGapConst`), Gauss–Lucas, universal Cohn `SC2`
@@ -50,4 +58,16 @@ constants `c_n` (`sendov-critical-gap`):
   degree-4 scalar polar sharpness at `1 / 6`, `C26` all-degree two-channel boundary
   feasibility, `C29` quarter-window bound `1 - 1 / (3 n)`, plus unconditional
   all-degree admissibility at `c = -2 n`).
+- `SendovGap.PackedHorner`: Pure-kernel Kronecker polynomial-identity engine
+  (`poly_eq_of_eval_big`, `polyNorm1` algebra) and balanced-base homogeneous Horner
+  positivity engine (`goodBox`, `checkBoxesCover`, `checkBoxesCover_sound`).
+- `SendovGap.CompanionAnalytic`: All-degree (`n ≥ 4`) Borcea-independent Two-Channel
+  analytic reductions (even/odd Polar Cauchy–Schwarz, even/odd Origin `m_cap` secant
+  majorant, cleared-integer LCM integration) and assembly theorem
+  `isValidSendovGapConst_of_cuts`.
+- `SendovGap.CompanionCertA` .. `SendovGap.CompanionCertD` & `SendovGap.CompanionTwoChannel`:
+  Sharded pure-kernel `decide +kernel` Two-Channel Bernstein certificates (`110` merged cuts,
+  `311` `goodBox` intervals across all `17` degrees `4 ≤ n ≤ 20`) proving `C24`
+  (`companion_two_channel_bounds_4_to_20`: `c_4 ≥ 11 / 50` and `c_n ≥ 1 / n` for all
+  `5 ≤ n ≤ 20`) unconditionally without invoking Borcea's 2-variance theorem.
 -/

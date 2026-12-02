@@ -1,356 +1,173 @@
-# SendovGap · Blind first reading
+# SendovGap — blind first reading
 
-Model `gpt-6.2-astra` · Family `openai` · Harness `codex`
+Model gpt-6.2-astra · Family openai · Harness codex
 
-Canonical packet SHA-256 `6d3de0a9c4f579463cefa394fa266edddb5a401c3baa09a2500e4aa04b8313c0`
+Canonical packet SHA-256 `70cfec6ea723c71dcdd3dd63e3d060953d7d04d3aed6eac45e796de9328b6d6a`
 
-26 definitions · 45 theorems · 77 kernel footgun entries
+Packet contents: 26 definitions, 46 theorems, 78 footgun entries.
 
-The sole input was `fidelity-packet.json`. The digest covers the complete parsed packet serialized as sorted-key, compact UTF-8 JSON. The numbered readings follow packet order.
+Throughout, a constant “valid at degree n” satisfies IsValidSendovGapConst(n,c) as defined below. A prime denotes the formal derivative. In polynomial factors and complex distances, a real scalar denotes its complex embedding. Indexed families can have repeated values.
 
 ## 1. Definitions
 
-Throughout, ℕ includes zero, ℂ[X] denotes the complex polynomial ring, p′ is its formal derivative, and |·| on ℂ is the complex norm. Fin n indexes the naturals from 0 inclusive to n exclusive. Each heading names a declaration in the SendovGap namespace.
+1. `SendovGap.HasUnitDiskRoots` — For a complex polynomial p, a natural number n and a real number a, this means that p is monic, its natural degree is n, n ≥ 2, 0 ≤ a ≤ 1, p(a) = 0 with a embedded in ℂ, and every complex zero z of p satisfies |z| ≤ 1. The natural degree of the zero polynomial is 0, so it is excluded.
 
-### 1. `SendovGap.HasUnitDiskRoots`
+2. `SendovGap.IsValidSendovGapConst` — For a natural number n and a real number c, c is valid at degree n if for every complex polynomial p and real a satisfying HasUnitDiskRoots(p,n,a), some complex zero ζ of p′ satisfies |ζ−a| ≤ 1−ca(1−a), with a embedded in ℂ in the distance. Every c is vacuously valid for n = 0 or 1. At a = 0 and a = 1 the radius is 1 for every c.
 
-For p ∈ ℂ[X], n ∈ ℕ and a ∈ ℝ, p is monic, its natural degree is exactly n, n ≥ 2, 0 ≤ a ≤ 1, p vanishes at the complex embedding of a, and every complex zero z of p satisfies |z| ≤ 1. Repeated roots are allowed. Lean assigns natural degree 0 to the zero polynomial, which these hypotheses exclude.
+3. `SendovGap.SatisfiesSendovGap` — For a complex polynomial p and real a,R, there exists a complex zero ζ of the formal derivative p′ with |ζ−a| ≤ R, where a is embedded in ℂ. A negative R makes this false. If p′ is the zero polynomial, every complex number is a zero and the condition is equivalent to R ≥ 0.
 
-### 2. `SendovGap.IsValidSendovGapConst`
+4. `SendovGap.borceaCapRoots` — For natural n and real a, this gives an indexed family of complex numbers with indices k = 0,…,n−1. For odd n, the first three entries are a, borceaOddOmega(a), and its complex conjugate. At each later index the entry is +1 for odd k and −1 for even k. For even n, the first four entries are a, −1, borceaEvenOmega(a), and its conjugate. Later entries are +1 for even k and −1 for odd k. Only indices less than n occur, including in the initial entries, and the family is empty at n = 0. The entry a uses the real-to-complex embedding.
 
-For n ∈ ℕ and c ∈ ℝ, every p ∈ ℂ[X] and every real a satisfying HasUnitDiskRoots(p,n,a) satisfy SatisfiesSendovGap(p,a,1 − c a(1−a)). The critical point may depend on p and a. At either endpoint the radius is 1 for every c. For n < 2 the implication holds vacuously for every real c.
+5. `SendovGap.borceaEvenOmega` — For every real a, this is the complex number with real part (1−a)/2 and imaginary part √(4−(1−a)²)/2. The square root is real and the imaginary part is 0 if |1−a| > 2.
 
-### 3. `SendovGap.SatisfiesSendovGap`
+6. `SendovGap.borceaOddOmega` — For every real a, this is the complex number with real part −a/2 and imaginary part √(4−a²)/2. The square root is real and the imaginary part is 0 if |a| > 2.
 
-For p ∈ ℂ[X] and real a,R, there exists ζ ∈ ℂ with p′(ζ) = 0 and |ζ−a| ≤ R, embedding a in ℂ. Negative R makes this false. If p′ is the zero polynomial, every ζ is its root, and the condition holds exactly when R ≥ 0.
+7. `SendovGap.nearestCritDist` — For a complex polynomial p and real a, take the infimum in ℝ of the distances |ζ−a| over all complex zeros ζ of p′, embedding a in ℂ. This set is bounded below by 0. The empty set gives 0, for example when p′ is a nonzero constant. If p′ is identically zero, distance 0 is attained.
 
-### 4. `SendovGap.borceaCapRoots`
+8. `SendovGap.originA` — For natural n and real a, this is 1 + h a², where h is the real cast of the natural difference n−1. Thus h = 0 when n = 0.
 
-For n ∈ ℕ and a ∈ ℝ this is a tuple Fin n → ℂ. Write j for the natural index, 0 ≤ j < n. For odd n the entries at 0,1,2 are a embedded in ℂ, borceaOddOmega(a), and its conjugate. Each remaining odd j gives +1 and each remaining even j gives −1. For even n the entries at 0,1,2,3 are a embedded in ℂ, −1, borceaEvenOmega(a), and its conjugate. Each remaining even j gives +1 and each remaining odd j gives −1. Only existing indices are used, so n = 0 gives the empty tuple. Parity uses natural remainder modulo 2.
+9. `SendovGap.originB` — For natural n and real a,R, this is a(NR−h/R), where N is n cast to ℝ and h is n−1 computed in ℕ and then cast to ℝ. Thus h = 0 at n = 0. At R = 0 the expression is 0 by totalized real division.
 
-### 5. `SendovGap.borceaEvenOmega`
+10. `SendovGap.originQuad` — For real a,R,x,t, set u = a/R. The value is 1−2uxt+u²t². At R = 0, u = 0 and the value is 1.
 
-For every real a the complex number has real part (1−a)/2 and imaginary part √(4−(1−a)²)/2. The real square root gives imaginary part zero when |1−a| > 2. There is no restriction on a in the definition.
+11. `SendovGap.polarQuad` — For real a,R,x,t, set s = (1−a²)/R. The value is a²+2asxt+s²t². At R = 0, s = 0 and the value is a².
 
-### 6. `SendovGap.borceaOddOmega`
+12. `SendovGap.polyRev` — For natural d and a complex polynomial p with coefficients pⱼ, form the polynomial whose coefficient of Xᵏ is conj(pⱼ) with j = d−k for 0 ≤ k ≤ d, and zero for higher k. The index d−k is natural subtraction, which cannot underflow in this sum. The reversal length is specified by d regardless of the degree of p.
 
-For every real a the complex number has real part −a/2 and imaginary part √(4−a²)/2. If |a| > 2 the real square root returns zero. The divisor is the nonzero real number 2.
+13. `SendovGap.quarticScalarPolarJ3` — For all real a,R, this is ((aR+1−a²)⁴−(aR)⁴)/(4R³(1−a²)). It evaluates to 0 if R = 0 or a = ±1, by division by zero in ℝ.
 
-### 7. `SendovGap.nearestCritDist`
+14. `SendovGap.rootCentroid` — For a natural n and a family of n complex numbers zₖ, multiply their sum by the complex embedding of the real reciprocal 1/n, computed after casting n to ℝ. At n = 0 the empty sum and the multiplier are both zero.
 
-For p ∈ ℂ[X] and a ∈ ℝ take the real infimum of all numbers |ζ−a| with ζ ∈ ℂ and p′(ζ) = 0, using the complex embedding of a. These distances are bounded below by zero. An empty set gives real infimum 0, e.g. for a polynomial with nonzero constant derivative. If p′ = 0 all complex points qualify and distance zero is attained.
+15. `SendovGap.rootTwoVarianceSq` — For a natural n and a family of n complex numbers zₖ, this is (1/n)∑ₖ|zₖ|² − |rootCentroid(z)|² in ℝ, with n cast to ℝ before division. Its value for the empty family is 0.
 
-### 8. `SendovGap.originA`
+16. `SendovGap.sc2SingleClusterE1` — For natural n and real c,ε, set a = 1−ε, R = 1−caε and α = R−a. The value is −a−Nα, where N is n cast to ℝ.
 
-For n ∈ ℕ and a ∈ ℝ the value is N a² + 1, where N is the real cast of the natural difference n−1. Thus N = 0 at n = 0 as well as at n = 1.
+17. `SendovGap.sc2SingleClusterMargin` — For natural n and real c,ε, let Q, D and E be sc2SingleClusterQ0, sc2SingleClusterQp0 and sc2SingleClusterE1, respectively, all evaluated at (n,c,ε). The value is 1−Q²−|D+EQ|, with real absolute value.
 
-### 9. `SendovGap.originB`
+18. `SendovGap.sc2SingleClusterQ0` — For natural n and real c,ε, set a = 1−ε, R = 1−caε and α = R−a. The value is (Rⁿ−αⁿ)/a in ℝ. At ε = 1 the quotient is 0. At n = 0 both powers equal 1, even for a zero base.
 
-For n ∈ ℕ and real a,R the value is a((n as a real)R − N/R), where N is the real cast of the truncated natural difference n−1. In particular N = 0 at n = 0. Real division by zero gives 0, so originB(n,a,0) = 0.
+19. `SendovGap.sc2SingleClusterQp0` — For natural n and real c,ε, set a = 1−ε, R = 1−caε and α = R−a. Write Q = sc2SingleClusterQ0(n,c,ε), N for n cast to ℝ and h for the natural difference n−1. The value is (Q−Nαʰ)/a. At n = 0 the exponent is 0 and N = 0. At ε = 1 division by zero gives 0.
 
-### 10. `SendovGap.originQuad`
+20. `SendovGap.sendovGapConst` — For natural n, form (1−sendovRadius(n,a))/(a(1−a)) in ℝ for each real a strictly between 0 and 1. Embed each quotient into the extended reals and take the infimum there. The denominator is positive and the set contains the value at a = 1/2. An unbounded-below set has infimum −∞ in this codomain.
 
-For all real a,R,x,t the value is 1 − 2(a/R)xt + (a/R)²t², where x denotes the argument named xt. The formula imposes no sign or interval conditions. At R = 0 the quotient is zero and the value is 1.
+21. `SendovGap.sendovRadius` — For natural n and real a, take the supremum in ℝ of nearestCritDist(p,a) over all complex polynomials p satisfying HasUnitDiskRoots(p,n,a). The real supremum defaults to 0 for an empty or unbounded-above set. The set is empty if n < 2 or a lies outside [0,1].
 
-### 11. `SendovGap.polarQuad`
+22. `SendovGap.singleClusterPoly` — For natural n and real a,R, form the complex polynomial (X+(R−a))ⁿ−Rⁿ. The difference R−a and power Rⁿ are computed in ℝ and inserted as complex constants. At n = 0 this gives the zero polynomial.
 
-For all real a,R,x,t, writing s = (1−a²)/R and x for the argument xt, the value is a² + 2asxt + s²t². At R = 0 real division makes s = 0 and the value is a². The definition imposes no bound on x.
+23. `SendovGap.twoChannelBdryThreshold` — For natural n, write N for its real cast. The value is (N−2)(9N²−28N+27)/(6N(N³−4N²+6N−5)). All subtractions and the division are real. A zero denominator gives 0, in particular at n = 0.
 
-### 12. `SendovGap.polyRev`
+24. `SendovGap.xiOrig` — For natural n and real c, with N the real cast of n, the value is (2N−3−N²c)(N−1)(N−3)/(N(3N−5)). All subtractions are real, and the quotient is 0 at n = 0.
 
-For d ∈ ℕ and p ∈ ℂ[X], form the sum over k = 0,…,d of conjugate(coeff(p,d−k)) Xᵏ. The subtraction is natural and never underflows in this range. Coefficients of p above d are discarded and missing coefficients through d are zero. Thus d fixes the reversal length even when it differs from the degree. For d = 0 the result is the conjugated constant coefficient.
+25. `SendovGap.xiPol` — For natural n and real c, cast n to a real N and return c+(N−5)/6. Thus N−5 is negative when n < 5.
 
-### 13. `SendovGap.quarticScalarPolarJ3`
-
-For all real a,R the value is ((aR + (1−a²))⁴ − (aR)⁴)/(4R³(1−a²)). This is real division and gives zero whenever R = 0 or a = ±1, regardless of any limiting value.
-
-### 14. `SendovGap.rootCentroid`
-
-For every n ∈ ℕ and complex tuple z indexed by Fin n, multiply Σₖ zₖ by the complex embedding of the real reciprocal 1/(n as a real). For n = 0 both the empty sum and the totalized reciprocal are zero, giving complex centroid 0.
-
-### 15. `SendovGap.rootTwoVarianceSq`
-
-For every n ∈ ℕ and z : Fin n → ℂ, take the real reciprocal of the real cast of n times Σₖ |zₖ|², then subtract |rootCentroid(z)|². At n = 0 real division, the empty sum and the centroid give zero. The tuple carries no polynomial or disk hypothesis.
-
-### 16. `SendovGap.sc2SingleClusterE1`
-
-For n ∈ ℕ and real c,ε put a = 1−ε, R = 1−caε and α = R−a. Return the real number −a − (n as a real)α. The parameters c and ε are unrestricted.
-
-### 17. `SendovGap.sc2SingleClusterMargin`
-
-For n ∈ ℕ and real c,ε, evaluate Q = sc2SingleClusterQ0(n,c,ε), D = sc2SingleClusterQp0(n,c,ε) and E = sc2SingleClusterE1(n,c,ε). Return the real number 1 − Q² − |D + EQ|. The absolute value is real. At ε = 1 both quotients Q and D are zero, giving margin 1.
-
-### 18. `SendovGap.sc2SingleClusterQ0`
-
-For n ∈ ℕ and real c,ε set a = 1−ε, R = 1−caε and α = R−a. Return (Rⁿ−αⁿ)/a in ℝ with natural exponents. For a = 0 (ε = 1) division gives zero. For n = 0 both powers are 1, even with a zero base.
-
-### 19. `SendovGap.sc2SingleClusterQp0`
-
-For n ∈ ℕ and real c,ε set a = 1−ε, R = 1−caε and α = R−a. Return (sc2SingleClusterQ0(n,c,ε) − (n as a real) α^(n−1))/a in ℝ. The exponent is truncated natural subtraction, hence 0 at n = 0 or 1. The quotient gives zero at ε = 1.
-
-### 20. `SendovGap.sendovGapConst`
-
-For every n ∈ ℕ take the infimum in EReal of the values (1−sendovRadius(n,a))/(a(1−a)) for real 0 < a < 1. Each quotient is evaluated in ℝ with positive denominator, then embedded in EReal. The image is nonempty since a = 1/2 is allowed. Its infimum could by definition be −∞ if unbounded below. An empty EReal infimum would be +∞, a case excluded here.
-
-### 21. `SendovGap.sendovRadius`
-
-For n ∈ ℕ and a ∈ ℝ take the real supremum of nearestCritDist(p,a) over all p ∈ ℂ[X] satisfying HasUnitDiskRoots(p,n,a). Real sSup has value 0 on an empty set or a set unbounded above. The family is empty for n < 2 or a outside [0,1]. The definition itself supplies no maximizing p.
-
-### 22. `SendovGap.singleClusterPoly`
-
-For n ∈ ℕ and a,R ∈ ℝ return the complex polynomial (X + C(R−a))ⁿ − C(Rⁿ), with R−a and Rⁿ embedded from ℝ into ℂ as constant coefficients. The exponents are natural, so for n = 0 this is the zero polynomial. The function imposes no restrictions on its parameters.
-
-### 23. `SendovGap.twoChannelBdryThreshold`
-
-For n ∈ ℕ write u for its real cast. The real value is (u−2)(9u²−28u+27)/(6u(u³−4u²+6u−5)). All subtractions are real. A zero denominator gives zero, in particular at n = 0. The definition has no degree lower bound.
-
-### 24. `SendovGap.xiOrig`
-
-For n ∈ ℕ and c ∈ ℝ write u for the real cast of n. Return (2u−3−u²c)(u−1)(u−3)/(u(3u−5)). All subtraction is in ℝ. At n = 0 the denominator is zero and real division returns zero.
-
-### 25. `SendovGap.xiPol`
-
-For n ∈ ℕ and c ∈ ℝ the value is c + (u−5)/6, with u the real cast of n. The difference u−5 is negative for n < 5, and the division is by the nonzero real number 6.
-
-### 26. `SendovGap.xtGL`
-
-For every real a,R the value is (R²+a²−1)/(2aR) in ℝ. At a = 0 or R = 0 the totalized quotient is zero. Its type imposes no interval restriction on the result.
+26. `SendovGap.xtGL` — For all real a,R, the value is (R²+a²−1)/(2aR) in ℝ. It is 0 if a = 0 or R = 0.
 
 ## 2. Theorem statements
 
-“Valid in degree n” means IsValidSendovGapConst(n,c) for the constant c in question. In indexed polynomial factorizations, products include repetitions according to the tuple. All integrals below use the real interval integral with the usual volume measure.
+1. `SendovGap.borcea_two_variance_cannot_exceed_inv_n` — For every natural n ≥ 3 and every real c > 1/N, where N is n cast to ℝ, there exists a real a with 0 < a < 1 such that 1−ca(1−a) < √(rootTwoVarianceSq(borceaCapRoots(n,a))). The square root is the real square root.
 
-### 1. `SendovGap.borcea_two_variance_cannot_exceed_inv_n`
+2. `SendovGap.borcea_two_variance_implies_inv_n` — For every natural n ≥ 2, assume the following for every complex polynomial p and real a satisfying HasUnitDiskRoots(p,n,a). For every indexed complex family z₀,…,zₙ₋₁ with p = ∏ₖ(X−zₖ), there exists a complex zero ζ of p′ with |ζ−a|² ≤ rootTwoVarianceSq(z), embedding a in ℂ. Under that assumption the real reciprocal 1/(n cast to ℝ) is valid at degree n.
 
-For every natural n ≥ 3 and every real c > 1/n, there is a real a strictly between 0 and 1 for which 1 − ca(1−a) < √(rootTwoVarianceSq(borceaCapRoots(n,a))). The reciprocal uses the real cast of n and the square root is real. The comparison concerns a tuple statistic. It supplies no assertion about the distance to a derivative root.
+3. `SendovGap.center_window_inv_n` — For every natural n ≥ 2, complex polynomial p and real a satisfying HasUnitDiskRoots(p,n,a), if a ≤ 1/N with N the real cast of n, then some complex zero ζ of p′ satisfies |ζ−a| ≤ 1−a(1−a)/2.
 
-### 2. `SendovGap.borcea_two_variance_implies_inv_n`
+4. `SendovGap.center_window_log` — For all natural n,k with n ≥ 6, k ≥ 1 and 2·3ᵏ ≤ n in ℕ, and for every complex polynomial p and real a satisfying HasUnitDiskRoots(p,n,a), if a ≤ K/(2N), where K and N are the real casts of k and n, then some complex zero ζ of p′ satisfies |ζ−a| ≤ 1−a(1−a)/2.
 
-Fix any natural n ≥ 2. Assume the following property for this n. For every p ∈ ℂ[X] and a ∈ ℝ satisfying HasUnitDiskRoots(p,n,a), and every z : Fin n → ℂ such that p = ∏ₖ(X−C(zₖ)), there exists ζ ∈ ℂ with p′(ζ) = 0 and |ζ−a|² ≤ rootTwoVarianceSq(z), with a embedded in ℂ. Under that hypothesis, IsValidSendovGapConst(n,1/n) holds, with 1/n in ℝ. The universally quantified critical-point bound is an explicit premise of the implication.
+5. `SendovGap.center_window_nat_log` — For every natural n ≥ 6, first form h = ⌊n/2⌋ by natural division and let L = ⌊log₃ h⌋, the largest natural exponent with 3ᴸ ≤ h (here h ≥ 3). For every complex polynomial p and real a satisfying HasUnitDiskRoots(p,n,a), if a ≤ (L cast to ℝ)/(2·(n cast to ℝ)), then some complex zero ζ of p′ satisfies |ζ−a| ≤ 1−a(1−a)/2.
 
-### 3. `SendovGap.center_window_inv_n`
+6. `SendovGap.cohn_SC2_general` — For every natural m and every indexed complex family z₀,…,zₘ₋₁ with |zⱼ| ≤ 1 for every j, put P = ∏ⱼ zⱼ, S = ∑ⱼ zⱼ and T = ∑ⱼ(∏ₖ≠ⱼ zₖ), omitting only the indexed factor j from each inner product. Then |T−conj(S)P| ≤ 1−|P|². At m = 0 the hypothesis is vacuous and the empty sums and product give 0 ≤ 0.
 
-For every natural n ≥ 2, complex polynomial p and real a, if HasUnitDiskRoots(p,n,a) and a ≤ 1/n using the real cast of n, some complex zero ζ of p′ satisfies |ζ−a| ≤ 1 − (1/2)a(1−a), embedding a in ℂ. The upper endpoint a = 1/n is included.
+7. `SendovGap.companion_two_channel_bounds_4_to_20` — The real number 11/50 is valid at degree 4, and for every natural n with 5 ≤ n ≤ 20 the real reciprocal of n is valid at degree n.
 
-### 4. `SendovGap.center_window_log`
+8. `SendovGap.cubic_sendov_gap_exact` — The supremum in ℝ of the set of real constants valid at degree 3 equals 1/3.
 
-For every pair of naturals n,k with n ≥ 6, k ≥ 1 and 2·3ᵏ ≤ n in ℕ, and every p ∈ ℂ[X] and a ∈ ℝ satisfying HasUnitDiskRoots(p,n,a) and a ≤ k/(2n), some complex zero ζ of p′ satisfies |ζ−a| ≤ 1 − (1/2)a(1−a). In the window both k and n are cast to ℝ. The distance embeds a in ℂ.
+9. `SendovGap.cubic_sendov_gap_le_one_third` — Every real c valid at degree 3 satisfies c ≤ 1/3.
 
-### 5. `SendovGap.center_window_nat_log`
+10. `SendovGap.cubic_sendov_gap_one_third` — The real number 1/3 is valid at degree 3.
 
-For every natural n ≥ 6, p ∈ ℂ[X] and a ∈ ℝ satisfying HasUnitDiskRoots(p,n,a), if a ≤ L/(2n), some complex zero ζ of p′ satisfies |ζ−a| ≤ 1 − (1/2)a(1−a), with a embedded in ℂ. Here L = Nat.log 3 (n / 2). First take the natural quotient ⌊n/2⌋, then its floor logarithm to base 3. Cast L and n to ℝ for the final quotient.
+11. `SendovGap.gauss_lucas_unit_disk` — For every complex polynomial p, natural n and real a satisfying HasUnitDiskRoots(p,n,a), every complex zero w of p′ satisfies |w| ≤ 1.
 
-### 6. `SendovGap.cohn_SC2_general`
+12. `SendovGap.isValidSendovGapConst_iff_le_sendovGapConst` — For every natural n ≥ 2, let V be the set of real constants valid at degree n and let G = sendovGapConst(n). Three assertions hold. For every real c, c belongs to V if and only if its extended-real embedding is ≤ G. For every real U, if every c in V satisfies c ≤ U, then G ≤ the extended-real embedding of U. If V is nonempty, its supremum taken in ℝ and then embedded into the extended reals equals G. Only the third clause assumes nonemptiness.
 
-For any natural m and tuple z : Fin m → ℂ with |zⱼ| ≤ 1 for every j, put P = ∏ⱼ zⱼ, S = Σⱼ zⱼ and T = Σⱼ(∏ over k ≠ j of zₖ), all over Fin m. Then |T − conjugate(S)P| ≤ 1 − |P|². At m = 0 the empty sums give T = S = 0 and the empty product gives P = 1. At m = 1 the omitted-index product is 1.
+13. `SendovGap.miller_nonconj_qi_n12` — There exists a complex polynomial p satisfying HasUnitDiskRoots(p,12,789/800) for which some coefficient of natural index k has nonzero imaginary part, every complex zero ζ of p′ satisfies |ζ−a| ≥ 198969/200000 with a the complex embedding of the real 789/800, and every real c valid at degree 12 satisfies c ≤ 16496/43395. The last conjunct is inside the existential and is independent of p.
 
-### 7. `SendovGap.cubic_sendov_gap_exact`
+14. `SendovGap.miller_upper_n11` — Every real c valid at degree 11 satisfies c ≤ 1056975/3253639, with the quotient taken in ℝ.
 
-The real supremum of the set of real c satisfying IsValidSendovGapConst(3,c) equals the real number 1/3. This type specifies the supremum. The separate cubic validity statement supplies membership at 1/3.
+15. `SendovGap.miller_upper_n12` — Every real c valid at degree 12 satisfies c ≤ 690425/2092479, with the quotient taken in ℝ.
 
-### 8. `SendovGap.cubic_sendov_gap_le_one_third`
+16. `SendovGap.miller_upper_n15` — Every real c valid at degree 15 satisfies c ≤ 7150/22899, with the quotient taken in ℝ.
 
-Every real c for which IsValidSendovGapConst(3,c) holds satisfies c ≤ 1/3 in ℝ. Equality is allowed and the implication alone supplies no valid c.
+17. `SendovGap.miller_upper_n20` — Every real c valid at degree 20 satisfies c ≤ 835000/2749359, with the quotient taken in ℝ.
 
-### 9. `SendovGap.cubic_sendov_gap_one_third`
+18. `SendovGap.miller_upper_n25` — Every real c valid at degree 25 satisfies c ≤ 27086/92391, with the quotient taken in ℝ.
 
-The real constant 1/3 is valid in degree 3. For every p ∈ ℂ[X] and real a satisfying HasUnitDiskRoots(p,3,a), some complex derivative zero ζ satisfies |ζ−a| ≤ 1 − (1/3)a(1−a), embedding a in ℂ.
+19. `SendovGap.miller_upper_n30` — Every real c valid at degree 30 satisfies c ≤ 7600/26477, with the quotient taken in ℝ.
 
-### 10. `SendovGap.gauss_lucas_unit_disk`
+20. `SendovGap.miller_upper_n4` — Every real c valid at degree 4 satisfies c ≤ 3077500/8630697, with the quotient taken in ℝ.
 
-For every p ∈ ℂ[X], n ∈ ℕ and a ∈ ℝ such that HasUnitDiskRoots(p,n,a), every complex w with p′(w) = 0 satisfies |w| ≤ 1. The disk is closed and centered at the origin. The root and degree conditions in HasUnitDiskRoots are part of the premise.
+21. `SendovGap.miller_upper_n5` — Every real c valid at degree 5 satisfies c ≤ 318000/999799, with the quotient taken in ℝ.
 
-### 11. `SendovGap.isValidSendovGapConst_iff_le_sendovGapConst`
+22. `SendovGap.miller_upper_n6` — Every real c valid at degree 6 satisfies c ≤ 96250/262461, with the quotient taken in ℝ.
 
-For every natural n ≥ 2 let V be the set of real c satisfying IsValidSendovGapConst(n,c), and G = sendovGapConst(n) in EReal. Three assertions hold together. (1) For every real c, c ∈ V if and only if its EReal embedding is ≤ G. (2) For every real U, if every c ∈ V satisfies c ≤ U, then G ≤ the EReal embedding of U. (3) If V is nonempty, the EReal embedding of its real supremum equals G. Nonemptiness is a premise of clause (3). The type does not assert it.
+23. `SendovGap.miller_upper_n8` — Every real c valid at degree 8 satisfies c ≤ 213125/621072, with the quotient taken in ℝ.
 
-### 12. `SendovGap.miller_nonconj_qi_n12`
+24. `SendovGap.origin_channel_exact` — For every complex polynomial p, natural m ≥ 2, real 0 < a < R ≤ 1 and two m-entry complex families z,w, assume p = (X−a)∏ₖ(X−zₖ), p′ = (m+1)∏ⱼ(X−wⱼ), |zₖ| ≤ 1 for every k, and |wⱼ−a| ≥ R for every j. Write M for m cast to ℝ and N for m+1 formed in ℕ then cast to ℝ. Set qⱼ = R/(a−wⱼ) in ℂ, μ = (1/M)∑ⱼ qⱼ with the real reciprocal embedded in ℂ, x = Re(μ), J = (∏ⱼ qⱼ)(∏ₖ zₖ), and W = originA(m+1,a)−originB(m+1,a,R)μ in ℂ. Then N Rᵐ ≤ |J||W| + (aN/M)(1−|J|²) + NM Rᵐ(a/R)² ∫₀¹ t·originQuad(a,R,x,t)^h dt, where h is the real cast of the natural difference m−1 divided by 2 in ℝ. In the factorizations, a and the natural number m+1 are embedded as complex constants.
 
-There exists p ∈ ℂ[X] with all four properties below. HasUnitDiskRoots(p,12,789/800) holds. Some natural index k has Im(coeff(p,k)) ≠ 0. Every complex ζ with p′(ζ) = 0 satisfies 198969/200000 ≤ |ζ−a| with a the complex embedding of the real 789/800. Every real c valid in degree 12 satisfies c ≤ 16496/43395. The fractions specifying distances and bounds are real. The last clause is inside the existential conjunction and is independent of p.
+25. `SendovGap.origin_channel_tangent_elim` — For all real A,B,x,y,P,c with x²+y² ≤ 1, 0 ≤ P ≤ 1, A ≥ 0, B ≥ 0, A−B > 0, c ≥ 0 and 2c ≤ A−B, one has P√((A−Bx)²+(By)²)+c(1−P²) ≤ A−B+AB(1−x)/(A−B).
 
-### 13. `SendovGap.miller_upper_n11`
+26. `SendovGap.polar_channel_P_R` — For every complex polynomial p, natural m ≥ 1, real a,R with 0 < a < 1 and R > 0, and two m-entry complex families z,w, suppose p = (X−a)∏ₖ(X−zₖ), p′ = (m+1)∏ⱼ(X−wⱼ), |zₖ| ≤ 1 for every k, and |wⱼ−a| ≥ R for every j. Here a and the natural number m+1 are embedded as complex constants. Set qⱼ = R/(a−wⱼ) in ℂ, M = m cast to ℝ and x = (1/M)∑ⱼ Re(qⱼ). Then 1 ≤ ∫₀¹ polarQuad(a,R,x,t)^(M/2) dt, with real exponent M/2.
 
-For every real c, if IsValidSendovGapConst(11,c) holds, then c ≤ 1056975/3253639 in ℝ. This is an inclusive upper bound on valid constants in degree 11. It does not assert that the bound is valid or attained.
+27. `SendovGap.polar_strictly_implies_gt_xtGL` — For every natural m ≥ 1 and all real a,R,x with 0 < a < 1 and R > 0, suppose xtGL(a,R) ≥ −1 and x ≥ −1. If 1 ≤ ∫₀¹ polarQuad(a,R,x,t)^(M/2) dt, where M is m cast to ℝ, then xtGL(a,R) < x. There is no upper bound on x among the hypotheses.
 
-### 14. `SendovGap.miller_upper_n12`
+28. `SendovGap.quarter_window_third_inv_n` — For every natural n ≥ 3 and real a with 0 ≤ a ≤ 1/(2N), where N is n cast to ℝ, both sendovRadius(n,a) ≤ 1−1/(3N) and sendovRadius(n,a) < 1−1/(4N) hold.
 
-For every real c, if IsValidSendovGapConst(12,c) holds, then c ≤ 690425/2092479 in ℝ. This is an inclusive upper bound on valid constants in degree 12. It does not assert that the bound is valid or attained.
+29. `SendovGap.quartic_golden_identity` — For every complex polynomial p, real a,R with R > 0, and complex triples z,w indexed by 0,1,2, suppose p = (X−a)∏ₖ(X−zₖ), p′ = 4∏ⱼ(X−wⱼ), |zₖ| ≤ 1 for every k, and |wⱼ−a| ≥ R for every j. Form the following quantities in ℂ, embedding a and R. Put qⱼ = R/(a−wⱼ), u = (q₀+q₁+q₂)/3, v = (q₀q₁+q₁q₂+q₂q₀)/3 and P = q₀q₁q₂. Set J = 4R³−6aR²u+4a²Rv−a³P, E = 6R²u−8aRv+3a²P and H = 3a·conj(P)−4R·conj(v). Then |conj(P)E+HJ| ≤ |P|²−|J|². The hypotheses impose no separate interval restriction on a.
 
-### 15. `SendovGap.miller_upper_n15`
+30. `SendovGap.quartic_polar_secant_majorant` — For all real a,R,x with 0 < a < 1, R > 0 and −1 ≤ x ≤ 1, suppose 1 ≤ ∫₀¹ polarQuad(a,R,x,t)^(3/2) dt, using a real exponent. Then 12R³(1−a³) ≤ 18a²R²(1−a²)x + 12aR(1−a²)²(x+(2/3)(1−x)²) + 3(1−a²)³.
 
-For every real c, if IsValidSendovGapConst(15,c) holds, then c ≤ 7150/22899 in ℝ. This is an inclusive upper bound on valid constants in degree 15. It does not assert that the bound is valid or attained.
+31. `SendovGap.quartic_scalar_polar_sharp_one_sixth` — For every real c > 1/6 there exists a real a₀ < 1 such that for every real a strictly between a₀ and 1, quarticScalarPolarJ3(a,1−ca(1−a)) > 1. The witness a₀ may depend on c and has no specified lower bound.
 
-### 16. `SendovGap.miller_upper_n20`
+32. `SendovGap.quartic_sendov_gap_31_100` — The real number 31/100 is valid at degree 4.
 
-For every real c, if IsValidSendovGapConst(20,c) holds, then c ≤ 835000/2749359 in ℝ. This is an inclusive upper bound on valid constants in degree 20. It does not assert that the bound is valid or attained.
+33. `SendovGap.quartic_sendov_gap_one_sixth` — The real number 1/6 is valid at degree 4.
 
-### 17. `SendovGap.miller_upper_n25`
+34. `SendovGap.quartic_two_channel_defeat_witness` — In ℚ one has 1/4 < 59/228 < 3/10 < 31/100. For each of the two rational values c in the list [3/10, 31/100], set a = 99999/100000, x = 999999/1000000, R = 1−ca(1−a), s = (1−a²)/R and L = ((a+sx)⁴−a⁴)/(4sx). Put A = 3a²+1, B = a(4R−3/R), W = A²−2ABx+B², u = a/R, I = 12Ra²(1/2−(2/3)ux+u²/4), and D = 4R³−I. Then L > 1 and at least one of D ≤ 0 or D² < W holds. List membership tests the two specified values only.
 
-For every real c, if IsValidSendovGapConst(25,c) holds, then c ≤ 27086/92391 in ℝ. This is an inclusive upper bound on valid constants in degree 25. It does not assert that the bound is valid or attained.
+35. `SendovGap.quartic_two_sided_sandwich` — The real number 31/100 is valid at degree 4, and every real c valid at degree 4 satisfies c ≤ 3077500/8630697.
 
-### 18. `SendovGap.miller_upper_n30`
+36. `SendovGap.refute_miller_2004_three_tenths` — There exists a natural n ≥ 2 at which the real number 3/10 fails to be valid. Equivalently, in some such degree there are a complex polynomial p and real a satisfying HasUnitDiskRoots(p,n,a) for which every complex zero ζ of p′ has |ζ−a| > 1−(3/10)a(1−a).
 
-For every real c, if IsValidSendovGapConst(30,c) holds, then c ≤ 7600/26477 in ℝ. This is an inclusive upper bound on valid constants in degree 30. It does not assert that the bound is valid or attained.
+37. `SendovGap.refute_universal_one_third` — There exists a natural n ≥ 3 at which the real number 1/3 fails to be valid. Equivalently, in some such degree there are a complex polynomial p and real a satisfying HasUnitDiskRoots(p,n,a) for which every complex zero ζ of p′ has |ζ−a| > 1−a(1−a)/3.
 
-### 19. `SendovGap.miller_upper_n4`
+38. `SendovGap.satisfiesSendovGap_one` — For every complex polynomial p and natural n satisfying HasUnitDiskRoots(p,n,1), some complex zero ζ of p′ satisfies |ζ−1| ≤ 1.
 
-For every real c, if IsValidSendovGapConst(4,c) holds, then c ≤ 3077500/8630697 in ℝ. This is an inclusive upper bound on valid constants in degree 4. It does not assert that the bound is valid or attained.
+39. `SendovGap.satisfiesSendovGap_zero` — For every complex polynomial p and natural n satisfying HasUnitDiskRoots(p,n,0), some complex zero ζ of p′ satisfies |ζ| ≤ 1.
 
-### 20. `SendovGap.miller_upper_n5`
+40. `SendovGap.sc2SingleClusterMargin_tendsto_slope` — For every natural n ≥ 4 and every real c < 1/2, the real quotient sc2SingleClusterMargin(n,c,ε)/ε tends to (3c−1)N as the real variable ε tends to 0 through strictly positive values, where N is n cast to ℝ. The right-hand limit omits ε = 0.
 
-For every real c, if IsValidSendovGapConst(5,c) holds, then c ≤ 318000/999799 in ℝ. This is an inclusive upper bound on valid constants in degree 5. It does not assert that the bound is valid or attained.
+41. `SendovGap.sc2_single_cluster_eliminates_below_one_third` — For every natural n ≥ 4 and every real c < 1/3 there exists ε₀ > 0 such that for every real ε with 0 < ε < ε₀, putting a = 1−ε and R = 1−caε, the predicate HasUnitDiskRoots(singleClusterPoly(n,a,R),n,a) is false. The negation applies to the whole predicate.
 
-### 21. `SendovGap.miller_upper_n6`
+42. `SendovGap.schurCohn_step_open_disk` — For every natural d ≥ 1 and all complex polynomials p,q, write pⱼ for the coefficient of Xʲ in p. Suppose the natural degree of p is at most d, |p₀| < |p[d]|, and Xq = conj(p[d])p − p₀·polyRev(d,p) as polynomials, using constant polynomials for the scalar factors. If every complex zero z of q has |z| < 1, then every complex zero z of p has |z| < 1. The strict coefficient inequality forces p[d] ≠ 0.
 
-For every real c, if IsValidSendovGapConst(6,c) holds, then c ≤ 96250/262461 in ℝ. This is an inclusive upper bound on valid constants in degree 6. It does not assert that the bound is valid or attained.
+43. `SendovGap.twoChannelBdryThreshold_lt_three_over_two_n` — For every natural n ≥ 3, twoChannelBdryThreshold(n) < 3/(2N), where N is n cast to ℝ.
 
-### 22. `SendovGap.miller_upper_n8`
+44. `SendovGap.two_channel_boundary_feasible` — For every natural n ≥ 4 and real c with twoChannelBdryThreshold(n) < c ≤ 1, put ξ = (max(0,xiOrig(n,c))+xiPol(n,c))/2. There exists ε₀ > 0 such that for every real ε with 0 < ε < ε₀, both inequalities below hold for the same ε. Put a = 1−ε, R = 1−caε, x = 1−ξε and m = n−1 in ℕ. Let N,M be the real casts of n,m, let h be the real cast of the natural difference m−1 divided by 2, and write A = originA(n,a), B = originB(n,a,R). The inequalities are 1 ≤ ∫₀¹ polarQuad(a,R,x,t)^(M/2) dt and N Rᵐ ≤ √((A−Bx)²+B²(1−x²)) + NM Rᵐ(a/R)² ∫₀¹ t·originQuad(a,R,x,t)^h dt. Both half-exponents use real division.
 
-For every real c, if IsValidSendovGapConst(8,c) holds, then c ≤ 213125/621072 in ℝ. This is an inclusive upper bound on valid constants in degree 8. It does not assert that the bound is valid or attained.
+45. `SendovGap.unconditional_separation_c30_lt_3_10_lt_31_100_le_c4` — Every real c valid at degree 30 satisfies c ≤ 7600/26477, and every real c valid at degree 25 satisfies c ≤ 27086/92391. In addition, 7600/26477 < 27086/92391 < 3/10 < 31/100 in ℝ, and 31/100 is valid at degree 4.
 
-### 23. `SendovGap.origin_channel_exact`
+46. `SendovGap.xiOrig_lt_xiPol_iff` — For every natural n ≥ 3 and every real c, xiOrig(n,c) < xiPol(n,c) if and only if twoChannelBdryThreshold(n) < c.
 
-Take any $p\in\mathbb C[X]$, natural $m\ge2$, real $0<a<R\le1$, and complex tuples $z,w$ indexed by $\mathrm{Fin}\,m$. Assume the two polynomial identities
+## 3. Kernel footgun observations
 
-$$
-p=(X-C(a))\prod_k(X-C(z_k)),\qquad p'=C(m+1)\prod_j(X-C(w_j)),
-$$
+The 78 entries comprise 54 division records, 6 natural-subtraction records, 1 remainder record and 17 records for total APIs with boundary behavior. Each record refers to a declaration and can identify more than one operation.
 
-and assume $|z_k|\le1$ for every $k$ and $R\le|w_j-a|$ for every $j$. Define $q_j=R/(a-w_j)$, $\mu=(1/m)\sum_jq_j$, $x=\operatorname{Re}\mu$, $J=(\prod_jq_j)(\prod_kz_k)$, and $W=\mathrm{originA}(m+1,a)-\mathrm{originB}(m+1,a,R)\mu$. Then
+- **Division (54 entries).** Real, complex and rational division return 0 at a zero denominator. This matters on the unrestricted domains of originB, originQuad, polarQuad, quarticScalarPolarJ3, xtGL and the single-cluster quotients. The centroid and variance also admit empty families. By contrast, the channel factorizations use |wⱼ−a| ≥ R > 0, so their complex quotients have nonzero denominators. The right-hand limit uses only ε > 0, and the infimum defining sendovGapConst uses only 0 < a < 1. The quartic two-value witness uses rational arithmetic. In center_window_nat_log, division of n by 2 takes place in ℕ before the logarithm and cast, whereas the final quotient is real.
 
-$$
-(m+1)R^m\le |J|\,|W|+\frac{a(m+1)}m(1-|J|^2)
- +(m+1)mR^m(a/R)^2\int_0^1 t\,\mathrm{originQuad}(a,R,x,t)^{(m-1)/2}\,dt.
-$$
+- **Natural subtraction (6 entries).** In originA and originB, n−1 is truncated at 0 before the real cast. In sc2SingleClusterQp0 the truncated difference is a natural exponent. For polyRev the range 0 ≤ k ≤ d prevents d−k from underflowing. In origin_channel_exact and two_channel_boundary_feasible, the degree hypotheses make the displayed natural decrements ordinary differences. The half-exponents cast those differences before dividing. In xiOrig, xiPol and twoChannelBdryThreshold the degree is cast before subtraction, which permits negative differences.
 
-Here $C$ makes constant complex polynomials. In complex expressions $a,R$ and the origin coefficients are embedded from the reals, $m+1$ in the derivative factor is cast to complex, and $1/m$ in the mean is computed in the reals before embedding. In the inequality $m,m+1$ multiplying terms are real casts. The power on $R$ has natural exponent. The half-exponent uses the real cast of the natural difference $m-1$.
+- **Natural remainder (1 entry).** borceaCapRoots tests the parity of the natural degree and the underlying natural index modulo 2. The divisor is the fixed nonzero number 2. Fin n restricts which branches are reachable.
 
-### 24. `SendovGap.origin_channel_tangent_elim`
+- **Extrema (5 of the 17 API entries).** nearestCritDist takes a real infimum, and sendovRadius, cubic_sendov_gap_exact and the last clause of isValidSendovGapConst_iff_le_sendovGapConst use real suprema. In ℝ the empty-set value is 0, as is the value of an infimum unbounded below or a supremum unbounded above. Distances are bounded below by 0. The cubic supremum also has separate membership and upper-bound statements in this packet. In sendovGapConst the quotients are first computed in ℝ and then embedded in the extended reals before taking the infimum. There the empty infimum is +∞ and an unbounded-below infimum is −∞. The actual indexing interval contains 1/2.
 
-For all reals A,B,x,y,P,cJ with x²+y² ≤ 1, 0 ≤ P ≤ 1, A ≥ 0, B ≥ 0, A−B > 0, cJ ≥ 0 and 2cJ ≤ A−B, one has P√((A−Bx)²+(By)²) + cJ(1−P²) ≤ A−B + AB(1−x)/(A−B). Here x,y denote xt,yt. The real square root has nonnegative argument and the real divisor is strictly positive.
+- **Square roots and integrals.** Real.sqrt returns 0 on a negative input. The two unrestricted omega definitions can reach this case. The variance comparison also uses the real square root. The tangent inequality has a sum of squares under the radical. The boundary-feasibility radical contains B²(1−x²), and that statement supplies x by a formula depending on ε. All five flagged interval integrals run from 0 to 1 with real-valued integrands. Lean's integral returns 0 for a nonintegrable integrand. Integrability is not a separate hypothesis in these statements. A premise or assertion of 1 ≤ the integral therefore excludes a default value of 0 for that integral. Boundary feasibility has both a square-root flag and an integral flag in one entry.
 
-### 25. `SendovGap.polar_channel_P_R`
-
-For every p ∈ ℂ[X], m ∈ ℕ, a,R ∈ ℝ and z,w : Fin m → ℂ assume m ≥ 1, 0 < a < 1, R > 0, p = (X−C(a))∏ₖ(X−C(zₖ)), p′ = C(m+1)∏ⱼ(X−C(wⱼ)), |zₖ| ≤ 1 for every k and R ≤ |wⱼ−a| for every j. Here C embeds scalars as constant complex polynomials and m+1 is cast to ℂ. Put qⱼ = R/(a−wⱼ) in ℂ, embedding a,R, and x = (1/m)Σⱼ Re(qⱼ) in ℝ. Then 1 ≤ ∫₀¹ polarQuad(a,R,x,t)^(m/2) dt. Both 1/m and m/2 use the real cast of m. The assumptions allow any positive R compatible with the distance inequalities.
-
-### 26. `SendovGap.polar_strictly_implies_gt_xtGL`
-
-For every natural m ≥ 1 and reals a,R,x with 0 < a < 1 and R > 0, assume −1 ≤ xtGL(a,R), −1 ≤ x and 1 ≤ ∫₀¹ polarQuad(a,R,x,t)^(m/2) dt, casting m to ℝ before division. Then xtGL(a,R) < x, strictly. The only explicit bound on x is its lower bound, and the integral premise allows equality.
-
-### 27. `SendovGap.quarter_window_third_inv_n`
-
-For every natural n ≥ 3 and every real a with 0 ≤ a ≤ 1/(2n), both sendovRadius(n,a) ≤ 1 − 1/(3n) and sendovRadius(n,a) < 1 − 1/(4n) hold. Every displayed reciprocal uses the real cast of n. Both window endpoints are included. Only the second radius inequality is strict.
-
-### 28. `SendovGap.quartic_golden_identity`
-
-For every complex polynomial $p$, real $a,R$ with $R>0$, and complex triples $z,w$, assume $p=(X-C(a))\prod_k(X-C(z_k))$, $p'=C(4)\prod_j(X-C(w_j))$, all $|z_k|\le1$, and all $R\le|w_j-a|$. Here $C$ forms a constant complex polynomial, and $a,R$ are embedded in the complex numbers where needed. Put $q_j=R/(a-w_j)$ and form the complex quantities
-
-$$
-\begin{aligned}
-u&=(q_0+q_1+q_2)/3,&v&=(q_0q_1+q_1q_2+q_2q_0)/3,& H&=q_0q_1q_2,\\
-J&=4R^3-6aR^2u+4a^2Rv-a^3H,\\
-E&=6R^2u-8aRv+3a^2H,\\
-F&=3a\overline H-4R\overline v .
-\end{aligned}
-$$
-
-Then $\big|\overline H E+FJ\big|\le |H|^2-|J|^2$. The bar denotes complex conjugation. Despite the declaration name, the output is a non-strict inequality. There is no separate interval restriction on $a$.
-
-### 29. `SendovGap.quartic_polar_secant_majorant`
-
-For all reals a,R,x with 0 < a < 1, R > 0 and −1 ≤ x ≤ 1, assume 1 ≤ ∫₀¹ polarQuad(a,R,x,t)^(3/2) dt, with real exponent 3/2. Then 12R³(1−a³) ≤ 18a²R²(1−a²)x + 12aR(1−a²)²(x + (2/3)(1−x)²) + 3(1−a²)³. Both the integral threshold and the resulting bound are non-strict.
-
-### 30. `SendovGap.quartic_scalar_polar_sharp_one_sixth`
-
-For every real c > 1/6 there exists a real a₀ < 1 such that every real a with a₀ < a < 1 satisfies 1 < quarticScalarPolarJ3(a,1−ca(1−a)). No lower bound on a₀ is stated. Both endpoints are excluded. The assertion concerns the scalar function and makes no claim of an extremal polynomial or of invalidity of c.
-
-### 31. `SendovGap.quartic_sendov_gap_31_100`
-
-The real constant 31/100 is valid in degree 4. For every p ∈ ℂ[X] and real a satisfying HasUnitDiskRoots(p,4,a), there exists a complex zero ζ of p′ with |ζ−a| ≤ 1 − (31/100)a(1−a), embedding a in ℂ.
-
-### 32. `SendovGap.quartic_sendov_gap_one_sixth`
-
-The real constant 1/6 is valid in degree 4. For every p ∈ ℂ[X] and real a satisfying HasUnitDiskRoots(p,4,a), there exists a complex zero ζ of p′ with |ζ−a| ≤ 1 − (1/6)a(1−a), embedding a in ℂ.
-
-### 33. `SendovGap.quartic_two_channel_defeat_witness`
-
-The rational inequalities $1/4<59/228<3/10<31/100$ hold. For each $c$ in the **two-element rational list** $[3/10,31/100]$, take $a=99999/100000$, $x=999999/1000000$ and form
-
-$$
-\begin{aligned}
-R&=1-ca(1-a), & s&=(1-a^2)/R, & L&=((a+sx)^4-a^4)/(4sx),\\
-A&=3a^2+1, & B&=a(4R-3/R), & W&=A^2-2ABx+B^2,\\
-h&=a/R, & I&=12Ra^2(1/2-(2/3)hx+(1/4)h^2), & D&=4R^3-I .
-\end{aligned}
-$$
-
-The two assertions are $1<L$ and $(D\le0\ \lor\ D^2<W)$. The universal list-membership quantifier gives two cases. The quantity $I$ is defined by rational arithmetic.
-
-### 34. `SendovGap.quartic_two_sided_sandwich`
-
-The constant 31/100 is a valid real gap constant in degree 4, and every real c valid in degree 4 satisfies c ≤ 3077500/8630697. The first clause asserts validity at its stated value. The second allows equality and supplies no assertion of validity at its upper bound.
-
-### 35. `SendovGap.refute_miller_2004_three_tenths`
-
-It is false that every natural n ≥ 2 has IsValidSendovGapConst(n,3/10), where 3/10 is real. Equivalently there is a degree in that range at which this constant fails. This type does not specify the degree.
-
-### 36. `SendovGap.refute_universal_one_third`
-
-It is false that every natural n ≥ 3 has IsValidSendovGapConst(n,1/3), where 1/3 is real. Equivalently at least one degree n ≥ 3 fails that validity condition. No failing degree is named here.
-
-### 37. `SendovGap.satisfiesSendovGap_one`
-
-For every p ∈ ℂ[X] and n ∈ ℕ satisfying HasUnitDiskRoots(p,n,1), there exists ζ ∈ ℂ with p′(ζ) = 0 and |ζ−1| ≤ 1. Here the distinguished real root equals 1, embedded in ℂ for the distance.
-
-### 38. `SendovGap.satisfiesSendovGap_zero`
-
-For every p ∈ ℂ[X] and n ∈ ℕ satisfying HasUnitDiskRoots(p,n,0), there exists ζ ∈ ℂ with p′(ζ) = 0 and |ζ−0| ≤ 1. The distinguished root is 0 and the distance is the complex norm of ζ.
-
-### 39. `SendovGap.sc2SingleClusterMargin_tendsto_slope`
-
-For every natural n ≥ 4 and every real c < 1/2, the real function ε ↦ sc2SingleClusterMargin(n,c,ε)/ε tends to (3c−1)(n as a real) as ε tends to 0 through strictly positive real values. The source filter is the neighborhood filter within (0,∞) at 0. The quotient's value at ε = 0 plays no role. This is a one-sided limit of a ratio.
-
-### 40. `SendovGap.sc2_single_cluster_eliminates_below_one_third`
-
-For every natural n ≥ 4 and real c < 1/3 there exists a real ε₀ > 0 such that for every real 0 < ε < ε₀, putting a = 1−ε and R = 1−c(1−ε)ε, HasUnitDiskRoots(singleClusterPoly(n,a,R),n,a) is false. The negation applies to that entire conjunction for this polynomial family. There is no asserted failure mechanism or assertion of invalidity of the gap constant.
-
-### 41. `SendovGap.schurCohn_step_open_disk`
-
-For every natural d ≥ 1 and p,q ∈ ℂ[X], assume p.natDegree ≤ d, |p₀| < |p_d| and Xq = C(conjugate(p_d))p − C(p₀)polyRev(d,p), where pₖ denotes coeff(p,k) and C embeds a coefficient as a constant polynomial. If every complex zero of q has norm strictly less than 1, then every complex zero of p has norm strictly less than 1. The coefficient inequality forces p_d ≠ 0, excluding the junk natural degree of the zero polynomial and forcing degree d under the degree bound.
-
-### 42. `SendovGap.twoChannelBdryThreshold_lt_three_over_two_n`
-
-For every natural n ≥ 3 the real number twoChannelBdryThreshold(n) is strictly less than 3/(2n), where n in the denominator is cast to ℝ.
-
-### 43. `SendovGap.two_channel_boundary_feasible`
-
-For each natural $n\ge4$ and real $\mathrm{twoChannelBdryThreshold}(n)<c\le1$, put $\xi=(\max(0,\mathrm{xiOrig}(n,c))+\mathrm{xiPol}(n,c))/2$. There exists a real $\varepsilon_0>0$ such that every $0<\varepsilon<\varepsilon_0$ satisfies both inequalities below. Set $a=1-\varepsilon$, $R=1-ca\varepsilon$, $x=1-\xi\varepsilon$, $m=n-1$, $A=\mathrm{originA}(n,a)$ and $B=\mathrm{originB}(n,a,R)$.
-
-$$
-\begin{aligned}
-1&\le\int_0^1\mathrm{polarQuad}(a,R,x,t)^{m/2}\,dt,\\
-nR^m&\le\sqrt{(A-Bx)^2+B^2(1-x^2)}
-  +nmR^m(a/R)^2\int_0^1t\,\mathrm{originQuad}(a,R,x,t)^{(m-1)/2}\,dt.
-\end{aligned}
-$$
-
-Both subtractions defining $m$ and $m-1$ are natural. In half-exponents the natural numerator is cast to real before division, and the factors $n,m$ outside powers are real casts. The exponent on $R$ is natural and the square root is real. These are simultaneous scalar inequalities without a polynomial witness.
-
-### 44. `SendovGap.unconditional_separation_c30_lt_3_10_lt_31_100_le_c4`
-
-All of the following hold together. Every real c valid in degree 30 satisfies c ≤ 7600/26477. Every real c valid in degree 25 satisfies c ≤ 27086/92391. In ℝ, 7600/26477 < 27086/92391 < 3/10 < 31/100. Finally 31/100 is valid in degree 4. The strict comparison between the first two fractions compares the stated upper bounds.
-
-### 45. `SendovGap.xiOrig_lt_xiPol_iff`
-
-For every natural n ≥ 3 and every real c, xiOrig(n,c) < xiPol(n,c) if and only if twoChannelBdryThreshold(n) < c. Both inequalities are strict, and the equivalence has no upper bound on c.
-
-## 3. What Phase 2 should compare
-
-- **Scope of the variance argument.** The critical-point estimate in theorem 2 is quantified over every admissible polynomial, marked root and indexed factorization for a fixed degree. It is a premise. Theorem 1 gives an obstruction to improving a bound on the square root of the tuple variance. Neither statement supplies a counterexample polynomial to validity at a larger constant.
-- **Two rational witnesses.** In theorem 33, `∀ c ∈ [3 / 10, 31 / 100]` is membership in a Lean list. It tests exactly 3/10 and 31/100. The further inequalities between four rationals do not expand that quantifier. Its last condition is a disjunction with distinct weak and strict branches. Theorem 43 has different quantifiers. It covers a real range of c and one sufficiently small positive ε range for both scalar inequalities. No polynomial or root tuples occur in its output.
-- **Three meanings of a bound.** The quartic scalar obstruction at c > 1/6, quartic validity at 31/100, and the quartic upper bound 3077500/8630697 concern different assertions. Only the cubic statements give a matching exact value and membership at that value. The degree-specific upper bounds are implications about all valid real c. The strict chain in theorem 44 compares the two numerical upper bounds for degrees 30 and 25 and cannot by itself order those two optimal constants. The two negated universal statements do not identify a failing degree in their own types.
-- **Infima, suprema and endpoints.** The nearest distance and the radius use real conditionally complete orders. On an empty family the returned value is 0, which carries no witness. The gap constant uses an extended-real infimum after a real quotient. Its index range excludes 0 and 1, whereas validity includes both marked endpoints and asks for distance at most 1 there. In theorem 11 only the third clause assumes nonemptiness of the set of valid real constants. Preserve its order of operations. Take the real supremum, then embed it in EReal.
-- **Marked roots and factorization data.** Validity quantifies over a real marked root in the closed unit interval. Other roots are complex and can repeat. The channel estimates instead take two explicit polynomial identities and indexed complex tuples. The restrictions on a,R,m differ between the origin, polar and quartic assertions. In particular the quartic inequality in theorem 28 assumes R > 0 and the listed norm bounds, with no separate bound on a. Keeping the conjugations on the specified terms matters.
-- **Strictness and windows.** The integer logarithm uses natural division by 2 before taking the base-3 floor logarithm and casting. The hypothesis n ≥ 6 makes its integer input at least 3. The center windows include their upper endpoints. Theorem 27 pairs a weak radius bound with a distinct strict one. In theorem 26 an integral at least 1 suffices for a strict comparison of x, and x has no stated upper bound. The Schur–Cohn step uses open disks.
-- **Total operations.** Real, rational and complex division take value 0 at divisor 0. Positive degree protects the theorem-level reciprocals of n or m. In the channel factorizations, R > 0 and |wⱼ−a| ≥ R protect each complex reciprocal. Standalone definitions have wider domains. Real square root is 0 on negative inputs. An interval integral here is Lean’s real interval integral from 0 to 1, totalized to 0 on failure of interval integrability. An inequality containing the integral carries no separate integrability assertion. The exponents m/2 and (m−1)/2 on quadratics are real powers, distinct from the natural exponent in Rᵐ.
-- **Order of casts, reversal and limiting claims.** In originA, originB, sc2SingleClusterQp0 and the indicated half-exponents, natural subtraction truncates before any cast. The polynomial reversal ranges over 0 through d inclusive. In xiOrig, xiPol and the threshold, subtraction takes place after the real cast. The single-cluster limit approaches zero from positive ε and has the strict hypothesis c < 1/2. The exclusion theorem has the stricter c < 1/3 and negates the complete root predicate for a particular family.
+- **Natural degree and logarithm.** Polynomial.natDegree gives 0 for the zero polynomial. HasUnitDiskRoots requires n ≥ 2 and monicity, and the strict coefficient comparison in schurCohn_step_open_disk excludes the zero polynomial. Nat.log is integer-valued and total even on degenerate inputs. Its sole flagged use has base 3 and argument ⌊n/2⌋ ≥ 3, so the ordinary floor logarithm applies.

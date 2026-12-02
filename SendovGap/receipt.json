@@ -3,8 +3,8 @@
   "mode": "full_kernel_build",
   "pure_init_fast_path": false,
   "verify_file": "SendovGap/Verify.lean",
-  "declarations_verified": 429,
-  "axioms_stdout_sha256": "d9579e5470882cbf6f106c7f4ee82100156d37aa6290c05170b26876b71f1e55",
+  "declarations_verified": 701,
+  "axioms_stdout_sha256": "8115e6e99012fc1ef60e077e1bcedc028adb8ec7a334a5e8e61d7a4669251df0",
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -311,6 +311,21 @@
       "details": [],
       "sources": [
         "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 547,
+      "kind": "division_operator",
+      "declaration": "SendovGap.companion_two_channel_bounds_4_to_20",
+      "snippet": "IsValidSendovGapConst 4 (11 / 50) ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
       ]
     },
     {
@@ -1452,27 +1467,19 @@
     "strict": true,
     "kernel_bound": true,
     "total_claims": 46,
-    "exact_lean_claims": 45,
-    "lean_coverage_pct": 97.8,
+    "exact_lean_claims": 46,
+    "lean_coverage_pct": 100.0,
     "counts_by_fidelity": {
-      "exact": 45,
+      "exact": 46,
       "weaker": 0,
       "different": 0,
-      "unformalized": 1
+      "unformalized": 0
     },
-    "g11_summary": "45 of 46 claims exact in Lean",
+    "g11_summary": "46 of 46 claims exact in Lean",
     "auditors_count": 1,
-    "errors": [],
-    "unformalized_claims": [
-      {
-        "claim_id": "E1",
-        "fidelity": "unformalized",
-        "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "The exact rational verifier (887 lines) checks the certificate table (1,239 lines) across 17 degrees, using 140 cuts and 290 Bernstein boxes. At n = 4, one cut and two boxes certify 11/50, with maximum polar degree 18 (16 after boundary division) and origin degree 13. Across 5 ≤ n ≤ 20, 139 cuts and 288 boxes certify 1/n. The polar degree is 6(n − 1) for even n and 3(n − 1) for odd n. At n = 20 it reaches 114, or 112 after division by (1 − a)² on the boundary cut. The origin degree 2n + 5 reaches 45. Rational numerator or denominator lengths reach 505 bits before common-denominator clearing and Bernstein conversion. Full-family pure-kernel Lean replay has not been implemented, and its Lean compilation cost is unmeasured. Replay also requires the auxiliary all-degree Cauchy–Schwarz polar reduction and the odd-n m_cap secant-relaxation bridges. The separate QuarticCert.lean certificate for 31/100 uses 12 pieces and 384 Bernstein checks. Its per-piece maximum margin degrees are 9 for the scalar-polar piece, 13 for the 3 polar_origin pieces, and 12 for the 8 polar_golden pieces."
-      }
-    ]
+    "errors": []
   },
-  "fidelity_evidence_sha256": "5784f62d204dab9d6522ac36af36f763997e28073b249bbd70a81fc4ab877805",
+  "fidelity_evidence_sha256": "c3cafd5dbe487ed0dfe8af335c8e8b37e5b5867fd9e2b2a87ac70104f25bb1ce",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -1553,6 +1560,169 @@
       "SendovGap.millerCs_n12_qi": "List SendovGap.ZI",
       "SendovGap.millerFacs_n12_qi": "List (Prod Int (Prod Int Nat))",
       "SendovGap.zCenterMarginPoly": "Nat → List Int",
+      "SendovGap.listNorm1": "List Int → Nat",
+      "SendovGap.evalDescZAux": "Int → Int → List Int → Int",
+      "SendovGap.evalDescZ": "List Int → Int → Int",
+      "SendovGap.packedHornerAux": "Int → Int → Int → Int → List Int → Int",
+      "SendovGap.packedHorner": "List Int → Int → Int → Int",
+      "SendovGap.posDigits": "Nat → Nat → Nat → Nat → Bool",
+      "SendovGap.BoxSpec": "Type",
+      "SendovGap.lcmUpTo": "Nat → Nat",
+      "SendovGap.lAdd": "{α : Type u_1} → [Add α] → List α → List α → List α",
+      "SendovGap.lScale": "{α : Type u_1} → [Mul α] → α → List α → List α",
+      "SendovGap.convQuad": "{α : Type u_1} → [Zero α] → [One α] → [Add α] → [Mul α] → α → α → α → Nat → List α",
+      "SendovGap.convCubic": "{α : Type u_1} → [Zero α] → [Add α] → [Mul α] → α → α → α → α → List α → List α",
+      "SendovGap.lEval": "{α : Type u_1} → [Semiring α] → List α → α → α",
+      "SendovGap.lIntWeighted": "{α : Type u_1} → [Semiring α] → Nat → Nat → List α → α",
+      "SendovGap.lIntWeightedZ": "Nat → Nat → List Int → Int",
+      "SendovGap.CutMode": "Type",
+      "SendovGap.CutSpec": "Type",
+      "SendovGap.checkPartitionChain": "SendovGap.CutSpec → List SendovGap.CutSpec → Bool",
+      "SendovGap.checkPartition": "List SendovGap.CutSpec → Bool",
+      "SendovGap.globalBoxes_n4": "Prod (List SendovGap.BoxSpec) (Prod (List SendovGap.BoxSpec) (List SendovGap.BoxSpec))",
+      "SendovGap.cut_n4_0": "SendovGap.CutSpec",
+      "SendovGap.cuts_n4": "List SendovGap.CutSpec",
+      "SendovGap.globalBoxes_n5": "Prod (List SendovGap.BoxSpec) (Prod (List SendovGap.BoxSpec) (List SendovGap.BoxSpec))",
+      "SendovGap.cut_n5_0": "SendovGap.CutSpec",
+      "SendovGap.cut_n5_1": "SendovGap.CutSpec",
+      "SendovGap.cut_n5_2": "SendovGap.CutSpec",
+      "SendovGap.cut_n5_3": "SendovGap.CutSpec",
+      "SendovGap.cut_n5_4": "SendovGap.CutSpec",
+      "SendovGap.cut_n5_5": "SendovGap.CutSpec",
+      "SendovGap.cut_n5_6": "SendovGap.CutSpec",
+      "SendovGap.cut_n5_7": "SendovGap.CutSpec",
+      "SendovGap.cuts_n5": "List SendovGap.CutSpec",
+      "SendovGap.globalBoxes_n6": "Prod (List SendovGap.BoxSpec) (Prod (List SendovGap.BoxSpec) (List SendovGap.BoxSpec))",
+      "SendovGap.cut_n6_0": "SendovGap.CutSpec",
+      "SendovGap.cuts_n6": "List SendovGap.CutSpec",
+      "SendovGap.globalBoxes_n7": "Prod (List SendovGap.BoxSpec) (Prod (List SendovGap.BoxSpec) (List SendovGap.BoxSpec))",
+      "SendovGap.cut_n7_0": "SendovGap.CutSpec",
+      "SendovGap.cut_n7_1": "SendovGap.CutSpec",
+      "SendovGap.cut_n7_2": "SendovGap.CutSpec",
+      "SendovGap.cut_n7_3": "SendovGap.CutSpec",
+      "SendovGap.cut_n7_4": "SendovGap.CutSpec",
+      "SendovGap.cut_n7_5": "SendovGap.CutSpec",
+      "SendovGap.cut_n7_6": "SendovGap.CutSpec",
+      "SendovGap.cuts_n7": "List SendovGap.CutSpec",
+      "SendovGap.globalBoxes_n8": "Prod (List SendovGap.BoxSpec) (Prod (List SendovGap.BoxSpec) (List SendovGap.BoxSpec))",
+      "SendovGap.cut_n8_0": "SendovGap.CutSpec",
+      "SendovGap.cuts_n8": "List SendovGap.CutSpec",
+      "SendovGap.globalBoxes_n9": "Prod (List SendovGap.BoxSpec) (Prod (List SendovGap.BoxSpec) (List SendovGap.BoxSpec))",
+      "SendovGap.cut_n9_0": "SendovGap.CutSpec",
+      "SendovGap.cut_n9_1": "SendovGap.CutSpec",
+      "SendovGap.cut_n9_2": "SendovGap.CutSpec",
+      "SendovGap.cut_n9_3": "SendovGap.CutSpec",
+      "SendovGap.cut_n9_4": "SendovGap.CutSpec",
+      "SendovGap.cut_n9_5": "SendovGap.CutSpec",
+      "SendovGap.cuts_n9": "List SendovGap.CutSpec",
+      "SendovGap.globalBoxes_n10": "Prod (List SendovGap.BoxSpec) (Prod (List SendovGap.BoxSpec) (List SendovGap.BoxSpec))",
+      "SendovGap.cut_n10_0": "SendovGap.CutSpec",
+      "SendovGap.cut_n10_1": "SendovGap.CutSpec",
+      "SendovGap.cut_n10_2": "SendovGap.CutSpec",
+      "SendovGap.cut_n10_3": "SendovGap.CutSpec",
+      "SendovGap.cut_n10_4": "SendovGap.CutSpec",
+      "SendovGap.cut_n10_5": "SendovGap.CutSpec",
+      "SendovGap.cut_n10_6": "SendovGap.CutSpec",
+      "SendovGap.cut_n10_7": "SendovGap.CutSpec",
+      "SendovGap.cuts_n10": "List SendovGap.CutSpec",
+      "SendovGap.globalBoxes_n11": "Prod (List SendovGap.BoxSpec) (Prod (List SendovGap.BoxSpec) (List SendovGap.BoxSpec))",
+      "SendovGap.cut_n11_0": "SendovGap.CutSpec",
+      "SendovGap.cut_n11_1": "SendovGap.CutSpec",
+      "SendovGap.cut_n11_2": "SendovGap.CutSpec",
+      "SendovGap.cut_n11_3": "SendovGap.CutSpec",
+      "SendovGap.cut_n11_4": "SendovGap.CutSpec",
+      "SendovGap.cut_n11_5": "SendovGap.CutSpec",
+      "SendovGap.cut_n11_6": "SendovGap.CutSpec",
+      "SendovGap.cuts_n11": "List SendovGap.CutSpec",
+      "SendovGap.globalBoxes_n12": "Prod (List SendovGap.BoxSpec) (Prod (List SendovGap.BoxSpec) (List SendovGap.BoxSpec))",
+      "SendovGap.cut_n12_0": "SendovGap.CutSpec",
+      "SendovGap.cut_n12_1": "SendovGap.CutSpec",
+      "SendovGap.cut_n12_2": "SendovGap.CutSpec",
+      "SendovGap.cut_n12_3": "SendovGap.CutSpec",
+      "SendovGap.cut_n12_4": "SendovGap.CutSpec",
+      "SendovGap.cut_n12_5": "SendovGap.CutSpec",
+      "SendovGap.cuts_n12": "List SendovGap.CutSpec",
+      "SendovGap.globalBoxes_n13": "Prod (List SendovGap.BoxSpec) (Prod (List SendovGap.BoxSpec) (List SendovGap.BoxSpec))",
+      "SendovGap.cut_n13_0": "SendovGap.CutSpec",
+      "SendovGap.cut_n13_1": "SendovGap.CutSpec",
+      "SendovGap.cut_n13_2": "SendovGap.CutSpec",
+      "SendovGap.cut_n13_3": "SendovGap.CutSpec",
+      "SendovGap.cut_n13_4": "SendovGap.CutSpec",
+      "SendovGap.cut_n13_5": "SendovGap.CutSpec",
+      "SendovGap.cut_n13_6": "SendovGap.CutSpec",
+      "SendovGap.cuts_n13": "List SendovGap.CutSpec",
+      "SendovGap.globalBoxes_n14": "Prod (List SendovGap.BoxSpec) (Prod (List SendovGap.BoxSpec) (List SendovGap.BoxSpec))",
+      "SendovGap.cut_n14_0": "SendovGap.CutSpec",
+      "SendovGap.cut_n14_1": "SendovGap.CutSpec",
+      "SendovGap.cut_n14_2": "SendovGap.CutSpec",
+      "SendovGap.cut_n14_3": "SendovGap.CutSpec",
+      "SendovGap.cut_n14_4": "SendovGap.CutSpec",
+      "SendovGap.cut_n14_5": "SendovGap.CutSpec",
+      "SendovGap.cuts_n14": "List SendovGap.CutSpec",
+      "SendovGap.globalBoxes_n15": "Prod (List SendovGap.BoxSpec) (Prod (List SendovGap.BoxSpec) (List SendovGap.BoxSpec))",
+      "SendovGap.cut_n15_0": "SendovGap.CutSpec",
+      "SendovGap.cut_n15_1": "SendovGap.CutSpec",
+      "SendovGap.cut_n15_2": "SendovGap.CutSpec",
+      "SendovGap.cut_n15_3": "SendovGap.CutSpec",
+      "SendovGap.cut_n15_4": "SendovGap.CutSpec",
+      "SendovGap.cut_n15_5": "SendovGap.CutSpec",
+      "SendovGap.cut_n15_6": "SendovGap.CutSpec",
+      "SendovGap.cut_n15_7": "SendovGap.CutSpec",
+      "SendovGap.cut_n15_8": "SendovGap.CutSpec",
+      "SendovGap.cut_n15_9": "SendovGap.CutSpec",
+      "SendovGap.cuts_n15": "List SendovGap.CutSpec",
+      "SendovGap.globalBoxes_n16": "Prod (List SendovGap.BoxSpec) (Prod (List SendovGap.BoxSpec) (List SendovGap.BoxSpec))",
+      "SendovGap.cut_n16_0": "SendovGap.CutSpec",
+      "SendovGap.cut_n16_1": "SendovGap.CutSpec",
+      "SendovGap.cut_n16_2": "SendovGap.CutSpec",
+      "SendovGap.cut_n16_3": "SendovGap.CutSpec",
+      "SendovGap.cut_n16_4": "SendovGap.CutSpec",
+      "SendovGap.cut_n16_5": "SendovGap.CutSpec",
+      "SendovGap.cut_n16_6": "SendovGap.CutSpec",
+      "SendovGap.cut_n16_7": "SendovGap.CutSpec",
+      "SendovGap.cuts_n16": "List SendovGap.CutSpec",
+      "SendovGap.globalBoxes_n17": "Prod (List SendovGap.BoxSpec) (Prod (List SendovGap.BoxSpec) (List SendovGap.BoxSpec))",
+      "SendovGap.cut_n17_0": "SendovGap.CutSpec",
+      "SendovGap.cut_n17_1": "SendovGap.CutSpec",
+      "SendovGap.cut_n17_2": "SendovGap.CutSpec",
+      "SendovGap.cut_n17_3": "SendovGap.CutSpec",
+      "SendovGap.cut_n17_4": "SendovGap.CutSpec",
+      "SendovGap.cut_n17_5": "SendovGap.CutSpec",
+      "SendovGap.cut_n17_6": "SendovGap.CutSpec",
+      "SendovGap.cut_n17_7": "SendovGap.CutSpec",
+      "SendovGap.cut_n17_8": "SendovGap.CutSpec",
+      "SendovGap.cuts_n17": "List SendovGap.CutSpec",
+      "SendovGap.globalBoxes_n18": "Prod (List SendovGap.BoxSpec) (Prod (List SendovGap.BoxSpec) (List SendovGap.BoxSpec))",
+      "SendovGap.cut_n18_0": "SendovGap.CutSpec",
+      "SendovGap.cut_n18_1": "SendovGap.CutSpec",
+      "SendovGap.cut_n18_2": "SendovGap.CutSpec",
+      "SendovGap.cut_n18_3": "SendovGap.CutSpec",
+      "SendovGap.cut_n18_4": "SendovGap.CutSpec",
+      "SendovGap.cut_n18_5": "SendovGap.CutSpec",
+      "SendovGap.cut_n18_6": "SendovGap.CutSpec",
+      "SendovGap.cut_n18_7": "SendovGap.CutSpec",
+      "SendovGap.cut_n18_8": "SendovGap.CutSpec",
+      "SendovGap.cuts_n18": "List SendovGap.CutSpec",
+      "SendovGap.globalBoxes_n19": "Prod (List SendovGap.BoxSpec) (Prod (List SendovGap.BoxSpec) (List SendovGap.BoxSpec))",
+      "SendovGap.cut_n19_0": "SendovGap.CutSpec",
+      "SendovGap.cut_n19_1": "SendovGap.CutSpec",
+      "SendovGap.cut_n19_2": "SendovGap.CutSpec",
+      "SendovGap.cut_n19_3": "SendovGap.CutSpec",
+      "SendovGap.cut_n19_4": "SendovGap.CutSpec",
+      "SendovGap.cut_n19_5": "SendovGap.CutSpec",
+      "SendovGap.cut_n19_6": "SendovGap.CutSpec",
+      "SendovGap.cut_n19_7": "SendovGap.CutSpec",
+      "SendovGap.cuts_n19": "List SendovGap.CutSpec",
+      "SendovGap.globalBoxes_n20": "Prod (List SendovGap.BoxSpec) (Prod (List SendovGap.BoxSpec) (List SendovGap.BoxSpec))",
+      "SendovGap.cut_n20_0": "SendovGap.CutSpec",
+      "SendovGap.cut_n20_1": "SendovGap.CutSpec",
+      "SendovGap.cut_n20_2": "SendovGap.CutSpec",
+      "SendovGap.cut_n20_3": "SendovGap.CutSpec",
+      "SendovGap.cut_n20_4": "SendovGap.CutSpec",
+      "SendovGap.cut_n20_5": "SendovGap.CutSpec",
+      "SendovGap.cut_n20_6": "SendovGap.CutSpec",
+      "SendovGap.cut_n20_7": "SendovGap.CutSpec",
+      "SendovGap.cuts_n20": "List SendovGap.CutSpec",
       "SendovGap.HasUnitDiskRoots": "Polynomial Complex → Nat → Real → Prop",
       "SendovGap.SatisfiesSendovGap": "Polynomial Complex → Real → Real → Prop",
       "SendovGap.IsValidSendovGapConst": "Nat → Real → Prop",
@@ -1904,13 +2074,122 @@
       "SendovGap.quartic_scalar_polar_sharp_one_sixth": "∀ {c : Real},   Real.instLT.lt (1 / 6) c →     Exists fun a₀ =>       And (Real.instLT.lt a₀ 1)         (∀ (a : Real),           Set.instMembership.mem (Set.Ioo a₀ 1) a →             Real.instLT.lt 1               (SendovGap.quarticScalarPolarJ3 a                 (instHSub.hSub 1 (instHMul.hMul (instHMul.hMul c a) (instHSub.hSub 1 a)))))",
       "SendovGap.quarter_window_third_inv_n": "∀ {n : Nat},   instLENat.le 3 n →     ∀ {a : Real},       Real.instLE.le 0 a →         Real.instLE.le a (instHDiv.hDiv 1 (instHMul.hMul 2 n.cast)) →           And (Real.instLE.le (SendovGap.sendovRadius n a) (instHSub.hSub 1 (instHDiv.hDiv 1 (instHMul.hMul 3 n.cast))))             (Real.instLT.lt (SendovGap.sendovRadius n a) (instHSub.hSub 1 (instHDiv.hDiv 1 (instHMul.hMul 4 n.cast))))",
       "SendovGap.two_channel_boundary_feasible": "∀ {n : Nat},   instLENat.le 4 n →     ∀ {c : Real},       Real.instLT.lt (SendovGap.twoChannelBdryThreshold n) c →         Real.instLE.le c 1 →           have ξ := instHDiv.hDiv (instHAdd.hAdd (Real.instMax.max 0 (SendovGap.xiOrig n c)) (SendovGap.xiPol n c)) 2;           Exists fun ε₀ =>             And (GT.gt ε₀ 0)               (∀ (ε : Real),                 Set.instMembership.mem (Set.Ioo 0 ε₀) ε →                   have a := instHSub.hSub 1 ε;                   have R := instHSub.hSub 1 (instHMul.hMul (instHMul.hMul c a) ε);                   have xt := instHSub.hSub 1 (instHMul.hMul ξ ε);                   have m := instHSub.hSub n 1;                   And                     (Real.instLE.le 1                       (intervalIntegral (fun t => instHPow.hPow (SendovGap.polarQuad a R xt t) (instHDiv.hDiv m.cast 2))                         0 1 Real.measureSpace.volume))                     (Real.instLE.le (instHMul.hMul n.cast (instHPow.hPow R m))                       (instHAdd.hAdd                         (instHAdd.hAdd                             (instHPow.hPow                               (instHSub.hSub (SendovGap.originA n a) (instHMul.hMul (SendovGap.originB n a R) xt)) 2)                             (instHMul.hMul (instHPow.hPow (SendovGap.originB n a R) 2)                               (instHSub.hSub 1 (instHPow.hPow xt 2)))).sqrt                         (instHMul.hMul                           (instHMul.hMul (instHMul.hMul (instHMul.hMul n.cast m.cast) (instHPow.hPow R m))                             (instHPow.hPow (instHDiv.hDiv a R) 2))                           (intervalIntegral                             (fun t =>                               instHMul.hMul t                                 (instHPow.hPow (SendovGap.originQuad a R xt t)                                   (instHDiv.hDiv (instHSub.hSub m 1).cast 2)))                             0 1 Real.measureSpace.volume)))))",
-      "SendovGap.isValidSendovGapConst_neg_two_mul": "∀ {n : Nat}, instLENat.le 2 n → SendovGap.IsValidSendovGapConst n (Real.instNeg.neg (instHMul.hMul 2 n.cast))"
+      "SendovGap.isValidSendovGapConst_neg_two_mul": "∀ {n : Nat}, instLENat.le 2 n → SendovGap.IsValidSendovGapConst n (Real.instNeg.neg (instHMul.hMul 2 n.cast))",
+      "SendovGap.evalDescRealAux": "Real → Real → List Int → Real",
+      "SendovGap.evalDescReal": "List Int → Real → Real",
+      "SendovGap.toPolyDescAux": "Polynomial Int → List Int → Polynomial Int",
+      "SendovGap.toPolyDesc": "List Int → Polynomial Int",
+      "SendovGap.toPolyDescAux_eval": "∀ (acc : Polynomial Int) (p : List Int) (x : Int),   Eq (Polynomial.eval x (SendovGap.toPolyDescAux acc p)) (SendovGap.evalDescZAux x (Polynomial.eval x acc) p)",
+      "SendovGap.toPolyDesc_eval": "∀ (p : List Int) (x : Int), Eq (Polynomial.eval x (SendovGap.toPolyDesc p)) (SendovGap.evalDescZ p x)",
+      "SendovGap.toPolyDescAux_aeval": "∀ (acc : Polynomial Int) (p : List Int) (x : Real),   Eq (AlgHom.funLike.coe (Polynomial.aeval x) (SendovGap.toPolyDescAux acc p))     (SendovGap.evalDescRealAux x (AlgHom.funLike.coe (Polynomial.aeval x) acc) p)",
+      "SendovGap.toPolyDesc_aeval": "∀ (p : List Int) (x : Real),   Eq (AlgHom.funLike.coe (Polynomial.aeval x) (SendovGap.toPolyDesc p)) (SendovGap.evalDescReal p x)",
+      "SendovGap.polyNorm1": "Polynomial Int → Nat",
+      "SendovGap.polyNorm1_eq_sum_range": "∀ (P : Polynomial Int) {N : Nat},   (∀ (i : Nat), GE.ge i N → Eq (Finsupp.instFunLike.coe P.coeff i) 0) →     Eq (SendovGap.polyNorm1 P) ((Finset.range N).sum fun i => (Finsupp.instFunLike.coe P.coeff i).natAbs)",
+      "SendovGap.polyNorm1_coeff_le": "∀ (P : Polynomial Int) (i : Nat), instLENat.le (Finsupp.instFunLike.coe P.coeff i).natAbs (SendovGap.polyNorm1 P)",
+      "SendovGap.polyNorm1_sum_range_le": "∀ (P : Polynomial Int) (N : Nat),   instLENat.le ((Finset.range N).sum fun i => (Finsupp.instFunLike.coe P.coeff i).natAbs) (SendovGap.polyNorm1 P)",
+      "SendovGap.polyNorm1_zero": "Eq (SendovGap.polyNorm1 0) 0",
+      "SendovGap.polyNorm1_C": "∀ (c : Int), Eq (SendovGap.polyNorm1 (RingHom.instFunLike.coe Polynomial.C c)) c.natAbs",
+      "SendovGap.polyNorm1_one": "Eq (SendovGap.polyNorm1 1) 1",
+      "SendovGap.polyNorm1_X": "Eq (SendovGap.polyNorm1 Polynomial.X) 1",
+      "SendovGap.polyNorm1_neg": "∀ (P : Polynomial Int), Eq (SendovGap.polyNorm1 (Polynomial.instNeg.neg P)) (SendovGap.polyNorm1 P)",
+      "SendovGap.polyNorm1_add_le": "∀ (P Q : Polynomial Int),   instLENat.le (SendovGap.polyNorm1 (instHAdd.hAdd P Q)) (instHAdd.hAdd (SendovGap.polyNorm1 P) (SendovGap.polyNorm1 Q))",
+      "SendovGap.polyNorm1_sub_le": "∀ (P Q : Polynomial Int),   instLENat.le (SendovGap.polyNorm1 (instHSub.hSub P Q)) (instHAdd.hAdd (SendovGap.polyNorm1 P) (SendovGap.polyNorm1 Q))",
+      "SendovGap.polyNorm1_finset_sum_le": "∀ {ι : Type u_1} [DecidableEq ι] (s : Finset ι) (f : ι → Polynomial Int),   instLENat.le (SendovGap.polyNorm1 (s.sum fun i => f i)) (s.sum fun i => SendovGap.polyNorm1 (f i))",
+      "SendovGap.polyNorm1_C_mul": "∀ (c : Int) (Q : Polynomial Int),   Eq (SendovGap.polyNorm1 (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C c) Q))     (instHMul.hMul c.natAbs (SendovGap.polyNorm1 Q))",
+      "SendovGap.polyNorm1_X_mul": "∀ (Q : Polynomial Int), Eq (SendovGap.polyNorm1 (instHMul.hMul Polynomial.X Q)) (SendovGap.polyNorm1 Q)",
+      "SendovGap.polyNorm1_X_pow_mul": "∀ (k : Nat) (Q : Polynomial Int),   Eq (SendovGap.polyNorm1 (instHMul.hMul (instHPow.hPow Polynomial.X k) Q)) (SendovGap.polyNorm1 Q)",
+      "SendovGap.polyNorm1_mul_le": "∀ (P Q : Polynomial Int),   instLENat.le (SendovGap.polyNorm1 (instHMul.hMul P Q)) (instHMul.hMul (SendovGap.polyNorm1 P) (SendovGap.polyNorm1 Q))",
+      "SendovGap.polyNorm1_pow_le": "∀ (P : Polynomial Int) (k : Nat),   instLENat.le (SendovGap.polyNorm1 (instHPow.hPow P k)) (instHPow.hPow (SendovGap.polyNorm1 P) k)",
+      "SendovGap.polyNorm1_toPolyDescAux_le": "∀ (acc : Polynomial Int) (p : List Int),   instLENat.le (SendovGap.polyNorm1 (SendovGap.toPolyDescAux acc p))     (instHAdd.hAdd (SendovGap.polyNorm1 acc) (SendovGap.listNorm1 p))",
+      "SendovGap.polyNorm1_toPolyDesc_le": "∀ (p : List Int), instLENat.le (SendovGap.polyNorm1 (SendovGap.toPolyDesc p)) (SendovGap.listNorm1 p)",
+      "SendovGap.poly_eq_zero_of_eval_big": "∀ (H : Polynomial Int) (M : Nat),   instLENat.le (SendovGap.polyNorm1 H) M → Eq (Polynomial.eval (instHAdd.hAdd M.cast 2) H) 0 → Eq H 0",
+      "SendovGap.poly_eq_of_eval_big": "∀ (P Q : Polynomial Int) (M₁ M₂ : Nat),   instLENat.le (SendovGap.polyNorm1 P) M₁ →     instLENat.le (SendovGap.polyNorm1 Q) M₂ →       Eq (Polynomial.eval (instHAdd.hAdd (instHAdd.hAdd M₁ M₂).cast 2) P)           (Polynomial.eval (instHAdd.hAdd (instHAdd.hAdd M₁ M₂).cast 2) Q) →         Eq P Q",
+      "SendovGap.goodBox": "List Int → Nat → Nat → Nat → Bool",
+      "SendovGap.evalHomogRealAux": "Real → Real → Real → Real → List Int → Real",
+      "SendovGap.packedPolyAux": "Polynomial Int → Polynomial Int → Polynomial Int → Polynomial Int → List Int → Polynomial Int",
+      "SendovGap.packedPoly": "List Int → Polynomial Int → Polynomial Int → Polynomial Int",
+      "SendovGap.goodBox_sound": "∀ (p : List Int) (l h s : Nat),   Eq (SendovGap.goodBox p l h s) Bool.true →     ∀ {a : Real},       Real.instLE.le (instHDiv.hDiv l.cast s.cast) a →         Real.instLE.le a (instHDiv.hDiv h.cast s.cast) → Real.instLT.lt 0 (SendovGap.evalDescReal p a)",
+      "SendovGap.checkBoxesChain": "List Int → Nat → Nat → SendovGap.BoxSpec → List SendovGap.BoxSpec → Bool",
+      "SendovGap.checkBoxesCover": "List Int → Nat → Nat → Nat → Nat → List SendovGap.BoxSpec → Bool",
+      "SendovGap.checkBoxesCover_sound": "∀ (p : List Int) (loN loD hiN hiD : Nat) (boxes : List SendovGap.BoxSpec),   Eq (SendovGap.checkBoxesCover p loN loD hiN hiD boxes) Bool.true →     ∀ {a : Real},       Real.instLE.le (instHDiv.hDiv loN.cast loD.cast) a →         Real.instLE.le a (instHDiv.hDiv hiN.cast hiD.cast) → Real.instLT.lt 0 (SendovGap.evalDescReal p a)",
+      "SendovGap.lcmUpTo_pos": "∀ (n : Nat), instLTNat.lt 0 (SendovGap.lcmUpTo n)",
+      "SendovGap.dvd_lcmUpTo": "∀ {n k : Nat}, instLENat.le 1 k → instLENat.le k n → Nat.instDvd.dvd k (SendovGap.lcmUpTo n)",
+      "SendovGap.lIntWeightedZ_eq": "∀ (L d : Nat) (xs : List Int), Eq (SendovGap.lIntWeightedZ L d xs) (SendovGap.lIntWeighted L d xs)",
+      "SendovGap.lAdd_map": "∀ {α : Type u_1} {β : Type u_2} [inst : Semiring α] [inst_1 : Semiring β] (f : RingHom α β) (xs ys : List α),   Eq (List.map (RingHom.instFunLike.coe f) (SendovGap.lAdd xs ys))     (SendovGap.lAdd (List.map (RingHom.instFunLike.coe f) xs) (List.map (RingHom.instFunLike.coe f) ys))",
+      "SendovGap.lScale_map": "∀ {α : Type u_1} {β : Type u_2} [inst : Semiring α] [inst_1 : Semiring β] (f : RingHom α β) (c : α) (xs : List α),   Eq (List.map (RingHom.instFunLike.coe f) (SendovGap.lScale c xs))     (SendovGap.lScale (RingHom.instFunLike.coe f c) (List.map (RingHom.instFunLike.coe f) xs))",
+      "SendovGap.convQuad_map": "∀ {α : Type u_1} {β : Type u_2} [inst : Semiring α] [inst_1 : Semiring β] (f : RingHom α β) (q0 q1 q2 : α) (k : Nat),   Eq (List.map (RingHom.instFunLike.coe f) (SendovGap.convQuad q0 q1 q2 k))     (SendovGap.convQuad (RingHom.instFunLike.coe f q0) (RingHom.instFunLike.coe f q1) (RingHom.instFunLike.coe f q2) k)",
+      "SendovGap.convCubic_map": "∀ {α : Type u_1} {β : Type u_2} [inst : Semiring α] [inst_1 : Semiring β] (f : RingHom α β) (b0 b1 b2 b3 : α)   (xs : List α),   Eq (List.map (RingHom.instFunLike.coe f) (SendovGap.convCubic b0 b1 b2 b3 xs))     (SendovGap.convCubic (RingHom.instFunLike.coe f b0) (RingHom.instFunLike.coe f b1) (RingHom.instFunLike.coe f b2)       (RingHom.instFunLike.coe f b3) (List.map (RingHom.instFunLike.coe f) xs))",
+      "SendovGap.lIntWeighted_map": "∀ {α : Type u_1} {β : Type u_2} [inst : Semiring α] [inst_1 : Semiring β] (f : RingHom α β) (L d : Nat) (xs : List α),   Eq (RingHom.instFunLike.coe f (SendovGap.lIntWeighted L d xs))     (SendovGap.lIntWeighted L d (List.map (RingHom.instFunLike.coe f) xs))",
+      "SendovGap.lAdd_length_le": "∀ {α : Type u_1} [inst : Add α] (xs ys : List α),   instLENat.le (SendovGap.lAdd xs ys).length (Nat.instMax.max xs.length ys.length)",
+      "SendovGap.convQuad_length_le": "∀ {α : Type u_1} [inst : Zero α] [inst_1 : One α] [inst_2 : Add α] [inst_3 : Mul α] (q0 q1 q2 : α) (k : Nat),   instLENat.le (SendovGap.convQuad q0 q1 q2 k).length (instHAdd.hAdd (instHMul.hMul 2 k) 1)",
+      "SendovGap.convCubic_length_le": "∀ {α : Type u_1} [inst : Zero α] [inst_1 : Add α] [inst_2 : Mul α] (b0 b1 b2 b3 : α) (xs : List α),   instLENat.le (SendovGap.convCubic b0 b1 b2 b3 xs).length (instHAdd.hAdd xs.length 3)",
+      "SendovGap.lEval_lAdd": "∀ {α : Type u_1} [inst : CommRing α] (xs ys : List α) (t : α),   Eq (SendovGap.lEval (SendovGap.lAdd xs ys) t) (instHAdd.hAdd (SendovGap.lEval xs t) (SendovGap.lEval ys t))",
+      "SendovGap.lEval_lScale": "∀ {α : Type u_1} [inst : CommRing α] (c : α) (xs : List α) (t : α),   Eq (SendovGap.lEval (SendovGap.lScale c xs) t) (instHMul.hMul c (SendovGap.lEval xs t))",
+      "SendovGap.lEval_convQuad": "∀ {α : Type u_1} [inst : CommRing α] (q0 q1 q2 t : α) (k : Nat),   Eq (SendovGap.lEval (SendovGap.convQuad q0 q1 q2 k) t)     (instHPow.hPow (instHAdd.hAdd (instHAdd.hAdd q0 (instHMul.hMul q1 t)) (instHMul.hMul q2 (instHPow.hPow t 2))) k)",
+      "SendovGap.lEval_convCubic": "∀ {α : Type u_1} [inst : CommRing α] (b0 b1 b2 b3 : α) (xs : List α) (t : α),   Eq (SendovGap.lEval (SendovGap.convCubic b0 b1 b2 b3 xs) t)     (instHMul.hMul       (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd b0 (instHMul.hMul b1 t)) (instHMul.hMul b2 (instHPow.hPow t 2)))         (instHMul.hMul b3 (instHPow.hPow t 3)))       (SendovGap.lEval xs t))",
+      "SendovGap.lIntWeighted_eq_integral": "∀ (L : Nat) (xs : List Real) (d : Nat),   (∀ (j : Nat), instLTNat.lt j xs.length → Nat.instDvd.dvd (instHAdd.hAdd (instHAdd.hAdd d j) 1) L) →     Eq (SendovGap.lIntWeighted L d xs)       (instHMul.hMul L.cast         (intervalIntegral (fun t => instHMul.hMul (instHPow.hPow t d) (SendovGap.lEval xs t)) 0 1           Real.measureSpace.volume))",
+      "SendovGap.listPolyNorm1": "List (Polynomial Int) → Nat",
+      "SendovGap.listPolyNorm1_lAdd_le": "∀ (xs ys : List (Polynomial Int)),   instLENat.le (SendovGap.listPolyNorm1 (SendovGap.lAdd xs ys))     (instHAdd.hAdd (SendovGap.listPolyNorm1 xs) (SendovGap.listPolyNorm1 ys))",
+      "SendovGap.listPolyNorm1_lScale_le": "∀ (q : Polynomial Int) (xs : List (Polynomial Int)),   instLENat.le (SendovGap.listPolyNorm1 (SendovGap.lScale q xs))     (instHMul.hMul (SendovGap.polyNorm1 q) (SendovGap.listPolyNorm1 xs))",
+      "SendovGap.listPolyNorm1_convQuad_le": "∀ (q0 q1 q2 : Polynomial Int) (k : Nat),   instLENat.le (SendovGap.listPolyNorm1 (SendovGap.convQuad q0 q1 q2 k))     (instHPow.hPow       (instHAdd.hAdd (instHAdd.hAdd (SendovGap.polyNorm1 q0) (SendovGap.polyNorm1 q1)) (SendovGap.polyNorm1 q2)) k)",
+      "SendovGap.listPolyNorm1_convCubic_le": "∀ (b0 b1 b2 b3 : Polynomial Int) (xs : List (Polynomial Int)),   instLENat.le (SendovGap.listPolyNorm1 (SendovGap.convCubic b0 b1 b2 b3 xs))     (instHMul.hMul       (instHAdd.hAdd         (instHAdd.hAdd (instHAdd.hAdd (SendovGap.polyNorm1 b0) (SendovGap.polyNorm1 b1)) (SendovGap.polyNorm1 b2))         (SendovGap.polyNorm1 b3))       (SendovGap.listPolyNorm1 xs))",
+      "SendovGap.polyNorm1_lIntWeighted_le": "∀ (L d : Nat) (xs : List (Polynomial Int)),   instLENat.le (SendovGap.polyNorm1 (SendovGap.lIntWeighted L d xs)) (instHMul.hMul L (SendovGap.listPolyNorm1 xs))",
+      "SendovGap.nR2mList": "Nat → Nat → Nat → List Int",
+      "SendovGap.dpList": "Nat → Nat → Nat → List Int",
+      "SendovGap.growList": "Nat → Nat → Nat → List Int",
+      "SendovGap.capList": "Nat → Nat → Int → Int → Nat → Nat → Nat → List Int",
+      "SendovGap.nR2mList_eval": "∀ (n cNum cDen : Nat),   instLTNat.lt 0 cDen →     ∀ (a : Real),       have R :=         instHSub.hSub 1 (instHMul.hMul (instHMul.hMul (instHDiv.hDiv cNum.cast cDen.cast) a) (instHSub.hSub 1 a));       Eq (SendovGap.evalDescReal (SendovGap.nR2mList n cNum cDen) a)         (instHMul.hMul (instHPow.hPow cDen.cast 2)           (instHSub.hSub (instHMul.hMul n.cast (instHPow.hPow R 2)) (instHSub.hSub n 1).cast))",
+      "SendovGap.dpList_eval": "∀ (n cNum cDen : Nat),   instLTNat.lt 0 cDen →     ∀ (a : Real),       have R :=         instHSub.hSub 1 (instHMul.hMul (instHMul.hMul (instHDiv.hDiv cNum.cast cDen.cast) a) (instHSub.hSub 1 a));       Eq (SendovGap.evalDescReal (SendovGap.dpList n cNum cDen) a)         (instHMul.hMul (instHPow.hPow cDen.cast 2)           (instHSub.hSub (instHMul.hMul R (SendovGap.originA n a))             (instHMul.hMul a (instHSub.hSub (instHMul.hMul n.cast (instHPow.hPow R 2)) (instHSub.hSub n 1).cast))))",
+      "SendovGap.growList_eval": "∀ (n cNum cDen : Nat),   instLTNat.lt 0 cDen →     ∀ (a : Real),       have R :=         instHSub.hSub 1 (instHMul.hMul (instHMul.hMul (instHDiv.hDiv cNum.cast cDen.cast) a) (instHSub.hSub 1 a));       have Dp :=         instHSub.hSub (instHMul.hMul R (SendovGap.originA n a))           (instHMul.hMul a (instHSub.hSub (instHMul.hMul n.cast (instHPow.hPow R 2)) (instHSub.hSub n 1).cast));       Eq (SendovGap.evalDescReal (SendovGap.growList n cNum cDen) a)         (instHMul.hMul (instHPow.hPow cDen.cast 2)           (instHSub.hSub (instHMul.hMul (instHSub.hSub n 1).cast Dp)             (instHMul.hMul (instHMul.hMul (instHMul.hMul 2 n.cast) a) R)))",
+      "SendovGap.capList_eval": "∀ (cNum cDen : Nat) (x0 x1 : Int) (xDen mNum mDen : Nat),   instLTNat.lt 0 cDen →     instLTNat.lt 0 xDen →       instLTNat.lt 0 mDen →         ∀ (a : Real),           have R :=             instHSub.hSub 1 (instHMul.hMul (instHMul.hMul (instHDiv.hDiv cNum.cast cDen.cast) a) (instHSub.hSub 1 a));           have xCut := instHDiv.hDiv (instHAdd.hAdd x0.cast (instHMul.hMul x1.cast a)) xDen.cast;           have mCap := instHDiv.hDiv mNum.cast mDen.cast;           Eq (SendovGap.evalDescReal (SendovGap.capList cNum cDen x0 x1 xDen mNum mDen) a)             (instHMul.hMul (instHMul.hMul (instHMul.hMul cDen.cast xDen.cast) (instHPow.hPow mDen.cast 2))               (instHSub.hSub (instHMul.hMul (instHPow.hPow mCap 2) R)                 (instHMul.hMul (instHMul.hMul 2 a) (instHSub.hSub 1 xCut))))",
+      "SendovGap.polarMarginGen": "{α : Type u_1} → [CommRing α] → Nat → Nat → Nat → Int → Int → Nat → α → α",
+      "SendovGap.polarMarginEvalZ": "Nat → Nat → Nat → Int → Int → Nat → Int → Int",
+      "SendovGap.polarMarginPoly": "Nat → Nat → Nat → Int → Int → Nat → Polynomial Int",
+      "SendovGap.polarMarginBound": "Nat → Nat → Nat → Int → Int → Nat → Nat",
+      "SendovGap.polarMarginGen_map": "∀ {α : Type u_1} {β : Type u_2} [inst : CommRing α] [inst_1 : CommRing β] (f : RingHom α β) (n cNum cDen : Nat)   (x0 x1 : Int) (xDen : Nat) (a : α),   Eq (RingHom.instFunLike.coe f (SendovGap.polarMarginGen n cNum cDen x0 x1 xDen a))     (SendovGap.polarMarginGen n cNum cDen x0 x1 xDen (RingHom.instFunLike.coe f a))",
+      "SendovGap.polarMarginPoly_eval": "∀ (n cNum cDen : Nat) (x0 x1 : Int) (xDen : Nat) (B : Int),   Eq (Polynomial.eval B (SendovGap.polarMarginPoly n cNum cDen x0 x1 xDen))     (SendovGap.polarMarginEvalZ n cNum cDen x0 x1 xDen B)",
+      "SendovGap.polarMarginPoly_aeval": "∀ (n cNum cDen : Nat) (x0 x1 : Int) (xDen : Nat) (a : Real),   Eq (AlgHom.funLike.coe (Polynomial.aeval a) (SendovGap.polarMarginPoly n cNum cDen x0 x1 xDen))     (SendovGap.polarMarginGen n cNum cDen x0 x1 xDen a)",
+      "SendovGap.polyNorm1_polarMarginPoly_le": "∀ (n cNum cDen : Nat) (x0 x1 : Int) (xDen : Nat),   instLENat.le (SendovGap.polyNorm1 (SendovGap.polarMarginPoly n cNum cDen x0 x1 xDen))     (SendovGap.polarMarginBound n cNum cDen x0 x1 xDen)",
+      "SendovGap.originMarginGen": "{α : Type u_1} → [CommRing α] → Nat → Nat → Nat → Int → Int → Nat → Nat → Nat → α → α",
+      "SendovGap.originMarginEvalZ": "Nat → Nat → Nat → Int → Int → Nat → Nat → Nat → Int → Int",
+      "SendovGap.originMarginPoly": "Nat → Nat → Nat → Int → Int → Nat → Nat → Nat → Polynomial Int",
+      "SendovGap.originMarginBound": "Nat → Nat → Nat → Int → Int → Nat → Nat → Nat → Nat",
+      "SendovGap.originMarginGen_map": "∀ {α : Type u_1} {β : Type u_2} [inst : CommRing α] [inst_1 : CommRing β] (f : RingHom α β) (n cNum cDen : Nat)   (x0 x1 : Int) (xDen mNum mDen : Nat) (a : α),   Eq (RingHom.instFunLike.coe f (SendovGap.originMarginGen n cNum cDen x0 x1 xDen mNum mDen a))     (SendovGap.originMarginGen n cNum cDen x0 x1 xDen mNum mDen (RingHom.instFunLike.coe f a))",
+      "SendovGap.originMarginPoly_eval": "∀ (n cNum cDen : Nat) (x0 x1 : Int) (xDen mNum mDen : Nat) (B : Int),   Eq (Polynomial.eval B (SendovGap.originMarginPoly n cNum cDen x0 x1 xDen mNum mDen))     (SendovGap.originMarginEvalZ n cNum cDen x0 x1 xDen mNum mDen B)",
+      "SendovGap.originMarginPoly_aeval": "∀ (n cNum cDen : Nat) (x0 x1 : Int) (xDen mNum mDen : Nat) (a : Real),   Eq (AlgHom.funLike.coe (Polynomial.aeval a) (SendovGap.originMarginPoly n cNum cDen x0 x1 xDen mNum mDen))     (SendovGap.originMarginGen n cNum cDen x0 x1 xDen mNum mDen a)",
+      "SendovGap.polyNorm1_originMarginPoly_le": "∀ (n cNum cDen : Nat) (x0 x1 : Int) (xDen mNum mDen : Nat),   instLENat.le (SendovGap.polyNorm1 (SendovGap.originMarginPoly n cNum cDen x0 x1 xDen mNum mDen))     (SendovGap.originMarginBound n cNum cDen x0 x1 xDen mNum mDen)",
+      "SendovGap.intervalIntegral_mul_sq_le": "∀ {f g : Real → Real},   Continuous f →     Continuous g →       Real.instLE.le         (instHPow.hPow (intervalIntegral (fun t => instHMul.hMul (f t) (g t)) 0 1 Real.measureSpace.volume) 2)         (instHMul.hMul (intervalIntegral (fun t => instHPow.hPow (f t) 2) 0 1 Real.measureSpace.volume)           (intervalIntegral (fun t => instHPow.hPow (g t) 2) 0 1 Real.measureSpace.volume))",
+      "SendovGap.rpow_three_halves_add_le": "∀ {u δ M : Real},   Real.instLE.le 0 u →     Real.instLE.le 0 δ →       Real.instLE.le 0 M →         Real.instLE.le δ (instHPow.hPow M 2) →           Real.instLE.le (instHPow.hPow (instHAdd.hAdd (instHPow.hPow u 2) δ) (3 / 2))             (instHAdd.hAdd (instHAdd.hAdd (instHPow.hPow u 3) (instHMul.hMul (instHMul.hMul (3 / 2) u) δ))               (instHMul.hMul M δ))",
+      "SendovGap.originQuad_anti_x": "∀ {a R x₁ x₂ t : Real},   Real.instLT.lt 0 R →     Real.instLE.le 0 a →       Real.instLE.le 0 t →         Real.instLE.le x₁ x₂ → Real.instLE.le (SendovGap.originQuad a R x₂ t) (SendovGap.originQuad a R x₁ t)",
+      "SendovGap.polar_cut_contradiction": "∀ {n cNum cDen : Nat} {x0 x1 : Int} {xDen : Nat} {a xt : Real},   instLENat.le 4 n →     instLTNat.lt 0 cDen →       instLTNat.lt 0 xDen →         Real.instLT.lt 0 a →           Real.instLT.lt a 1 →             Real.instLT.lt 0                 (instHSub.hSub 1                   (instHMul.hMul (instHMul.hMul (instHDiv.hDiv cNum.cast cDen.cast) a) (instHSub.hSub 1 a))) →               Real.instLE.le (-1) xt →                 Real.instLE.le xt (instHDiv.hDiv (instHAdd.hAdd x0.cast (instHMul.hMul x1.cast a)) xDen.cast) →                   Real.instLE.le 1                       (intervalIntegral                         (fun t =>                           instHPow.hPow                             (SendovGap.polarQuad a                               (instHSub.hSub 1                                 (instHMul.hMul (instHMul.hMul (instHDiv.hDiv cNum.cast cDen.cast) a)                                   (instHSub.hSub 1 a)))                               xt t)                             (instHDiv.hDiv (instHSub.hSub n 1).cast 2))                         0 1 Real.measureSpace.volume) →                     Real.instLT.lt 0 (SendovGap.polarMarginGen n cNum cDen x0 x1 xDen a) → False",
+      "SendovGap.origin_cut_contradiction": "∀ {n cNum cDen : Nat} {x0 x1 : Int} {xDen mNum mDen : Nat} {a xt yt P : Real},   instLENat.le 4 n →     instLTNat.lt 0 cDen →       instLTNat.lt 0 xDen →         instLTNat.lt 0 mNum →           instLTNat.lt 0 mDen →             Real.instLT.lt 0 a →               Real.instLT.lt a                   (instHSub.hSub 1                     (instHMul.hMul (instHMul.hMul (instHDiv.hDiv cNum.cast cDen.cast) a) (instHSub.hSub 1 a))) →                 Real.instLE.le (instHAdd.hAdd (instHPow.hPow xt 2) (instHPow.hPow yt 2)) 1 →                   Real.instLE.le 0 P →                     Real.instLE.le P 1 →                       Real.instLE.le (instHDiv.hDiv (instHAdd.hAdd x0.cast (instHMul.hMul x1.cast a)) xDen.cast) xt →                         Real.instLE.le xt 1 →                           Real.instLT.lt 0                               (instHSub.hSub                                 (instHMul.hMul n.cast                                   (instHPow.hPow                                     (instHSub.hSub 1                                       (instHMul.hMul (instHMul.hMul (instHDiv.hDiv cNum.cast cDen.cast) a)                                         (instHSub.hSub 1 a)))                                     2))                                 (instHSub.hSub n 1).cast) →                             Real.instLT.lt 0                                 (instHSub.hSub                                   (instHMul.hMul                                     (instHSub.hSub 1                                       (instHMul.hMul (instHMul.hMul (instHDiv.hDiv cNum.cast cDen.cast) a)                                         (instHSub.hSub 1 a)))                                     (SendovGap.originA n a))                                   (instHMul.hMul a                                     (instHSub.hSub                                       (instHMul.hMul n.cast                                         (instHPow.hPow                                           (instHSub.hSub 1                                             (instHMul.hMul (instHMul.hMul (instHDiv.hDiv cNum.cast cDen.cast) a)                                               (instHSub.hSub 1 a)))                                           2))                                       (instHSub.hSub n 1).cast))) →                               Real.instLT.lt 0                                   (instHSub.hSub                                     (instHMul.hMul (instHSub.hSub n 1).cast                                       (instHSub.hSub                                         (instHMul.hMul                                           (instHSub.hSub 1                                             (instHMul.hMul (instHMul.hMul (instHDiv.hDiv cNum.cast cDen.cast) a)                                               (instHSub.hSub 1 a)))                                           (SendovGap.originA n a))                                         (instHMul.hMul a                                           (instHSub.hSub                                             (instHMul.hMul n.cast                                               (instHPow.hPow                                                 (instHSub.hSub 1                                                   (instHMul.hMul (instHMul.hMul (instHDiv.hDiv cNum.cast cDen.cast) a)                                                     (instHSub.hSub 1 a)))                                                 2))                                             (instHSub.hSub n 1).cast))))                                     (instHMul.hMul (instHMul.hMul (instHMul.hMul 2 n.cast) a)                                       (instHSub.hSub 1                                         (instHMul.hMul (instHMul.hMul (instHDiv.hDiv cNum.cast cDen.cast) a)                                           (instHSub.hSub 1 a))))) →                                 Real.instLE.le                                     (instHMul.hMul n.cast                                       (instHPow.hPow                                         (instHSub.hSub 1                                           (instHMul.hMul (instHMul.hMul (instHDiv.hDiv cNum.cast cDen.cast) a)                                             (instHSub.hSub 1 a)))                                         (instHSub.hSub n 1)))                                     (instHAdd.hAdd                                       (instHAdd.hAdd                                         (instHMul.hMul P                                           (instHAdd.hAdd                                               (instHPow.hPow                                                 (instHSub.hSub (SendovGap.originA n a)                                                   (instHMul.hMul                                                     (SendovGap.originB n a                                                       (instHSub.hSub 1                                                         (instHMul.hMul                                                           (instHMul.hMul (instHDiv.hDiv cNum.cast cDen.cast) a)                                                           (instHSub.hSub 1 a))))                                                     xt))                                                 2)                                               (instHPow.hPow                                                 (instHMul.hMul                                                   (SendovGap.originB n a                                                     (instHSub.hSub 1                                                       (instHMul.hMul                                                         (instHMul.hMul (instHDiv.hDiv cNum.cast cDen.cast) a)                                                         (instHSub.hSub 1 a))))                                                   yt)                                                 2)).sqrt)                                         (instHMul.hMul (instHDiv.hDiv (instHMul.hMul a n.cast) (instHSub.hSub n 1).cast)                                           (instHSub.hSub 1 (instHPow.hPow P 2))))                                       (instHMul.hMul                                         (instHMul.hMul                                           (instHMul.hMul (instHMul.hMul n.cast (instHSub.hSub n 1).cast)                                             (instHPow.hPow                                               (instHSub.hSub 1                                                 (instHMul.hMul (instHMul.hMul (instHDiv.hDiv cNum.cast cDen.cast) a)                                                   (instHSub.hSub 1 a)))                                               (instHSub.hSub n 1)))                                           (instHPow.hPow                                             (instHDiv.hDiv a                                               (instHSub.hSub 1                                                 (instHMul.hMul (instHMul.hMul (instHDiv.hDiv cNum.cast cDen.cast) a)                                                   (instHSub.hSub 1 a))))                                             2))                                         (intervalIntegral                                           (fun t =>                                             instHMul.hMul t                                               (instHPow.hPow                                                 (SendovGap.originQuad a                                                   (instHSub.hSub 1                                                     (instHMul.hMul (instHMul.hMul (instHDiv.hDiv cNum.cast cDen.cast) a)                                                       (instHSub.hSub 1 a)))                                                   xt t)                                                 (instHDiv.hDiv (instHSub.hSub n 2).cast 2)))                                           0 1 Real.measureSpace.volume))) →                                   (Ne (instHMod.hMod (instHSub.hSub n 2) 2) 0 →                                       Real.instLT.lt 0                                         (instHSub.hSub                                           (instHMul.hMul (instHPow.hPow (instHDiv.hDiv mNum.cast mDen.cast) 2)                                             (instHSub.hSub 1                                               (instHMul.hMul (instHMul.hMul (instHDiv.hDiv cNum.cast cDen.cast) a)                                                 (instHSub.hSub 1 a))))                                           (instHMul.hMul (instHMul.hMul 2 a)                                             (instHSub.hSub 1                                               (instHDiv.hDiv (instHAdd.hAdd x0.cast (instHMul.hMul x1.cast a))                                                 xDen.cast))))) →                                     Real.instLT.lt 0 (SendovGap.originMarginGen n cNum cDen x0 x1 xDen mNum mDen a) →                                       False",
+      "SendovGap.checkGlobal": "Nat → Nat → Nat → List SendovGap.BoxSpec → List SendovGap.BoxSpec → List SendovGap.BoxSpec → Bool",
+      "SendovGap.checkCut": "Nat → Nat → Nat → SendovGap.CutSpec → Bool",
+      "SendovGap.isValidSendovGapConst_of_cuts": "∀ (n cNum cDen : Nat) (b1 b2 b3 : List SendovGap.BoxSpec) (cuts : List SendovGap.CutSpec),   Eq (SendovGap.checkGlobal n cNum cDen b1 b2 b3) Bool.true →     Eq (SendovGap.checkPartition cuts) Bool.true →       (∀ (cut : SendovGap.CutSpec),           List.instMembership.mem cuts cut → Eq (SendovGap.checkCut n cNum cDen cut) Bool.true) →         SendovGap.IsValidSendovGapConst n (instHDiv.hDiv cNum.cast cDen.cast)",
+      "SendovGap.companion_valid_n4": "SendovGap.IsValidSendovGapConst 4 (11 / 50)",
+      "SendovGap.companion_valid_n5": "SendovGap.IsValidSendovGapConst 5 (1 / 5)",
+      "SendovGap.companion_valid_n6": "SendovGap.IsValidSendovGapConst 6 (1 / 6)",
+      "SendovGap.companion_valid_n7": "SendovGap.IsValidSendovGapConst 7 (1 / 7)",
+      "SendovGap.companion_valid_n8": "SendovGap.IsValidSendovGapConst 8 (1 / 8)",
+      "SendovGap.companion_valid_n9": "SendovGap.IsValidSendovGapConst 9 (1 / 9)",
+      "SendovGap.companion_valid_n10": "SendovGap.IsValidSendovGapConst 10 (1 / 10)",
+      "SendovGap.companion_valid_n11": "SendovGap.IsValidSendovGapConst 11 (1 / 11)",
+      "SendovGap.companion_valid_n12": "SendovGap.IsValidSendovGapConst 12 (1 / 12)",
+      "SendovGap.companion_valid_n13": "SendovGap.IsValidSendovGapConst 13 (1 / 13)",
+      "SendovGap.companion_valid_n14": "SendovGap.IsValidSendovGapConst 14 (1 / 14)",
+      "SendovGap.companion_valid_n15": "SendovGap.IsValidSendovGapConst 15 (1 / 15)",
+      "SendovGap.companion_valid_n16": "SendovGap.IsValidSendovGapConst 16 (1 / 16)",
+      "SendovGap.companion_valid_n17": "SendovGap.IsValidSendovGapConst 17 (1 / 17)",
+      "SendovGap.companion_valid_n18": "SendovGap.IsValidSendovGapConst 18 (1 / 18)",
+      "SendovGap.companion_valid_n19": "SendovGap.IsValidSendovGapConst 19 (1 / 19)",
+      "SendovGap.companion_valid_n20": "SendovGap.IsValidSendovGapConst 20 (1 / 20)",
+      "SendovGap.companion_two_channel_bounds_4_to_20": "And (SendovGap.IsValidSendovGapConst 4 (11 / 50))   (∀ (n : Nat), instLENat.le 5 n → instLENat.le n 20 → SendovGap.IsValidSendovGapConst n (instHDiv.hDiv 1 n.cast))"
     },
     "trusted_definition_surface": [
       "SendovGap.SPoly.den (SendovGap.QuarticCert)"
     ],
     "custom_definition_count": 1,
-    "spec_comparator_checked": 78,
+    "spec_comparator_checked": 79,
     "spec_mismatches": [],
     "stderr_tail": ""
   },
@@ -1963,7 +2242,8 @@
       "SendovGap.isValidSendovGapConst_iff_le_sendovGapConst": "∀ {n : ℕ}, 2 ≤ n → (∀ (c : ℝ), SendovGap.IsValidSendovGapConst n c ↔ ↑c ≤ SendovGap.sendovGapConst n) ∧ (∀ (U : ℝ), (∀ (c : ℝ), SendovGap.IsValidSendovGapConst n c → c ≤ U) → SendovGap.sendovGapConst n ≤ ↑U) ∧ ({c : ℝ | SendovGap.IsValidSendovGapConst n c}.Nonempty → ↑(sSup {c : ℝ | SendovGap.IsValidSendovGapConst n c}) = SendovGap.sendovGapConst n)",
       "SendovGap.quartic_scalar_polar_sharp_one_sixth": "∀ {c : ℝ}, 1 / 6 < c → ∃ a₀ < 1, ∀ a ∈ Set.Ioo a₀ 1, 1 < SendovGap.quarticScalarPolarJ3 a (1 - c * a * (1 - a))",
       "SendovGap.two_channel_boundary_feasible": "∀ {n : ℕ},\n  4 ≤ n →\n    ∀ {c : ℝ},\n      SendovGap.twoChannelBdryThreshold n < c →\n        c ≤ 1 →\n          have ξ := (max 0 (SendovGap.xiOrig n c) + SendovGap.xiPol n c) / 2;\n          ∃ ε₀ > 0,\n            ∀ ε ∈ Set.Ioo 0 ε₀,\n              have a := 1 - ε;\n              have R := 1 - c * a * ε;\n              have xt := 1 - ξ * ε;\n              have m := n - 1;\n              1 ≤ ∫ (t : ℝ) in 0..1, SendovGap.polarQuad a R xt t ^ (↑m / 2) ∧ ↑n * R ^ m ≤ √((SendovGap.originA n a - SendovGap.originB n a R * xt) ^ 2 + SendovGap.originB n a R ^ 2 * (1 - xt ^ 2)) + ↑n * ↑m * R ^ m * (a / R) ^ 2 * ∫ (t : ℝ) in 0..1, t * SendovGap.originQuad a R xt t ^ (↑(m - 1) / 2)",
-      "SendovGap.quarter_window_third_inv_n": "∀ {n : ℕ}, 3 ≤ n → ∀ {a : ℝ}, 0 ≤ a → a ≤ 1 / (2 * ↑n) → SendovGap.sendovRadius n a ≤ 1 - 1 / (3 * ↑n) ∧ SendovGap.sendovRadius n a < 1 - 1 / (4 * ↑n)"
+      "SendovGap.quarter_window_third_inv_n": "∀ {n : ℕ}, 3 ≤ n → ∀ {a : ℝ}, 0 ≤ a → a ≤ 1 / (2 * ↑n) → SendovGap.sendovRadius n a ≤ 1 - 1 / (3 * ↑n) ∧ SendovGap.sendovRadius n a < 1 - 1 / (4 * ↑n)",
+      "SendovGap.companion_two_channel_bounds_4_to_20": "SendovGap.IsValidSendovGapConst 4 (11 / 50) ∧ ∀ (n : ℕ), 5 ≤ n → n ≤ 20 → SendovGap.IsValidSendovGapConst n (1 / ↑n)"
     },
     "statement_sha256": {
       "SendovGap.gauss_lucas_unit_disk": "b973bc0417086c4e684dc20b0feb088ba789ba41095a6632a534444c558e1c6e",
@@ -2010,7 +2290,8 @@
       "SendovGap.isValidSendovGapConst_iff_le_sendovGapConst": "5798503b3ec6c5810ba35e3dc57f7e2d3bf9494cca37d25c8a1a6e4dd5285e90",
       "SendovGap.quartic_scalar_polar_sharp_one_sixth": "a29478c044f1d1f39398f3e68ae3a894bb50c24767a482bc5b8a17783c47e5b4",
       "SendovGap.two_channel_boundary_feasible": "5e9b8ec83c92715649157b389d6469d7b58a4279eff2cdab553cd8b3b56b4c7d",
-      "SendovGap.quarter_window_third_inv_n": "194ecfed06f7165ef748977ce3c01e7ec53347255c0b77ca002072916ca857ce"
+      "SendovGap.quarter_window_third_inv_n": "194ecfed06f7165ef748977ce3c01e7ec53347255c0b77ca002072916ca857ce",
+      "SendovGap.companion_two_channel_bounds_4_to_20": "392cab7121eccc6bad4214ba65c07c0fa54d85d1b54ba17c0c499f0c9f23818a"
     },
     "binders": {
       "SendovGap.gauss_lucas_unit_disk": 6,
@@ -2057,7 +2338,8 @@
       "SendovGap.isValidSendovGapConst_iff_le_sendovGapConst": 2,
       "SendovGap.quartic_scalar_polar_sharp_one_sixth": 2,
       "SendovGap.two_channel_boundary_feasible": 5,
-      "SendovGap.quarter_window_third_inv_n": 5
+      "SendovGap.quarter_window_third_inv_n": 5,
+      "SendovGap.companion_two_channel_bounds_4_to_20": 0
     },
     "nonvacuity": {
       "SendovGap.gauss_lucas_unit_disk": "∃ (p : Polynomial ℂ) (n : ℕ) (a : ℝ) (_ : SendovGap.HasUnitDiskRoots p n a) (w : ℂ) (_ : (Polynomial.derivative p).IsRoot w), True",
@@ -2104,7 +2386,8 @@
       "SendovGap.isValidSendovGapConst_iff_le_sendovGapConst": "∃ (n : ℕ) (_ : 2 ≤ n), True",
       "SendovGap.quartic_scalar_polar_sharp_one_sixth": "∃ (c : ℝ) (_ : 1 / 6 < c), True",
       "SendovGap.two_channel_boundary_feasible": "∃ (n : ℕ) (_ : 4 ≤ n) (c : ℝ) (_ : SendovGap.twoChannelBdryThreshold n < c) (_ : c ≤ 1), True",
-      "SendovGap.quarter_window_third_inv_n": "∃ (n : ℕ) (_ : 3 ≤ n) (a : ℝ) (_ : 0 ≤ a) (_ : a ≤ 1 / (2 * ↑n)), True"
+      "SendovGap.quarter_window_third_inv_n": "∃ (n : ℕ) (_ : 3 ≤ n) (a : ℝ) (_ : 0 ≤ a) (_ : a ≤ 1 / (2 * ↑n)), True",
+      "SendovGap.companion_two_channel_bounds_4_to_20": "True"
     },
     "witnesses": {
       "SendovGap.borcea_two_variance_cannot_exceed_inv_n": [
@@ -2125,6 +2408,7 @@
       "SendovGap.cohn_SC2_general": [
         "SendovGap.Sanity.cohn_SC2_general_nonvacuous"
       ],
+      "SendovGap.companion_two_channel_bounds_4_to_20": [],
       "SendovGap.cubic_sendov_gap_exact": [],
       "SendovGap.cubic_sendov_gap_le_one_third": [
         "SendovGap.Sanity.cubic_sendov_gap_le_one_third_nonvacuous"
@@ -2396,6 +2680,17 @@
         "declaration": "SendovGap.center_window_nat_log",
         "details": [
           "Nat.log"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "SendovGap.companion_two_channel_bounds_4_to_20",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
         ],
         "source": "kernel"
       },
@@ -4323,37 +4618,51 @@
       }
     ],
     "bridges": [],
-    "packet_sha256": "6d3de0a9c4f579463cefa394fa266edddb5a401c3baa09a2500e4aa04b8313c0"
+    "packet_sha256": "70cfec6ea723c71dcdd3dd63e3d060953d7d04d3aed6eac45e796de9328b6d6a"
   },
   "target": "SendovGap",
   "spec_file": "Challenge.lean",
   "blind_spec_file": null,
   "sanity_file": "SendovGap/Sanity.lean",
-  "source_doc": "/work/in/pod/lean/sources/claims.md",
-  "source_files": 11,
-  "sources_sha256": "714ed5d3e5bc6ecbc6e005bef872ace2958bafff6e04a2a395ffaf29c4e55255",
+  "source_doc": "/work/build/sendov-critical-gap/lean/sources/claims.md",
+  "source_files": 18,
+  "sources_sha256": "2b03b932d5e07106b261335e6c5ffe386485585fc925abd2faef6a3152c89a73",
   "per_file_sha256": {
-    "SendovGap.lean": "a0b0c9adf68f97bb41c587797357e752060b7319f887c8b01453e6948f9786d5",
+    "SendovGap.lean": "ffc322ac39b9f1fd638fe4d64687231e32157ae4b5260497902df8a5bf6fac46",
     "SendovGap/Basic.lean": "d24431dc13e8630eaaa88c7122d7d298e3cae10d2068fc2fdba3441062d5f152",
     "SendovGap/BoundaryAndWindows.lean": "982869fec07033bff010808cac0c432a8382e390d8d4017983032a609ad5c7ef",
+    "SendovGap/CompanionAnalytic.lean": "8fb596283e8496f56c84c5d5e8ebae6d36a8ec919d974c821a16dbe14c8022b0",
+    "SendovGap/CompanionCertA.lean": "a338cc652c868c27a675c5decb12433d90e9e735bdffc9fc3b8cdfe1664b285e",
+    "SendovGap/CompanionCertB.lean": "89e46efa508a83d5a2407a0a44fa862bc995e90b272e24d8cb4320858e7fa11c",
+    "SendovGap/CompanionCertC.lean": "664e1804ecccc06526d363bc120f6dccc54c72973f56b4f5cae105190f172396",
+    "SendovGap/CompanionCertD.lean": "065572d4f8d8182e28f6958cd22e9f8d428222689d8a621fe649d446231cbc7d",
+    "SendovGap/CompanionTwoChannel.lean": "23003714c106e0c6522bdde5d7e03acf36ae741c9e5be86852a8a42913ec58c8",
     "SendovGap/CubicAndQuartic.lean": "db459430440f08bc808086b50f0416cccc86476b8e5f4e01e0ec92a675cabcbb",
     "SendovGap/Defs.lean": "568b551262a4fbec61442de856db19701e4b3f26821e806e26c32c043829f9d1",
     "SendovGap/MillerCert.lean": "804417697fa9f40c3d1ed85236d822407255431a04596b11c09052d6ddf6ae1a",
     "SendovGap/MillerRefutation.lean": "6fa5c9f786327cd7b178dad1ad465e0a70c59d3982811e68a322e3f35da955e1",
+    "SendovGap/PackedHorner.lean": "4faba1c915749e4988d6c514149c6135bedf5653ee47e6257f4766993019f899",
     "SendovGap/QuarticCert.lean": "a645103b65b34da8e9add2eba70d08693bde143e58f5714821e98d13d05b7a93",
     "SendovGap/Sanity.lean": "95fe8542b2901c292bcd6eae8285f74896324976ee1d303213f85af9214f1825",
     "SendovGap/Supporting.lean": "bbf4032ae6578ae0a8d7964d06567ae666c77ea968cbe0ef05aca38a6ddb252c",
-    "SendovGap/Verify.lean": "79149faa52187cc550824abba64e1ff77e5fab2692f71a3e4ace138145cdf3e2"
+    "SendovGap/Verify.lean": "02295a36ab8673dad6ca2cbd2e88b318fdbec0f44b37da0923f9aab2a4ac8f1c"
   },
   "inputs_sha256": {
-    "SendovGap/Verify.lean": "79149faa52187cc550824abba64e1ff77e5fab2692f71a3e4ace138145cdf3e2",
-    "SendovGap.lean": "a0b0c9adf68f97bb41c587797357e752060b7319f887c8b01453e6948f9786d5",
+    "SendovGap/Verify.lean": "02295a36ab8673dad6ca2cbd2e88b318fdbec0f44b37da0923f9aab2a4ac8f1c",
+    "SendovGap.lean": "ffc322ac39b9f1fd638fe4d64687231e32157ae4b5260497902df8a5bf6fac46",
     "SendovGap/Basic.lean": "d24431dc13e8630eaaa88c7122d7d298e3cae10d2068fc2fdba3441062d5f152",
     "SendovGap/BoundaryAndWindows.lean": "982869fec07033bff010808cac0c432a8382e390d8d4017983032a609ad5c7ef",
+    "SendovGap/CompanionAnalytic.lean": "8fb596283e8496f56c84c5d5e8ebae6d36a8ec919d974c821a16dbe14c8022b0",
+    "SendovGap/CompanionCertA.lean": "a338cc652c868c27a675c5decb12433d90e9e735bdffc9fc3b8cdfe1664b285e",
+    "SendovGap/CompanionCertB.lean": "89e46efa508a83d5a2407a0a44fa862bc995e90b272e24d8cb4320858e7fa11c",
+    "SendovGap/CompanionCertC.lean": "664e1804ecccc06526d363bc120f6dccc54c72973f56b4f5cae105190f172396",
+    "SendovGap/CompanionCertD.lean": "065572d4f8d8182e28f6958cd22e9f8d428222689d8a621fe649d446231cbc7d",
+    "SendovGap/CompanionTwoChannel.lean": "23003714c106e0c6522bdde5d7e03acf36ae741c9e5be86852a8a42913ec58c8",
     "SendovGap/CubicAndQuartic.lean": "db459430440f08bc808086b50f0416cccc86476b8e5f4e01e0ec92a675cabcbb",
     "SendovGap/Defs.lean": "568b551262a4fbec61442de856db19701e4b3f26821e806e26c32c043829f9d1",
     "SendovGap/MillerCert.lean": "804417697fa9f40c3d1ed85236d822407255431a04596b11c09052d6ddf6ae1a",
     "SendovGap/MillerRefutation.lean": "6fa5c9f786327cd7b178dad1ad465e0a70c59d3982811e68a322e3f35da955e1",
+    "SendovGap/PackedHorner.lean": "4faba1c915749e4988d6c514149c6135bedf5653ee47e6257f4766993019f899",
     "SendovGap/QuarticCert.lean": "a645103b65b34da8e9add2eba70d08693bde143e58f5714821e98d13d05b7a93",
     "SendovGap/Supporting.lean": "bbf4032ae6578ae0a8d7964d06567ae666c77ea968cbe0ef05aca38a6ddb252c",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
@@ -4361,11 +4670,11 @@
   },
   "per_file_code_signatures": {
     "SendovGap.lean": {
-      "code_sha256": "f050c227ac5c551e87d7d05ee52daeabe9c15833953ef88b1d9e7bb862cd52a7",
-      "code_lines": 9,
+      "code_sha256": "c0c1cbbdc3f936484f6b5e618a7fc63ebead62b51a47abfebc6c937850bc6abc",
+      "code_lines": 16,
       "doc_slots": [
         [
-          9,
+          16,
           false,
           "mod_doc"
         ]
@@ -4804,6 +5113,465 @@
         ],
         [
           1140,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SendovGap/CompanionAnalytic.lean": {
+      "code_sha256": "f5c7c015b1ec75ccdc4d409f74120ecc860ca636ec1242cd8814bf80b32c4042",
+      "code_lines": 2047,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "mod_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          274,
+          false,
+          "mod_doc"
+        ],
+        [
+          274,
+          false,
+          "decl_doc"
+        ],
+        [
+          284,
+          false,
+          "decl_doc"
+        ],
+        [
+          295,
+          false,
+          "decl_doc"
+        ],
+        [
+          306,
+          false,
+          "decl_doc"
+        ],
+        [
+          353,
+          false,
+          "mod_doc"
+        ],
+        [
+          353,
+          false,
+          "decl_doc"
+        ],
+        [
+          375,
+          false,
+          "decl_doc"
+        ],
+        [
+          396,
+          false,
+          "decl_doc"
+        ],
+        [
+          398,
+          false,
+          "decl_doc"
+        ],
+        [
+          590,
+          false,
+          "decl_doc"
+        ],
+        [
+          629,
+          false,
+          "decl_doc"
+        ],
+        [
+          667,
+          false,
+          "decl_doc"
+        ],
+        [
+          670,
+          false,
+          "decl_doc"
+        ],
+        [
+          1022,
+          false,
+          "mod_doc"
+        ],
+        [
+          1022,
+          false,
+          "decl_doc"
+        ],
+        [
+          1060,
+          false,
+          "decl_doc"
+        ],
+        [
+          1083,
+          false,
+          "decl_doc"
+        ],
+        [
+          1089,
+          false,
+          "decl_doc"
+        ],
+        [
+          1465,
+          false,
+          "decl_doc"
+        ],
+        [
+          1676,
+          false,
+          "mod_doc"
+        ],
+        [
+          1676,
+          false,
+          "decl_doc"
+        ],
+        [
+          1681,
+          false,
+          "decl_doc"
+        ],
+        [
+          1700,
+          false,
+          "decl_doc"
+        ],
+        [
+          1705,
+          false,
+          "decl_doc"
+        ],
+        [
+          1711,
+          false,
+          "decl_doc"
+        ],
+        [
+          1716,
+          false,
+          "decl_doc"
+        ],
+        [
+          1804,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SendovGap/CompanionCertA.lean": {
+      "code_sha256": "6f312faf90eeafe4b23b333241527e86e5972449325d29ce8acd4fe81691dc6f",
+      "code_lines": 1784,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "mod_doc"
+        ],
+        [
+          256,
+          false,
+          "decl_doc"
+        ],
+        [
+          273,
+          false,
+          "mod_doc"
+        ],
+        [
+          309,
+          false,
+          "decl_doc"
+        ],
+        [
+          319,
+          false,
+          "mod_doc"
+        ],
+        [
+          529,
+          false,
+          "decl_doc"
+        ],
+        [
+          545,
+          false,
+          "mod_doc"
+        ],
+        [
+          588,
+          false,
+          "decl_doc"
+        ],
+        [
+          598,
+          false,
+          "mod_doc"
+        ],
+        [
+          827,
+          false,
+          "decl_doc"
+        ],
+        [
+          842,
+          false,
+          "mod_doc"
+        ],
+        [
+          1433,
+          false,
+          "decl_doc"
+        ],
+        [
+          1450,
+          false,
+          "mod_doc"
+        ],
+        [
+          1767,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SendovGap/CompanionCertB.lean": {
+      "code_sha256": "3ab44b7c736e8d835a4084dc15dad1dc707298217ea418a1fad0c032f041c3ef",
+      "code_lines": 2603,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          566,
+          false,
+          "decl_doc"
+        ],
+        [
+          581,
+          false,
+          "mod_doc"
+        ],
+        [
+          1043,
+          false,
+          "decl_doc"
+        ],
+        [
+          1059,
+          false,
+          "mod_doc"
+        ],
+        [
+          1744,
+          false,
+          "decl_doc"
+        ],
+        [
+          1759,
+          false,
+          "mod_doc"
+        ],
+        [
+          2583,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SendovGap/CompanionCertC.lean": {
+      "code_sha256": "a25a36c76da4250a1962cb87879ae7d2a4a807afba48a8809c6cc266c0766587",
+      "code_lines": 3444,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          1096,
+          false,
+          "decl_doc"
+        ],
+        [
+          1113,
+          false,
+          "mod_doc"
+        ],
+        [
+          1983,
+          false,
+          "decl_doc"
+        ],
+        [
+          2001,
+          false,
+          "mod_doc"
+        ],
+        [
+          3425,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SendovGap/CompanionCertD.lean": {
+      "code_sha256": "54155d4bc504dbcebe2d357f60adb7b63937302a64c90a12c7df03c94b57db93",
+      "code_lines": 2309,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          882,
+          false,
+          "decl_doc"
+        ],
+        [
+          899,
+          false,
+          "mod_doc"
+        ],
+        [
+          2291,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SendovGap/CompanionTwoChannel.lean": {
+      "code_sha256": "b5c5aa75bb5c6ba5e4b8d901e8c52efe6fae2e006cbc45c520db2b95236dd62e",
+      "code_lines": 31,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
           false,
           "decl_doc"
         ]
@@ -5418,6 +6186,155 @@
       "unclosed_comment": false,
       "unclosed_string": false
     },
+    "SendovGap/PackedHorner.lean": {
+      "code_sha256": "4346ffca6e2d00163c505ca90a7ff1efd1d48197bea94d58170fde6c97535b58",
+      "code_lines": 707,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "mod_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          249,
+          false,
+          "decl_doc"
+        ],
+        [
+          258,
+          false,
+          "mod_doc"
+        ],
+        [
+          258,
+          false,
+          "decl_doc"
+        ],
+        [
+          261,
+          false,
+          "decl_doc"
+        ],
+        [
+          265,
+          false,
+          "decl_doc"
+        ],
+        [
+          270,
+          false,
+          "decl_doc"
+        ],
+        [
+          282,
+          false,
+          "decl_doc"
+        ],
+        [
+          285,
+          false,
+          "decl_doc"
+        ],
+        [
+          289,
+          false,
+          "decl_doc"
+        ],
+        [
+          422,
+          false,
+          "decl_doc"
+        ],
+        [
+          487,
+          false,
+          "decl_doc"
+        ],
+        [
+          641,
+          false,
+          "mod_doc"
+        ],
+        [
+          641,
+          false,
+          "decl_doc"
+        ],
+        [
+          646,
+          false,
+          "decl_doc"
+        ],
+        [
+          653,
+          false,
+          "decl_doc"
+        ],
+        [
+          691,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
     "SendovGap/QuarticCert.lean": {
       "code_sha256": "0787be233f69c05f1dc96284d6a8234b83f1348f835cae33df0b5daa3aae4b8e",
       "code_lines": 362,
@@ -5711,8 +6628,8 @@
       "unclosed_string": false
     },
     "SendovGap/Verify.lean": {
-      "code_sha256": "6be4b3228b19b02ebab9e83c06f1b1efc75c4817667cf890978d8fb1d201f64d",
-      "code_lines": 860,
+      "code_sha256": "cc599573d6ee5a602042d78beb78adb83c46eb27cd201111e91cb75460a2638d",
+      "code_lines": 1404,
       "doc_slots": [
         [
           2,

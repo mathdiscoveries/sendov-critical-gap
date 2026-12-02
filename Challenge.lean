@@ -16,13 +16,13 @@ public import Mathlib.Data.EReal.Basic
 
 Self-contained definitions of `HasUnitDiskRoots`, `SatisfiesSendovGap`,
 `IsValidSendovGapConst`, extremal quantities (`nearestCritDist`, `sendovRadius`,
-`sendovGapConst`), channel and structural-barrier helpers, together with 45 compared
-theorems covering all 13 of 13 main results, all 8 of 8 abstract claims, and 15 of 16
-supporting claims of the companion paper (28 of 29 total claims; only the external
-multi-degree Bernstein companion table `C24` remains outside Lean):
+`sendovGapConst`), channel and structural-barrier helpers, together with 46 compared
+theorems covering all 13 of 13 main results, all 8 of 8 abstract claims, and all 16 of 16
+supporting claims of the companion paper (29 of 29 total claims; zero claims outside Lean):
 - Exact complex cubic constant `c_3 = 1 / 3` (`cubic_sendov_gap_exact`)
 - Computer-free complex quartic SOS bound `c_4 ≥ 1 / 6` and scalar polar sharpness (`quartic_scalar_polar_sharp_one_sixth`)
 - Unconditional complex quartic bound `c_4 ≥ 31 / 100` (`quartic_sendov_gap_31_100`) and Golden-Quartic / secant-majorant lemmas
+- Companion Borcea-independent multi-degree Two-Channel bounds `c_4 ≥ 11 / 50` and `c_n ≥ 1 / n` for all `5 ≤ n ≤ 20` (`companion_two_channel_bounds_4_to_20`)
 - All 11 exact `ℚ[i]` Marden–Schur–Cohn upper-bound witnesses (`n ∈ {4, 5, 6, 8, 11, 12, 12_Qi, 15, 20, 25, 30}`) and the Schur–Cohn open-disk induction step
 - Unconditional refutation of universal `c_n ≥ 1 / 3` (`refute_universal_one_third`)
 - Unconditional refutation of Miller's (2004) conjecture `c_n ≥ 3 / 10` (`refute_miller_2004_three_tenths`)
@@ -537,6 +537,15 @@ theorem quarter_window_third_inv_n {n : ℕ} (hn : 3 ≤ n) {a : ℝ}
     (ha0 : 0 ≤ a) (ha_hi : a ≤ 1 / (2 * (n : ℝ))) :
     sendovRadius n a ≤ 1 - 1 / (3 * (n : ℝ)) ∧
       sendovRadius n a < 1 - 1 / (4 * (n : ℝ)) := by
+  sorry
+
+/-- Companion Borcea-independent multi-degree Two-Channel bound (`C24`):
+`11 / 50` is admissible for degree `4`, and `1 / n` is admissible for every degree
+`5 ≤ n ≤ 20`, proved unconditionally in the pure Lean 4 kernel without invoking
+Borcea's 2-variance theorem. -/
+theorem companion_two_channel_bounds_4_to_20 :
+    IsValidSendovGapConst 4 (11 / 50) ∧
+      ∀ n : ℕ, 5 ≤ n → n ≤ 20 → IsValidSendovGapConst n (1 / (n : ℝ)) := by
   sorry
 
 end SendovGap

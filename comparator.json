@@ -46,7 +46,8 @@
     "SendovGap.isValidSendovGapConst_iff_le_sendovGapConst",
     "SendovGap.quartic_scalar_polar_sharp_one_sixth",
     "SendovGap.two_channel_boundary_feasible",
-    "SendovGap.quarter_window_third_inv_n"
+    "SendovGap.quarter_window_third_inv_n",
+    "SendovGap.companion_two_channel_bounds_4_to_20"
   ],
   "definition_names": [],
   "permitted_axioms": [
