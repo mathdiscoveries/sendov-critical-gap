@@ -13,25 +13,25 @@ import Mathlib.Tactic
 # SendovGap.BoundaryAndWindows
 
 Pure-kernel Lean 4 formalization of:
-1. **`Pod 9` Theorem 4 (`twoChannelBdryThreshold`):**
+1. **Theorem 1.8 (`twoChannelBdryThreshold`):**
    - Exact Two-Channel boundary ceiling
      `c_n^{2ch,bdry} = (n - 2)(9 n^2 - 28 n + 27) / (6 n (n^3 - 4 n^2 + 6 n - 5)) < 3 / (2 n)`
      for all `n ≥ 3` (with `c_3^{2ch,bdry} = 1/3`, `c_4^{2ch,bdry} = 59/228`), and exact
      feasibility equivalence `xiOrig n c < xiPol n c ↔ twoChannelBdryThreshold n < c`.
-2. **`AS10` Theorem 4A (Universal Redundancy of Scalar Gauss–Lucas & All-`n` Cohn `SC2` Limit `1/3`):**
+2. **Theorems 1.9–1.10 & Corollary 4.3 (Universal Redundancy of Scalar Gauss–Lucas & All-`n` Cohn `SC2` Limit `1/3`):**
    - Gauss–Lucas lower bound `xt ≥ xtGL a R = (R^2 + a^2 - 1) / (2 a R)`.
    - Exact algebraic identity `polarQuad a R (xtGL a R) t = 1 - (1 - a^2)(1 - t) - ((1 - a^2)/R)^2 t (1 - t) < 1`,
      proving that Polar strictly implies `xt > xtGL a R` for EVERY `n ≥ 2`, `a ∈ (0, 1)`, `R > 0`.
    - Universal all-`n` Cohn `SC2` single-cluster boundary escape: on `p(z) = (z + R - a)^n - R^n`,
      the `SC2` margin has exact `ε → 0⁺` slope `(3 c - 1) * n` for ALL `n ≥ 4`, `c < 1/2`,
      eliminating the single-cluster obstruction for every `n ≥ 4` and every `c < 1/3`.
-3. **`AS10` Theorem 4B (All-`n` Doubled `[0, 1/n]` & Logarithmic `[0, ⌊log_3(n/2)⌋/(2n)]` Windows):**
+3. **Theorems 1.12–1.13 (All-`n` Centre `[0, 1/n]` & Logarithmic `[0, ⌊log_3(n/2)⌋/(2n)]` Windows):**
    - Unconditional `SatisfiesSendovGap p a (1 - (1/2) a (1 - a))` for ALL `n ≥ 2` and `a ∈ [0, 1/n]`
      (exact `n = 2`, pure-kernel Bernstein for `n = 3, 4`, `(4/3)^5 < 24/5` for `n = 5`,
      and `(1 + 5/(3n))^n ≤ 6881/1296 < 35/6` for all `n ≥ 6`).
    - Logarithmic window `a ∈ [0, k / (2n)]` whenever `n ≥ 6`, `k ≥ 1`, `2 * 3^k ≤ n`
      (in particular `k = Nat.log 3 (n / 2)`) via Bernoulli's inequality (zero transcendentals).
-4. **`AS10` Theorem 4C (Exact `1/n` Boundary Cap of Borcea 2-Variance for All `n ≥ 3`):**
+4. **Theorem 1.11 (Exact `1/n` Boundary Cap of Borcea 2-Variance for All `n ≥ 3`):**
    - Explicit unit-circle polynomials `P_{n,a}(z)` with `rootCentroid = 0` and
      `rootTwoVarianceSq = 1 - (1 - a^2) / n`, proving Borcea's 2-variance bound cannot exceed `1/n`
      for any `n ≥ 3`.
@@ -44,7 +44,7 @@ open Polynomial Complex MeasureTheory
 
 namespace SendovGap
 
-/-! ## `Pod 9` Theorem 4: Exact Two-Channel Boundary Threshold `c_n^{2ch,bdry}` -/
+/-! ## Theorem 1.8: Exact Two-Channel Boundary Threshold `c_n^{2ch,bdry}` -/
 
 theorem twoChannelBdryThreshold_denom_pos {n : ℕ} (hn : 3 ≤ n) :
     0 < (n : ℝ) ^ 3 - 4 * (n : ℝ) ^ 2 + 6 * (n : ℝ) - 5 := by
@@ -74,7 +74,7 @@ theorem twoChannelBdryThreshold_at_3 : twoChannelBdryThreshold 3 = 1 / 3 := by
 theorem twoChannelBdryThreshold_at_4 : twoChannelBdryThreshold 4 = 59 / 228 := by
   unfold twoChannelBdryThreshold; norm_num
 
-/-- `Pod 9` Theorem 4 / `AS10` Theorem 4A: `c_n^{2ch,bdry} < 3 / (2 n)` for ALL `n ≥ 3`. -/
+/-- Theorem 1.8: `c_n^{2ch,bdry} < 3 / (2 n)` for ALL `n ≥ 3`. -/
 theorem twoChannelBdryThreshold_lt_three_over_two_n {n : ℕ} (hn : 3 ≤ n) :
     twoChannelBdryThreshold n < 3 / (2 * (n : ℝ)) := by
   unfold twoChannelBdryThreshold; norm_num only
@@ -139,9 +139,9 @@ theorem xiOrig_lt_xiPol_iff {n : ℕ} (hn : 3 ≤ n) (c : ℝ) :
           ((n : ℝ) * (3 * (n : ℝ) - 5)) := by nlinarith
     linarith
 
-/-! ## `AS10` Theorem 4A(i)-(ii): Universal Redundancy of Scalar Gauss–Lucas Behind Polar -/
+/-! ## Theorem 1.9: Universal Redundancy of Scalar Gauss–Lucas Behind Polar -/
 
-/-- `AS10` Theorem 4A(i): for every polynomial with unit-disk roots and `d(p, a) ≥ R > 0`,
+/-- Theorem 1.9 (Gauss–Lucas bound): for every polynomial with unit-disk roots and `d(p, a) ≥ R > 0`,
 Gauss–Lucas implies `xt ≥ xtGL a R`. -/
 theorem gauss_lucas_x_tilde_lower_bound {p : Polynomial ℂ} {m : ℕ} {a R : ℝ} {w : Fin m → ℂ}
     (hm : 1 ≤ m) (ha0 : 0 < a) (ha1 : a < 1) (hR : 0 < R)
@@ -192,7 +192,7 @@ theorem gauss_lucas_x_tilde_lower_bound {p : Polynomial ℂ} {m : ℕ} {a R : �
   rw [one_div, le_inv_mul_iff₀ hm_pos]
   linarith
 
-/-- `AS10` Theorem 4A(ii) exact 4-line algebraic identity:
+/-- Theorem 1.9 exact 4-line algebraic identity:
 `polarQuad a R (xtGL a R) t = 1 - (1 - a^2)(1 - t) - ((1 - a^2)/R)^2 t (1 - t)`. -/
 theorem polarQuad_at_xtGL {a R t : ℝ} (ha0 : 0 < a) (hR : 0 < R) :
     polarQuad a R (xtGL a R) t =
@@ -201,7 +201,7 @@ theorem polarQuad_at_xtGL {a R t : ℝ} (ha0 : 0 < a) (hR : 0 < R) :
   field_simp [ha0.ne', hR.ne']
   ring
 
-/-- `AS10` Theorem 4A(ii) pointwise strict inequality: `polarQuad a R (xtGL a R) t < 1`
+/-- Theorem 1.9 pointwise strict inequality: `polarQuad a R (xtGL a R) t < 1`
 for every `t ∈ [0, 1)`. -/
 theorem polarQuad_at_xtGL_lt_one {a R t : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hR : 0 < R)
     (ht0 : 0 ≤ t) (ht1 : t < 1) :
@@ -213,7 +213,7 @@ theorem polarQuad_at_xtGL_lt_one {a R t : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hR :
     positivity
   linarith
 
-/-- `AS10` Theorem 4A(ii) integral bound: `∫_0^1 (polarQuad a R (xtGL a R) t)^(m/2) dt < 1`
+/-- Theorem 1.9 integral bound: `∫_0^1 (polarQuad a R (xtGL a R) t)^(m/2) dt < 1`
 for EVERY `m ≥ 1`, `a ∈ (0, 1)`, `R > 0` with `-1 ≤ xtGL a R`. -/
 theorem polar_integral_at_xtGL_lt_one {m : ℕ} {a R : ℝ} (hm : 1 ≤ m)
     (ha0 : 0 < a) (ha1 : a < 1) (hR : 0 < R) (hgl : -1 ≤ xtGL a R) :
@@ -266,7 +266,7 @@ theorem polar_integral_at_xtGL_lt_one {m : ℕ} {a R : ℝ} (hm : 1 ≤ m)
   rw [hsplit]
   linarith
 
-/-- `AS10` Theorem 4A(ii) universal dominance: ANY `(a, R, xt)` satisfying the Polar channel
+/-- Theorem 1.9 universal dominance: ANY `(a, R, xt)` satisfying the Polar channel
 inequality automatically satisfies `xtGL a R < xt` strictly. Adjoining scalar Gauss–Lucas
 adds zero constraint anywhere on `(0, 1)`. -/
 theorem polar_strictly_implies_gt_xtGL {m : ℕ} {a R xt : ℝ} (hm : 1 ≤ m)
@@ -286,7 +286,7 @@ theorem polar_strictly_implies_gt_xtGL {m : ℕ} {a R xt : ℝ} (hm : 1 ≤ m)
   have hlt := polar_integral_at_xtGL_lt_one hm ha0 ha1 hR hgl
   linarith
 
-/-! ## `AS10` Theorem 4A(iii): Universal All-`n` Cohn `SC2` Single-Cluster Limit `1/3` -/
+/-! ## Theorem 1.10 & Corollary 4.3: Universal All-`n` Cohn `SC2` Single-Cluster Limit `1/3` -/
 
 /-- If `singleClusterPoly (m + 1) (1 - ε) (1 - c (1 - ε) ε)` has all roots in the closed unit disk,
 then `cohn_SC2_general` forces `0 ≤ sc2SingleClusterMargin (m + 1) c ε`. -/
@@ -520,7 +520,7 @@ theorem hasDerivAt_sc2SingleClusterQp0 {n : ℕ} (hn : 4 ≤ n) (c : ℝ) :
   rw [hsub, zero_pow (by omega : n - 1 ≠ 0), hq0_val]
   ring
 
-/-- `AS10` Theorem 4A(iii): exact right-derivative slope `(3 c - 1) * n` of the Cohn `SC2`
+/-- Theorem 1.10: exact right-derivative slope `(3 c - 1) * n` of the Cohn `SC2`
 single-cluster margin for EVERY `n ≥ 4` and EVERY `c < 1 / 2`. -/
 theorem sc2SingleClusterMargin_tendsto_slope {n : ℕ} (hn : 4 ≤ n) {c : ℝ} (hc : c < 1 / 2) :
     Filter.Tendsto (fun ε : ℝ => sc2SingleClusterMargin n c ε / ε)
@@ -586,7 +586,7 @@ theorem sc2SingleClusterMargin_tendsto_slope {n : ℕ} (hn : 4 ≤ n) {c : ℝ} 
     rw [this, abs_neg, abs_of_pos hε]
   rw [habs]
 
-/-- `AS10` Theorem 4A(iii) elimination below `1/3`: for EVERY `n ≥ 4` and EVERY `c < 1 / 3`,
+/-- Corollary 4.3 (elimination below `1/3`): for EVERY `n ≥ 4` and EVERY `c < 1 / 3`,
 there exists `ε₀ > 0` such that for all `ε ∈ (0, ε₀)`, `singleClusterPoly n (1 - ε) R`
 CANNOT have all roots in the closed unit disk (eliminated by Cohn's `SC2`). -/
 theorem sc2_single_cluster_eliminates_below_one_third {n : ℕ} (hn : 4 ≤ n) {c : ℝ} (hc : c < 1 / 3) :
@@ -614,7 +614,7 @@ theorem sc2_single_cluster_eliminates_below_one_third {n : ℕ} (hn : 4 ≤ n) {
   have hmarg_nn := sc2SingleClusterMargin_nonneg_of_unit_disk (by omega : 2 ≤ m) hε_pos hε_lt1 hp
   linarith
 
-/-- `AS10` Theorem 4A(iii) sharpness above `1/3`: for EVERY `n ≥ 4` and `c ∈ (1/3, 1/2)`,
+/-- Theorem 1.10 (sharpness above `1/3`): for EVERY `n ≥ 4` and `c ∈ (1/3, 1/2)`,
 the Cohn `SC2` single-cluster margin is strictly positive for all sufficiently small `ε > 0`. -/
 theorem sc2_single_cluster_feasible_above_one_third {n : ℕ} (hn : 4 ≤ n) {c : ℝ}
     (hc1 : 1 / 3 < c) (hc2 : c < 1 / 2) :
@@ -634,7 +634,7 @@ theorem sc2_single_cluster_feasible_above_one_third {n : ℕ} (hn : 4 ≤ n) {c 
   have := (lt_div_iff₀ hε.1).mp hdiv
   linarith
 
-/-! ## `AS10` Theorem 4B: All-`n` Doubled `[0, 1/n]` & Logarithmic `[0, ⌊log_3(n/2)⌋/(2n)]` Windows -/
+/-! ## Theorems 1.12–1.13: All-`n` Centre `[0, 1/n]` & Logarithmic `[0, ⌊log_3(n/2)⌋/(2n)]` Windows -/
 
 /-- Exact quadratic bound `c_2 ≥ 1/2` on the full interval `[0, 1]`. -/
 theorem quadratic_sendov_gap_half : IsValidSendovGapConst 2 (1 / 2) := by
@@ -820,7 +820,7 @@ theorem pow_one_add_five_over_three_n_le {n : ℕ} (hn : 6 ≤ n) :
     linarith
   linarith
 
-/-- `AS10` Theorem 4B(i): Doubled all-degree center window!
+/-- Theorem 1.12: All-degree centre window `[0, 1 / n]`!
 For EVERY `n ≥ 2` and EVERY `a ∈ [0, 1 / n]`, every monic degree-`n` polynomial with roots
 in the closed unit disk and root `a` has a critical point within `1 - (1/2) a (1 - a)` of `a`. -/
 theorem center_window_inv_n {n : ℕ} (hn : 2 ≤ n) {p : Polynomial ℂ} {a : ℝ}
@@ -965,7 +965,7 @@ theorem le_three_pow_pred : ∀ k : ℕ, 1 ≤ k → k ≤ 3 ^ (k - 1)
     have hpow : 3 ^ (j + 1) = 3 * 3 ^ j := by ring
     omega
 
-/-- `AS10` Theorem 4B(ii): Logarithmic all-degree center window `[0, k / (2 n)]` with `c = 1/2`
+/-- Theorem 1.13 (general form): Logarithmic all-degree centre window `[0, k / (2 n)]` with `c = 1/2`
 whenever `n ≥ 6`, `k ≥ 1`, and `2 * 3^k ≤ n` (zero transcendentals, via Bernoulli's inequality). -/
 theorem center_window_log {n k : ℕ} (hn : 6 ≤ n) (hk : 1 ≤ k) (h3k : 2 * 3 ^ k ≤ n)
     {p : Polynomial ℂ} {a : ℝ} (hp : HasUnitDiskRoots p n a)
@@ -1048,7 +1048,7 @@ theorem center_window_log {n k : ℕ} (hn : 6 ≤ n) (hk : 1 ≤ k) (h3k : 2 * 3
     rw [lt_div_iff₀ hR_pos]; nlinarith
   linarith
 
-/-- Concrete `Nat.log 3 (n / 2)` corollary of `AS10` Theorem 4B(ii):
+/-- Concrete `Nat.log 3 (n / 2)` form of Theorem 1.13:
 for ALL `n ≥ 6`, `a ∈ [0, ⌊log_3(n/2)⌋ / (2 n)]` satisfies `r_n(a) ≤ 1 - (1/2) a (1 - a)`. -/
 theorem center_window_nat_log {n : ℕ} (hn : 6 ≤ n) {p : Polynomial ℂ} {a : ℝ}
     (hp : HasUnitDiskRoots p n a)
@@ -1062,7 +1062,7 @@ theorem center_window_nat_log {n : ℕ} (hn : 6 ≤ n) {p : Polynomial ℂ} {a :
     omega
   exact center_window_log hn hk h3k hp ha_hi
 
-/-! ## `AS10` Theorem 4C: Exact `1 / n` Boundary Cap of Borcea 2-Variance for All `n ≥ 3` -/
+/-! ## Theorem 1.11: Exact `1 / n` Boundary Cap of Borcea 2-Variance for All `n ≥ 3` -/
 
 theorem norm_borceaOddOmega {a : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1) :
     ‖borceaOddOmega a‖ = 1 := by
@@ -1277,7 +1277,7 @@ theorem borceaCapRoots_twoVarianceSq {n : ℕ} (hn : 3 ≤ n) {a : ℝ} (ha0 : 0
   have hn_ne : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
   field_simp [hn_ne]; ring
 
-/-- `AS10` Theorem 4C (Exact `1/n` Cap of Borcea 2-Variance):
+/-- Theorem 1.11 (Exact `1/n` Cap of Borcea 2-Variance):
 for EVERY `n ≥ 3` and EVERY `c > 1 / n`, there exists `a ∈ (0, 1)` where the explicit
 unit-circle polynomial `borceaCapPoly n a` (`HasUnitDiskRoots`, centroid `0`) satisfies
 `1 - c * a * (1 - a) < Real.sqrt (rootTwoVarianceSq (borceaCapRoots n a))`.

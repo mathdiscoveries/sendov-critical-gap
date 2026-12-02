@@ -17,7 +17,7 @@ import Mathlib.Tactic
 /-!
 # SendovGap.MillerRefutation
 
-Pure-kernel Lean 4 formalization of `AS10` Theorem 3:
+Pure-kernel Lean 4 formalization of Theorems 1.4–1.7:
 1. Self-contained **Marden–Schur–Cohn Open-Unit-Disk Theorem** (`schurCohn_step_open_disk`),
    proved directly from the Complex Maximum Modulus Principle
    (`Complex.norm_le_of_forall_mem_frontier_norm_le`) and connectedness of `[0, 1]`
@@ -26,7 +26,7 @@ Pure-kernel Lean 4 formalization of `AS10` Theorem 3:
 2. Soundness bridges for both the real-integer (`List ℤ`) and Gaussian-integer (`List (ℤ × ℤ)`)
    Bareiss-scaled Schur–Cohn & critical-point witness checkers in `SendovGap.MillerCert`.
 3. Pure-kernel certification of **all 11** exact `ℚ[i]` adversarial polynomials from
-   `AS10` Theorem 3 (`n ∈ {4, 5, 6, 8, 11, 12, 15, 20, 25, 30}` plus the non-conjugate
+   Theorems 1.4–1.7 (`n ∈ {4, 5, 6, 8, 11, 12, 15, 20, 25, 30}` plus the non-conjugate
    nonreal `ℚ[i][z]` witness at `n = 12`).
 4. **Unconditional Refutation & Separation Theorems:**
    - `refute_universal_one_third`: `¬ (∀ n ≥ 3, IsValidSendovGapConst n (1 / 3))` (refuted at `n = 5`, `c_5 ≤ 318000 / 999799 < 1 / 3`).
@@ -1334,7 +1334,7 @@ theorem qiWitness_upper_bound {deg : ℕ} {aN aD rN rD wD : ℤ} {cs : List ZI}
     rw [le_div_iff₀ hden]
     linarith
 
-/-! ## Section 4: All 11 Certified Upper Bounds (`AS10` Theorem 3) -/
+/-! ## Section 4: All 11 Certified Upper Bounds (Theorems 1.4–1.7) -/
 
 /-- `n = 4` exact upper bound: `c_4 ≤ 3077500 / 8630697 ≈ 0.356576`. -/
 theorem miller_upper_n4 : ∀ c : ℝ, IsValidSendovGapConst 4 c → c ≤ 3077500 / 8630697 := by
@@ -1436,7 +1436,7 @@ theorem quartic_two_sided_sandwich :
       (∀ c : ℝ, IsValidSendovGapConst 4 c → c ≤ 3077500 / 8630697) :=
   ⟨quartic_sendov_gap_31_100, miller_upper_n4⟩
 
-/-- **Combined Unconditional Separation Theorem (`AS10` Theorems 2 + 3):**
+/-- **Combined Unconditional Separation Theorem (Theorem 1.6):**
 `c_30 ≤ 7600 / 26477 < 3 / 10 < 31 / 100 ≤ c_4` — unconditionally proving in the Lean 4 kernel
 that complex quartics strictly beat Miller's 2004 constant `3/10` while degree 30 (and degree 25)
 strictly fall below `3/10`. -/

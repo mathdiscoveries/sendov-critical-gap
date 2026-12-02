@@ -14,7 +14,7 @@ import Mathlib.Tactic
 
 Zero-GCD Bareiss-scaled integer (`List ℤ`) and Gaussian-integer (`List (ℤ × ℤ)`)
 Marden–Schur–Cohn witness checkers and pure-kernel `decide` certificates for ALL 11
-exact `ℚ[i]` adversarial polynomials of `AS10` Theorem 3:
+exact `ℚ[i]` adversarial polynomials of Theorems 1.4–1.7:
 - `10` real-coefficient witnesses across degrees `n ∈ {4, 5, 6, 8, 11, 12, 15, 20, 25, 30}`
   (refuting `c_n ≥ 1/3` at `n = 5, 11, 12, 15, 20, 25, 30` and refuting Miller's 2004
   conjecture `c_n ≥ 3/10` at `n = 25` and `n = 30`), plus
@@ -221,7 +221,7 @@ def checkQIWitness (deg : ℕ) (aN aD rN rD wD : ℤ) (cs : List ZI)
     rN * rN * (wD * aD) * (wD * aD) ≤
       rD * rD * ((rx * aD - aN * wD) * (rx * aD - aN * wD) + (ry * aD) * (ry * aD)))
 
-/-! ## Exact Witness Polynomials & Pure-Kernel `decide` Certificates (`AS10` Theorem 3) -/
+/-! ## Exact Witness Polynomials & Pure-Kernel `decide` Certificates (Theorems 1.4–1.7) -/
 
 def millerCs_n4 : List ℤ :=
   [

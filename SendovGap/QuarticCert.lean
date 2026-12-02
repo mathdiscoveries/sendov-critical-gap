@@ -14,7 +14,7 @@ import Mathlib.Tactic
 
 Zero-GCD scaled-integer polynomial engine (`SPoly`) and pure-kernel Bernstein
 certificates for the `12` rational subintervals (`384` Bernstein checks) of
-`AS10` Theorem 2 (`c_4 ≥ 31 / 100`).
+Theorem 1.3 (`c_4 ≥ 31 / 100`).
 
 Every certificate check is executed strictly inside the Lean 4 kernel via `decide`
 (zero `native_decide`, zero `sorry`, zero custom axioms).
@@ -206,7 +206,7 @@ theorem SPoly.eval_pos_of_div1mXPosOn (p : SPoly) (k : ℕ) (a0 a1 den : ℤ)
     rw [hfac]; exact mul_pos (pow_pos (by linarith) k) hqpos
   exact div_pos hnum (Int.cast_pos.mpr hpden)
 
-/-! ## Quartic `c = 31 / 100` Polynomial Builders (Exact Mirror of `verify_as10.py`) -/
+/-! ## Quartic `c = 31 / 100` Polynomial Builders (Exact Mirror of the Rational Quartic Certificate Verifier) -/
 
 def q4_aP : SPoly := SPoly.varX
 def q4_one : SPoly := SPoly.ofInt 1

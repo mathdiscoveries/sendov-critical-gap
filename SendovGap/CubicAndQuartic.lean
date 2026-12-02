@@ -14,18 +14,18 @@ import Mathlib.Tactic
 # SendovGap.CubicAndQuartic
 
 Pure-kernel Lean 4 formalization of:
-1. **`AS10` Theorem 1 (Self-Contained Complex Cubic `c_3 = 1 / 3`):**
+1. **Theorem 1.1 (Self-Contained Complex Cubic `c_3 = 1 / 3`):**
    - Unconditional `IsValidSendovGapConst 3 (1 / 3)` via the exact Polar SOS identity
      `36 * R^2 * (1 - J_2) = (1 - a^2) * (1 - a)^2 * ((2a - 3)^2 + 15)` (Bernstein `[24, 18, 16]`).
    - Rational unit-circle sharpness family `p_a(z) = (z - a)(z^2 - ((a^2 - 3)/2) z + 1)`
      proving `c_3 ≤ 2779/8325` at `a = 999/1000`, `∀ c, IsValidSendovGapConst 3 c → c ≤ 1 / 3`,
      and `sSup { c | IsValidSendovGapConst 3 c } = 1 / 3`.
-2. **`Pod 9` Theorem 1A (5-Line Computer-Free Complex Quartic SOS `c_4 ≥ 1 / 6`):**
+2. **Theorem 1.2 (5-Line Computer-Free Complex Quartic SOS `c_4 ≥ 1 / 6`):**
    - Unconditional `IsValidSendovGapConst 4 (1 / 6)` via `P_6(a) ≥ 89 > 0`.
-3. **`AS10` Lemma 2.1 (`Golden-Quartic` Identity & Degree-4 Polar Secant Majorant):**
+3. **Lemmas 2.7–2.8 (`Golden-Quartic` Identity & Degree-4 Polar Secant Majorant):**
    - Exact division-free polynomial Schur–Cohn identity
      `‖conj Pi_ * E2P + CE1_bar * Jt‖ ≤ ‖Pi_‖^2 - ‖Jt‖^2` and degree-4 Polar secant majorant.
-4. **`AS10` Theorem 2 (Unconditional Complex Quartic `c_4 ≥ 31 / 100`):**
+4. **Theorem 1.3 (Unconditional Complex Quartic `c_4 ≥ 31 / 100`):**
    - Pure-kernel certification across all `12` exact 1D rational intervals (`q4_cert_piece1`..`12`)
      proving `IsValidSendovGapConst 4 (31 / 100)`, strictly exceeding `1/4`, `59/228`, and `3/10`,
      plus the Two-Channel defeat witness `(99999/100000, 999999/1000000)`.
@@ -38,7 +38,7 @@ open Polynomial Complex MeasureTheory
 
 namespace SendovGap
 
-/-! ## `AS10` Theorem 1: Self-Contained Complex Cubic (`c_3 = 1 / 3`) -/
+/-! ## Theorem 1.1: Self-Contained Complex Cubic (`c_3 = 1 / 3`) -/
 
 /-- Exact cubic scalar-polar SOS identity for `R = 1 - (1/3) a (1 - a)`. -/
 theorem cubic_polar_sos_identity (a : ℝ) :
@@ -54,7 +54,7 @@ theorem cubic_polar_bernstein_coeffs :
   simp [bernsteinCoeffs01, List.range, List.range.loop]
   norm_num
 
-/-- `AS10` Theorem 1 (Upper bound on `r_3(a)`): every monic complex cubic with roots in the
+/-- Theorem 1.1 (Upper bound on `r_3(a)`): every monic complex cubic with roots in the
 closed unit disk and root `a ∈ [0, 1]` has a critical point within `1 - (1/3) a (1 - a)` of `a`. -/
 theorem cubic_sendov_gap_one_third : IsValidSendovGapConst 3 (1 / 3) := by
   intro p a hp
@@ -88,7 +88,7 @@ theorem cubic_sendov_gap_one_third : IsValidSendovGapConst 3 (1 / 3) := by
   dsimp only [R] at hsc
   linarith
 
-/-- Explicit rational unit-circle sharpness family for complex cubics (`AS10` Theorem 1):
+/-- Explicit rational unit-circle sharpness family for complex cubics (Theorem 1.1):
 `p_a(z) = (z - a) * (z^2 - ((a^2 - 3)/2) z + 1)`. -/
 noncomputable def cubicSharpPoly (a : ℝ) : Polynomial ℂ :=
   (X - C (a : ℂ)) * (X ^ 2 - C ((((a ^ 2 - 3) / 2 : ℝ) : ℂ)) * X + 1)
@@ -207,7 +207,7 @@ theorem cubicSharpPoly_crit_dist_sq {a : ℝ} (ha0 : 0 ≤ a) (ha1 : a < 1) {ζ 
     simp only [u]; ring
   rw [← Complex.normSq_eq_norm_sq, hnsq, heq_val]
 
-/-- Concrete rational cubic sharpness witness at `a = 999 / 1000` (`AS10` Theorem 1):
+/-- Concrete rational cubic sharpness witness at `a = 999 / 1000` (Theorem 1.1):
 `c_3 ≤ 2779 / 8325`. -/
 theorem cubic_sharpness_at_999_1000 (c : ℝ) (hc : IsValidSendovGapConst 3 c) :
     c ≤ 2779 / 8325 := by
@@ -223,7 +223,7 @@ theorem cubic_sharpness_at_999_1000 (c : ℝ) (hc : IsValidSendovGapConst 3 c) :
   norm_num [a] at h1
   linarith
 
-/-- Asymptotic sharpness of `c_3 = 1 / 3` (`AS10` Theorem 1):
+/-- Asymptotic sharpness of `c_3 = 1 / 3` (Theorem 1.1):
 no constant `c > 1 / 3` is valid across all complex cubics. -/
 theorem cubic_sendov_gap_le_one_third (c : ℝ) (hc : IsValidSendovGapConst 3 c) :
     c ≤ 1 / 3 := by
@@ -262,13 +262,13 @@ theorem cubic_sendov_gap_le_one_third (c : ℝ) (hc : IsValidSendovGapConst 3 c)
   have hR_nonneg : 0 ≤ 1 - c * a * (1 - a) := le_trans (norm_nonneg _) hle
   nlinarith [norm_nonneg (ζ - (a : ℂ))]
 
-/-- `AS10` Theorem 1 combined exact characterization: `sSup { c | IsValidSendovGapConst 3 c } = 1 / 3`. -/
+/-- Theorem 1.1 combined exact characterization: `sSup { c | IsValidSendovGapConst 3 c } = 1 / 3`. -/
 theorem cubic_sendov_gap_exact : sSup { c : ℝ | IsValidSendovGapConst 3 c } = 1 / 3 := by
   refine le_antisymm ?_ ?_
   · exact csSup_le ⟨1 / 3, cubic_sendov_gap_one_third⟩ cubic_sendov_gap_le_one_third
   · exact le_csSup ⟨1 / 3, cubic_sendov_gap_le_one_third⟩ cubic_sendov_gap_one_third
 
-/-! ## `Pod 9` Theorem 1A: 5-Line Computer-Free Complex Quartic SOS (`c_4 ≥ 1 / 6`) -/
+/-! ## Theorem 1.2: 5-Line Computer-Free Complex Quartic SOS (`c_4 ≥ 1 / 6`) -/
 
 /-- Exact quartic scalar-polar SOS identity for `R = 1 - (1/6) a (1 - a)`. -/
 theorem quartic_scalar_polar_sos_identity (a : ℝ) :
@@ -288,7 +288,7 @@ theorem quartic_P6_ge_89 {a : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1) :
   have h3 : 0 ≤ 73 * (1 - a ^ 3) := mul_nonneg (by norm_num) (by nlinarith [sq_nonneg a])
   linarith
 
-/-- `Pod 9` Theorem 1A (Computer-Free Complex Quartic SOS):
+/-- Theorem 1.2 (Computer-Free Complex Quartic SOS):
 `IsValidSendovGapConst 4 (1 / 6)` across all complex quartics. -/
 theorem quartic_sendov_gap_one_sixth : IsValidSendovGapConst 4 (1 / 6) := by
   intro p a hp
@@ -323,9 +323,9 @@ theorem quartic_sendov_gap_one_sixth : IsValidSendovGapConst 4 (1 / 6) := by
   dsimp only [R] at hsc
   linarith
 
-/-! ## `AS10` Lemma 2.1: `Golden-Quartic` Identity & Degree-4 Polar Secant Majorant -/
+/-! ## Lemmas 2.7–2.8: `Golden-Quartic` Identity & Degree-4 Polar Secant Majorant -/
 
-/-- `AS10` Lemma 2.1(2) (Exact Division-Free Quartic `Golden-Quartic` Identity). -/
+/-- Lemma 2.7 (Exact Division-Free Quartic `Golden-Quartic` Identity). -/
 theorem quartic_golden_identity {p : Polynomial ℂ} {a R : ℝ} {z w : Fin 3 → ℂ}
     (hR : 0 < R)
     (hp : p = (X - C (a : ℂ)) * ∏ k : Fin 3, (X - C (z k)))
@@ -446,7 +446,7 @@ theorem quartic_golden_identity {p : Polynomial ℂ} {a R : ℝ} {z w : Fin 3 �
   have hmul := mul_le_mul_of_nonneg_left hsc2 (sq_nonneg ‖Pi_‖)
   linarith
 
-/-- `AS10` Lemma 2.1(3) pointwise algebra: for `A > 0` and `0 ≤ δ ≤ A^2`,
+/-- Lemma 2.8 pointwise algebra: for `A > 0` and `0 ≤ δ ≤ A^2`,
 `(A^2 - δ)^(3/2) ≤ A^3 - (3/2) A δ + δ^2 / (2 A)`. -/
 theorem rpow_three_halves_secant_le {A δ : ℝ} (hA : 0 < A) (_hδ0 : 0 ≤ δ) (hδA : δ ≤ A ^ 2) :
     (A ^ 2 - δ) ^ ((3 : ℝ) / 2) ≤ A ^ 3 - (3 / 2 : ℝ) * A * δ + δ ^ 2 / (2 * A) := by
@@ -473,7 +473,7 @@ theorem rpow_three_halves_secant_le {A δ : ℝ} (hA : 0 < A) (_hδ0 : 0 ≤ δ)
     linarith
   nlinarith [Real.rpow_nonneg hbase_nn ((3 : ℝ) / 2)]
 
-/-- `AS10` Lemma 2.1(3) (Degree-4 Polar Secant Majorant, cleared-denominator form). -/
+/-- Lemma 2.8 (Degree-4 Polar Secant Majorant, cleared-denominator form). -/
 theorem quartic_polar_secant_majorant {a R xt : ℝ}
     (ha0 : 0 < a) (ha1 : a < 1) (hR : 0 < R) (hx0 : -1 ≤ xt) (hx1 : xt ≤ 1)
     (hint : 1 ≤ ∫ t in (0 : ℝ)..1, (polarQuad a R xt t) ^ ((3 : ℝ) / 2)) :
@@ -2737,7 +2737,7 @@ private theorem quartic_golden_case1 {a0 a1 m6n m2n : ℤ} {dP : SPoly}
   exact quartic_golden_case1_finish hord ha1 halo hahi hP0_ev hP1_ev hP2_ev hP0_den hP1_den hP2_den
     hcase hyt_le_m2 hquad_nn hP2 hnegM0 hnegM1
 
-/-- Soundness of a `polar_golden` piece (`AS10` Theorem 2):
+/-- Soundness of a `polar_golden` piece (Theorem 1.3):
 if `checkPolarGoldenPiece a0 a1 x0 x1 xden m6n m2n = true`, then no complex quartic has
 `d(p, a) ≥ q4_R.eval a` on `[a0/1000, a1/1000] ∩ (0, 1)`. -/
 theorem quartic_polar_golden_cert_sound {a0 a1 x0 x1 xden m6n m2n : ℤ}
@@ -2897,12 +2897,12 @@ theorem quartic_polar_golden_cert_sound {a0 a1 x0 x1 xden m6n m2n : ℤ}
       hgold hPi__le1 hU1_re hU1_im hPi__eq hJt_U hE2P_U hCE1_U hrv_lo hrv_hi hiv_eq hab_le
       hU3_re_le hU3_im_le hyt_le_m2 hcase hc1SlopeD hjBasePos hprLo hpuLo hhrLo hsq1 hsq2 hP2 hnegM0 hnegM1
 
-/-! ## `AS10` Theorem 2: Unconditional Complex Quartic Bound (`c_4 ≥ 31 / 100`) -/
+/-! ## Theorem 1.3: Unconditional Complex Quartic Bound (`c_4 ≥ 31 / 100`) -/
 
-/-- `AS10` Theorem 2 (Unconditional Complex Quartic Theorem):
+/-- Theorem 1.3 (Unconditional Complex Quartic Theorem):
 every monic complex quartic with all 4 roots in the closed unit disk and root `a ∈ [0, 1]`
 has a critical point within distance `1 - (31 / 100) * a * (1 - a)` of `a`.
-Strictly exceeds Borcea 2-variance (`1/4`), Pod 9's Two-Channel ceiling (`59/228`),
+Strictly exceeds Borcea 2-variance (`1/4`), the Two-Channel ceiling (`59/228`),
 and Miller's 2004 constant (`3/10`). -/
 theorem quartic_sendov_gap_31_100 : IsValidSendovGapConst 4 (31 / 100) := by
   intro p a hp
@@ -2983,7 +2983,7 @@ theorem quartic_sendov_gap_31_100 : IsValidSendovGapConst 4 (31 / 100) := by
   exact quartic_polar_golden_cert_sound (by decide) q4_cert_piece12 ha0' ha1'
     (by norm_num; linarith) (by norm_num; linarith) hp_fac hp'_4 hz_norm hd
 
-/-- `AS10` Theorem 2 benchmark comparison & Two-Channel defeat witness:
+/-- Proposition 2.9 (benchmark comparison & Two-Channel defeat witness):
 `(a, xt) = (99999/100000, 999999/1000000)` satisfies BOTH raw `n = 4` Two-Channel inequalities
 simultaneously at `c = 3/10` and `c = 31/100`, while `1/4 < 59/228 < 3/10 < 31/100`. -/
 theorem quartic_two_channel_defeat_witness :

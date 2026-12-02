@@ -13,7 +13,7 @@ import Mathlib.Tactic
 # SendovGap.Basic
 
 Core definitions and shared analytical/algebraic infrastructure for quantitative
-Sendov critical-gap bounds (`Pod 9` + `AS10`):
+Sendov critical-gap bounds (Lemmas 2.2–2.4, Lemma 2.6, and Proposition 4.4):
 - `HasUnitDiskRoots p n a`, `SatisfiesSendovGap p a R`, `IsValidSendovGapConst n c`
 - Endpoint theorems at `a = 0` and `a = 1` (Rubinstein 1968), Gauss–Lucas disk bound,
   and the logarithmic-derivative critical-point identity
@@ -395,7 +395,7 @@ theorem real_unit_disk_defect {ι : Type*} [DecidableEq ι] (s : Finset ι) (r :
       positivity
     nlinarith
 
-/-- Universal Cohn first Schur–Cohn step `SC2` (`AS10` Lemma 2.1(1)):
+/-- Universal Cohn first Schur–Cohn step `SC2` (Lemma 2.6):
 for any `m`-tuple `z : Fin m → ℂ` in the closed unit disk `‖z j‖ ≤ 1`,
 `‖e_{m-1}(z) - conj(e₁(z)) * e_m(z)‖ ≤ 1 - ‖e_m(z)‖^2`. -/
 theorem cohn_SC2_general {m : ℕ} (z : Fin m → ℂ) (hz : ∀ j, ‖z j‖ ≤ 1) :
@@ -1456,7 +1456,7 @@ theorem borcea_algebraic_identity (n : ℕ) (hn : 1 ≤ n) (a : ℝ) :
   have hn_ne : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
   field_simp [hn_ne]; ring
 
-/-- Borcea 2-variance 3-line deduction (`Pod 9` §0 & `AS10` §0):
+/-- Borcea 2-variance 3-line deduction (Proposition 4.4):
 under the explicit Borcea 2-variance inequality hypothesis (no custom axioms!),
 every degree `n ≥ 2` satisfies `IsValidSendovGapConst n (1 / n)`. -/
 theorem borcea_two_variance_implies_inv_n (n : ℕ) (hn : 2 ≤ n)

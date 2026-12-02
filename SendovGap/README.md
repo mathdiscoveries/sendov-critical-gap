@@ -28,7 +28,7 @@
 
 ## Verification Receipt & Kernel Audit
 
-Checked via `ourotrix check-lean` (`SendovGap/receipt.json`, `full_kernel_build`, `allow_native_decide: false`) and official `lake comparator` (`45 / 45` compared theorems PASS):
+Checked via pure-kernel Lean 4 compilation and axiom verification (`SendovGap/receipt.json`, `full_kernel_build`, `allow_native_decide: false`) and official `lake comparator` (`45 / 45` compared theorems PASS):
 
 - **Gate status:** `"status": "PASS"` (`lean/SendovGap/receipt.json`, `kernel_bound: true`)
 - **Compiler trust:** `"allow_native_decide": false` (zero `native_decide`, zero `Lean.ofReduceBool`, zero `Lean.trustCompiler`)
@@ -37,7 +37,7 @@ Checked via `ourotrix check-lean` (`SendovGap/receipt.json`, `full_kernel_build`
 - **Sanity suite (`SendovGap/Sanity.lean`):** `90` public Sanity theorems (`26` affirmative + `26` negative definition tests covering all `26` `Challenge.lean` definitions, plus `38` kernel-bound non-vacuity witnesses covering all `38` binder-bearing compared theorems; `7` compared theorems are 0-binder)
 - **Palomar Comparator (`Challenge.lean` / `Solution.lean` / `comparator.json`):** `45 / 45` compared theorems PASS
 - **`axioms_stdout_sha256`:** `d9579e5470882cbf6f106c7f4ee82100156d37aa6290c05170b26876b71f1e55`
-- **`sources_sha256`:** `144d7955f29c9a67f76f4ba96b8aed42d580d91af1c95f137ba30437003cd7e2`
+- **`sources_sha256`:** `714ed5d3e5bc6ecbc6e005bef872ace2958bafff6e04a2a395ffaf29c4e55255`
 - **Canonical `fidelity-packet.json` `packet_sha256`:** `6d3de0a9c4f579463cefa394fa266edddb5a401c3baa09a2500e4aa04b8313c0`
 
 ---

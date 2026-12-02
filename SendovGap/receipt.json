@@ -1468,11 +1468,11 @@
         "claim_id": "E1",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "m1_verify.py (887 lines) checks m1_certs.py (1,239 lines): 140 cuts / 290 boxes across 4 <= n <= 20. At n = 4 the 1 cut / 2 boxes have polar degree 18 (16 after boundary division) and origin degree 13. Across 5 <= n <= 20 the sweep needs 139 cuts / 288 boxes. At n = 20 the polar margin reaches degree 114 (112 on the stripped boundary) and the origin margin reaches degree 45, with rational coefficients up to 505 bits before common-denominator clearing and Bernstein conversion. Pure-kernel replay would also require sound translations of the auxiliary Cauchy–Schwarz polar reduction and odd-n m_cap secant-relaxation bridges. The dedicated quartic certificate and the conditional T41 implication establish different statements."
+        "outside_lean_barrier": "The exact rational verifier (887 lines) checks the certificate table (1,239 lines) across 17 degrees, using 140 cuts and 290 Bernstein boxes. At n = 4, one cut and two boxes certify 11/50, with maximum polar degree 18 (16 after boundary division) and origin degree 13. Across 5 ≤ n ≤ 20, 139 cuts and 288 boxes certify 1/n. The polar degree is 6(n − 1) for even n and 3(n − 1) for odd n. At n = 20 it reaches 114, or 112 after division by (1 − a)² on the boundary cut. The origin degree 2n + 5 reaches 45. Rational numerator or denominator lengths reach 505 bits before common-denominator clearing and Bernstein conversion. Full-family pure-kernel Lean replay has not been implemented, and its Lean compilation cost is unmeasured. Replay also requires the auxiliary all-degree Cauchy–Schwarz polar reduction and the odd-n m_cap secant-relaxation bridges. The separate QuarticCert.lean certificate for 31/100 uses 12 pieces and 384 Bernstein checks. Its per-piece maximum margin degrees are 9 for the scalar-polar piece, 13 for the 3 polar_origin pieces, and 12 for the 8 polar_golden pieces."
       }
     ]
   },
-  "fidelity_evidence_sha256": "b2a386e26a6e5d02131c37bdc54a1a0036c1194906c503f836e747beeb9df8fa",
+  "fidelity_evidence_sha256": "5784f62d204dab9d6522ac36af36f763997e28073b249bbd70a81fc4ab877805",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -4329,32 +4329,32 @@
   "spec_file": "Challenge.lean",
   "blind_spec_file": null,
   "sanity_file": "SendovGap/Sanity.lean",
-  "source_doc": "/work/build/sendov-critical-gap/lean/sources/claims.md",
+  "source_doc": "/work/in/pod/lean/sources/claims.md",
   "source_files": 11,
-  "sources_sha256": "144d7955f29c9a67f76f4ba96b8aed42d580d91af1c95f137ba30437003cd7e2",
+  "sources_sha256": "714ed5d3e5bc6ecbc6e005bef872ace2958bafff6e04a2a395ffaf29c4e55255",
   "per_file_sha256": {
-    "SendovGap.lean": "9082a47e7aa9de0399bcc9166df9bf0f7fbc6930c24cec72edbded2284d58064",
-    "SendovGap/Basic.lean": "b21260babbfda367206397d74bdc3aa745542c6816f3a7c32838ea65abd9b5dc",
-    "SendovGap/BoundaryAndWindows.lean": "c3d864011b5e7ba260734f3106e221eeacf6eed1c8b69d6ecd17a40f4ee87d38",
-    "SendovGap/CubicAndQuartic.lean": "5525dd5a77388190a4e9f5d13c21384ef88ee6293fb156b6dbe109f04627821f",
+    "SendovGap.lean": "a0b0c9adf68f97bb41c587797357e752060b7319f887c8b01453e6948f9786d5",
+    "SendovGap/Basic.lean": "d24431dc13e8630eaaa88c7122d7d298e3cae10d2068fc2fdba3441062d5f152",
+    "SendovGap/BoundaryAndWindows.lean": "982869fec07033bff010808cac0c432a8382e390d8d4017983032a609ad5c7ef",
+    "SendovGap/CubicAndQuartic.lean": "db459430440f08bc808086b50f0416cccc86476b8e5f4e01e0ec92a675cabcbb",
     "SendovGap/Defs.lean": "568b551262a4fbec61442de856db19701e4b3f26821e806e26c32c043829f9d1",
-    "SendovGap/MillerCert.lean": "011a1a90821173e48c369f8cbaae16a61ac9616d08e1a81d6535804f1e420fa0",
-    "SendovGap/MillerRefutation.lean": "eafcb74559959cd94649c46677619c11a2ae58d49479fb87d85da308caaf3e63",
-    "SendovGap/QuarticCert.lean": "64b5115b5d6d5bdf757f6add2f10f04e2d1ddefada5cb2d337d86d8d97447cfc",
+    "SendovGap/MillerCert.lean": "804417697fa9f40c3d1ed85236d822407255431a04596b11c09052d6ddf6ae1a",
+    "SendovGap/MillerRefutation.lean": "6fa5c9f786327cd7b178dad1ad465e0a70c59d3982811e68a322e3f35da955e1",
+    "SendovGap/QuarticCert.lean": "a645103b65b34da8e9add2eba70d08693bde143e58f5714821e98d13d05b7a93",
     "SendovGap/Sanity.lean": "95fe8542b2901c292bcd6eae8285f74896324976ee1d303213f85af9214f1825",
     "SendovGap/Supporting.lean": "bbf4032ae6578ae0a8d7964d06567ae666c77ea968cbe0ef05aca38a6ddb252c",
     "SendovGap/Verify.lean": "79149faa52187cc550824abba64e1ff77e5fab2692f71a3e4ace138145cdf3e2"
   },
   "inputs_sha256": {
     "SendovGap/Verify.lean": "79149faa52187cc550824abba64e1ff77e5fab2692f71a3e4ace138145cdf3e2",
-    "SendovGap.lean": "9082a47e7aa9de0399bcc9166df9bf0f7fbc6930c24cec72edbded2284d58064",
-    "SendovGap/Basic.lean": "b21260babbfda367206397d74bdc3aa745542c6816f3a7c32838ea65abd9b5dc",
-    "SendovGap/BoundaryAndWindows.lean": "c3d864011b5e7ba260734f3106e221eeacf6eed1c8b69d6ecd17a40f4ee87d38",
-    "SendovGap/CubicAndQuartic.lean": "5525dd5a77388190a4e9f5d13c21384ef88ee6293fb156b6dbe109f04627821f",
+    "SendovGap.lean": "a0b0c9adf68f97bb41c587797357e752060b7319f887c8b01453e6948f9786d5",
+    "SendovGap/Basic.lean": "d24431dc13e8630eaaa88c7122d7d298e3cae10d2068fc2fdba3441062d5f152",
+    "SendovGap/BoundaryAndWindows.lean": "982869fec07033bff010808cac0c432a8382e390d8d4017983032a609ad5c7ef",
+    "SendovGap/CubicAndQuartic.lean": "db459430440f08bc808086b50f0416cccc86476b8e5f4e01e0ec92a675cabcbb",
     "SendovGap/Defs.lean": "568b551262a4fbec61442de856db19701e4b3f26821e806e26c32c043829f9d1",
-    "SendovGap/MillerCert.lean": "011a1a90821173e48c369f8cbaae16a61ac9616d08e1a81d6535804f1e420fa0",
-    "SendovGap/MillerRefutation.lean": "eafcb74559959cd94649c46677619c11a2ae58d49479fb87d85da308caaf3e63",
-    "SendovGap/QuarticCert.lean": "64b5115b5d6d5bdf757f6add2f10f04e2d1ddefada5cb2d337d86d8d97447cfc",
+    "SendovGap/MillerCert.lean": "804417697fa9f40c3d1ed85236d822407255431a04596b11c09052d6ddf6ae1a",
+    "SendovGap/MillerRefutation.lean": "6fa5c9f786327cd7b178dad1ad465e0a70c59d3982811e68a322e3f35da955e1",
+    "SendovGap/QuarticCert.lean": "a645103b65b34da8e9add2eba70d08693bde143e58f5714821e98d13d05b7a93",
     "SendovGap/Supporting.lean": "bbf4032ae6578ae0a8d7964d06567ae666c77ea968cbe0ef05aca38a6ddb252c",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8"
