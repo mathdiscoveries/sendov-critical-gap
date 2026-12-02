@@ -5,18 +5,20 @@ Authors: Tyler B. Hughes
 -/
 module
 
+public import SendovGap.Defs
 public import SendovGap.Basic
 public import SendovGap.QuarticCert
 public import SendovGap.CubicAndQuartic
 public import SendovGap.MillerCert
 public import SendovGap.MillerRefutation
 public import SendovGap.BoundaryAndWindows
+public import SendovGap.Supporting
 
 /-!
 # SendovGap
 
 Pure-kernel Lean 4 (`v4.35.0`) formalization of quantitative Sendov critical-gap
-constants `c_n` (Pod 9 `sendov-critical-gap` + Shadow Wall-Breaker `AS10`):
+constants `c_n` (`sendov-critical-gap`):
 
 - `SendovGap.Basic`: Unit-disk polynomial framework (`HasUnitDiskRoots`,
   `SatisfiesSendovGap`, `IsValidSendovGapConst`), Gauss–Lucas, universal Cohn `SC2`
@@ -43,4 +45,9 @@ constants `c_n` (Pod 9 `sendov-critical-gap` + Shadow Wall-Breaker `AS10`):
   universal `SC2` single-cluster boundary limit `1 / 3` (`AS10` Thm 4A(iii)), all-`n`
   doubled `[0, 1 / n]` and logarithmic `[0, ⌊log₃(n / 2)⌋ / (2n)]` center windows
   (`AS10` Thm 4B), and exact `1 / n` cap of Borcea 2-variance (`AS10` Thm 4C).
+- `SendovGap.Supporting`: Pure-kernel formalizations closing the remaining written
+  supporting propositions (`C14` admissible-constant `EReal` characterization, `C22`
+  degree-4 scalar polar sharpness at `1 / 6`, `C26` all-degree two-channel boundary
+  feasibility, `C29` quarter-window bound `1 - 1 / (3 n)`, plus unconditional
+  all-degree admissibility at `c = -2 n`).
 -/

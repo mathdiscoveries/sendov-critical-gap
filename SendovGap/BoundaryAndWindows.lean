@@ -46,20 +46,6 @@ namespace SendovGap
 
 /-! ## `Pod 9` Theorem 4: Exact Two-Channel Boundary Threshold `c_n^{2ch,bdry}` -/
 
-/-- Exact Two-Channel (Polar + Origin) boundary threshold `c_n^{2ch,bdry}` (`Pod 9` Theorem 4). -/
-noncomputable def twoChannelBdryThreshold (n : ℕ) : ℝ :=
-  (((n : ℝ) - ((2 : ℕ) : ℝ)) * (((9 : ℕ) : ℝ) * (n : ℝ) ^ 2 - ((28 : ℕ) : ℝ) * (n : ℝ) + ((27 : ℕ) : ℝ))) /
-    (((6 : ℕ) : ℝ) * (n : ℝ) * ((n : ℝ) ^ 3 - ((4 : ℕ) : ℝ) * (n : ℝ) ^ 2 + ((6 : ℕ) : ℝ) * (n : ℝ) - ((5 : ℕ) : ℝ)))
-
-/-- First-order Polar boundary slope `ξ_pol(n, c) = c + (n - 5) / 6`. -/
-noncomputable def xiPol (n : ℕ) (c : ℝ) : ℝ :=
-  c + ((n : ℝ) - 5) / 6
-
-/-- First-order Origin boundary slope `ξ_orig(n, c)`. -/
-noncomputable def xiOrig (n : ℕ) (c : ℝ) : ℝ :=
-  ((2 * (n : ℝ) - 3 - (n : ℝ) ^ 2 * c) * ((n : ℝ) - 1) * ((n : ℝ) - 3)) /
-    ((n : ℝ) * (3 * (n : ℝ) - 5))
-
 theorem twoChannelBdryThreshold_denom_pos {n : ℕ} (hn : 3 ≤ n) :
     0 < (n : ℝ) ^ 3 - 4 * (n : ℝ) ^ 2 + 6 * (n : ℝ) - 5 := by
   have hn' : (3 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
@@ -154,10 +140,6 @@ theorem xiOrig_lt_xiPol_iff {n : ℕ} (hn : 3 ≤ n) (c : ℝ) :
     linarith
 
 /-! ## `AS10` Theorem 4A(i)-(ii): Universal Redundancy of Scalar Gauss–Lucas Behind Polar -/
-
-/-- Gauss–Lucas scalar half-plane lower bound `xt_GL(a, R) = (R^2 + a^2 - 1) / (2 a R)`. -/
-noncomputable def xtGL (a R : ℝ) : ℝ :=
-  (R ^ 2 + a ^ 2 - 1) / (((2 : ℕ) : ℝ) * a * R)
 
 /-- `AS10` Theorem 4A(i): for every polynomial with unit-disk roots and `d(p, a) ≥ R > 0`,
 Gauss–Lucas implies `xt ≥ xtGL a R`. -/
@@ -305,35 +287,6 @@ theorem polar_strictly_implies_gt_xtGL {m : ℕ} {a R xt : ℝ} (hm : 1 ≤ m)
   linarith
 
 /-! ## `AS10` Theorem 4A(iii): Universal All-`n` Cohn `SC2` Single-Cluster Limit `1/3` -/
-
-/-- Single-cluster boundary test polynomial `p(z) = (z + (R - a))^n - R^n`,
-whose `n - 1` critical points all coincide at `a - R` (so `q̃_j = 1`). -/
-noncomputable def singleClusterPoly (n : ℕ) (a R : ℝ) : Polynomial ℂ :=
-  (X + C ((R - a : ℝ) : ℂ)) ^ n - C ((R ^ n : ℝ) : ℂ)
-
-/-- Exact Cohn `SC2` margin `(1 - |e_{n-1}|^2) - |e_{n-2} - e_1 e_{n-1}|` on
-`singleClusterPoly n (1 - ε) (1 - c (1 - ε) ε)`. -/
-noncomputable def sc2SingleClusterQ0 (n : ℕ) (c ε : ℝ) : ℝ :=
-  let a := 1 - ε
-  let R := 1 - c * a * ε
-  let α := R - a
-  (R ^ n - α ^ n) / a
-
-noncomputable def sc2SingleClusterQp0 (n : ℕ) (c ε : ℝ) : ℝ :=
-  let a := 1 - ε
-  let R := 1 - c * a * ε
-  let α := R - a
-  (sc2SingleClusterQ0 n c ε - (n : ℝ) * α ^ (n - 1)) / a
-
-noncomputable def sc2SingleClusterE1 (n : ℕ) (c ε : ℝ) : ℝ :=
-  let a := 1 - ε
-  let R := 1 - c * a * ε
-  let α := R - a
-  (-a) - (n : ℝ) * α
-
-noncomputable def sc2SingleClusterMargin (n : ℕ) (c ε : ℝ) : ℝ :=
-  (1 - (sc2SingleClusterQ0 n c ε) ^ 2) -
-    |sc2SingleClusterQp0 n c ε + sc2SingleClusterE1 n c ε * sc2SingleClusterQ0 n c ε|
 
 /-- If `singleClusterPoly (m + 1) (1 - ε) (1 - c (1 - ε) ε)` has all roots in the closed unit disk,
 then `cohn_SC2_general` forces `0 ≤ sc2SingleClusterMargin (m + 1) c ε`. -/
@@ -1111,14 +1064,6 @@ theorem center_window_nat_log {n : ℕ} (hn : 6 ≤ n) {p : Polynomial ℂ} {a :
 
 /-! ## `AS10` Theorem 4C: Exact `1 / n` Boundary Cap of Borcea 2-Variance for All `n ≥ 3` -/
 
-/-- Complex unit-circle root of `z^2 + a z + 1 = 0` (`a ∈ (0, 1)`). -/
-noncomputable def borceaOddOmega (a : ℝ) : ℂ :=
-  ⟨-a / ((2 : ℕ) : ℝ), Real.sqrt (((4 : ℕ) : ℝ) - a ^ 2) / ((2 : ℕ) : ℝ)⟩
-
-/-- Complex unit-circle root of `z^2 - (1 - a) z + 1 = 0` (`a ∈ (0, 1)`). -/
-noncomputable def borceaEvenOmega (a : ℝ) : ℂ :=
-  ⟨(1 - a) / ((2 : ℕ) : ℝ), Real.sqrt (((4 : ℕ) : ℝ) - (1 - a) ^ 2) / ((2 : ℕ) : ℝ)⟩
-
 theorem norm_borceaOddOmega {a : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1) :
     ‖borceaOddOmega a‖ = 1 := by
   have h4 : 0 ≤ 4 - a ^ 2 := by nlinarith
@@ -1139,23 +1084,6 @@ theorem norm_borceaEvenOmega {a : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1) :
       Real.mul_self_sqrt h4
     nlinarith
   nlinarith [norm_nonneg (borceaEvenOmega a)]
-
-/-- Explicit root tuple of `P_{n, a}(z)` (`AS10` Theorem 4C) for all `n ≥ 3` and `a ∈ [0, 1]`:
-root `0` equals `a`, all remaining `n - 1` roots lie on `|z| = 1`, and centroid equals `0`. -/
-noncomputable def borceaCapRoots (n : ℕ) (a : ℝ) (k : Fin n) : ℂ :=
-  if n % 2 = 1 then
-    match k.val with
-    | 0 => (a : ℂ)
-    | 1 => borceaOddOmega a
-    | 2 => conj (borceaOddOmega a)
-    | j => if j % 2 = 1 then 1 else -1
-  else
-    match k.val with
-    | 0 => (a : ℂ)
-    | 1 => -1
-    | 2 => borceaEvenOmega a
-    | 3 => conj (borceaEvenOmega a)
-    | j => if j % 2 = 0 then 1 else -1
 
 /-- Explicit monic polynomial `P_{n, a}(z)` whose roots are `borceaCapRoots n a`. -/
 noncomputable def borceaCapPoly (n : ℕ) (a : ℝ) : Polynomial ℂ :=

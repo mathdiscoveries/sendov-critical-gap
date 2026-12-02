@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "packet_sha256": "6d3de0a9c4f579463cefa394fa266edddb5a401c3baa09a2500e4aa04b8313c0",
+  "model": "claude-opus-5-5",
+  "family": "anthropic",
+  "definitions": [
+    {
+      "name": "SendovGap.HasUnitDiskRoots",
+      "english": "Predicate on (p : Polynomial ℂ) (n : ℕ) (a : ℝ): p is monic, p.natDegree = n, 2 ≤ n (as naturals), 0 ≤ a ≤ 1 (real), the complex number a (real a cast to ℂ) is a root of p, and every complex root z of p satisfies ‖z‖ ≤ 1 (closed unit disk). Edge cases: false for every p when n = 0 or n = 1 or a ∉ [0,1]; the endpoints a = 0 and a = 1 are allowed. Since p is monic, natDegree is the genuine degree (no zero-polynomial junk)."
+    },
+    {
+      "name": "SendovGap.IsValidSendovGapConst",
+      "english": "Predicate on (n : ℕ) (c : ℝ): for every complex polynomial p and every real a with HasUnitDiskRoots p n a, SatisfiesSendovGap p a (1 − c·a·(1 − a)) holds, i.e. some root of p′ lies within closed distance 1 − c·a·(1 − a) of a. All arithmetic in ℝ. Edge cases: vacuously true for every c when n < 2 (no p satisfies the hypothesis); at a = 0 or a = 1 the radius is exactly 1 regardless of c; c may be any real (negative c enlarges the radius); the c = 0 instance asks for a critical point in the closed disk of radius 1 about a. The predicate is down-closed in c: if it holds for c it holds for every c′ ≤ c, because a(1 − a) ≥ 0 for a ∈ [0,1]."
+    },
+    {
+      "name": "SendovGap.SatisfiesSendovGap",
+      "english": "Predicate on (p : Polynomial ℂ) (a R : ℝ): there exists ζ ∈ ℂ that is a root of the formal derivative p′ and satisfies ‖ζ − a‖ ≤ R (non-strict, closed disk of radius R about the real point a viewed in ℂ). Edge cases: if p′ is the zero polynomial every ζ is a root, so the predicate holds iff R ≥ 0; if p′ is a nonzero constant it has no root and the predicate is false; for R < 0 it is false."
+    },
+    {
+      "name": "SendovGap.borceaCapRoots",
+      "english": "Function (n : ℕ) → ℝ → Fin n → ℂ giving an n-tuple of complex numbers, split on the parity n % 2 (natural-number remainder). If n is odd: index 0 ↦ a (cast to ℂ), index 1 ↦ borceaOddOmega a, index 2 ↦ the complex conjugate of borceaOddOmega a, and any index j ≥ 3 ↦ 1 if j is odd, −1 if j is even (so indices 3,5,7,… give 1 and 4,6,… give −1). If n is even: index 0 ↦ a, index 1 ↦ −1, index 2 ↦ borceaEvenOmega a, index 3 ↦ its complex conjugate, and any index j ≥ 4 ↦ 1 if j is even, −1 if j is odd. Small cases: n = 0 empty tuple; n = 1 gives (a); n = 2 gives (a, −1); n = 3 gives (a, ω, ω̄); n = 4 gives (a, −1, ω, ω̄); n = 5 gives (a, ω, ω̄, 1, −1). For 0 ≤ a ≤ 1 and n ≥ 3 the entries after index 0 lie on the unit circle and the whole tuple sums to 0 (odd: a + 2·(−a/2) = 0 plus cancelling ±1 pairs; even: a − 1 + 2·(1 − a)/2 = 0 plus cancelling pairs)."
+    },
+    {
+      "name": "SendovGap.borceaEvenOmega",
+      "english": "Function ℝ → ℂ: a ↦ the complex number with real part (1 − a)/2 and imaginary part √(4 − (1 − a)²)/2, where √ is Real.sqrt (returns 0 on negative arguments). For |1 − a| ≤ 2 (in particular 0 ≤ a ≤ 1) it has modulus exactly 1; for |1 − a| > 2 Real.sqrt returns 0 and the point is the real number (1 − a)/2."
+    },
+    {
+      "name": "SendovGap.borceaOddOmega",
+      "english": "Function ℝ → ℂ: a ↦ the complex number with real part −a/2 and imaginary part √(4 − a²)/2 (Real.sqrt, which is 0 on negative arguments). For |a| ≤ 2 (in particular 0 ≤ a ≤ 1) it has modulus exactly 1; for |a| > 2 the imaginary part is junk 0."
+    },
+    {
+      "name": "SendovGap.nearestCritDist",
+      "english": "Function (p : Polynomial ℂ) (a : ℝ) → ℝ: the real infimum sInf of the set {‖ζ − a‖ : ζ ∈ ℂ a root of p′}. Edge cases from ℝ’s conditionally complete lattice: if p′ has no roots (p′ a nonzero constant, e.g. deg p = 1) the set is empty and sInf ∅ = 0 (junk); if p′ = 0 the set is all of [0, ∞) and the value is 0. When p′ is a nonzero non-constant polynomial (e.g. p monic of degree ≥ 2) the set is finite and nonempty and the value is the actual minimum distance from a to a critical point."
+    },
+    {
+      "name": "SendovGap.originA",
+      "english": "Function (n : ℕ) (a : ℝ) → ℝ: ↑(n − 1)·a² + 1, where n − 1 is truncated natural subtraction cast to ℝ. Edge case: n = 0 gives 0·a² + 1 = 1 (not −a² + 1); for n ≥ 1 it equals (n − 1)a² + 1."
+    },
+    {
+      "name": "SendovGap.originB",
+      "english": "Function (n : ℕ) (a R : ℝ) → ℝ: a·(n·R − ↑(n − 1)/R), with n − 1 truncated natural subtraction cast to ℝ and real division by R. Edge cases: n = 0 gives a·(0 − 0/R) = 0; R = 0 gives ↑(n − 1)/0 = 0, so the value is a·n·0 = 0."
+    },
+    {
+      "name": "SendovGap.originQuad",
+      "english": "Function (a R xt t : ℝ) → ℝ: 1 − 2·(a/R)·xt·t + (a/R)²·t² (real division; R = 0 makes a/R = 0 and the value 1). When |xt| ≤ 1 it equals (1 − (a/R)·xt·t)² + (a/R)²t²(1 − xt²) ≥ 0."
+    },
+    {
+      "name": "SendovGap.polarQuad",
+      "english": "Function (a R xt t : ℝ) → ℝ: a² + 2·a·((1 − a²)/R)·xt·t + ((1 − a²)/R)²·t² (real division; R = 0 makes (1 − a²)/R = 0 and the value a²). Writing s = (1 − a²)/R, it is (a + s·xt·t)² + s²t²(1 − xt²), nonnegative when |xt| ≤ 1 and also when xt ≥ 1 with a, s, t ≥ 0."
+    },
+    {
+      "name": "SendovGap.polyRev",
+      "english": "Function (d : ℕ) (p : Polynomial ℂ) → Polynomial ℂ: Σ_{k=0}^{d} conj(p.coeff(d − k))·X^k, the conjugate reversal of p relative to the nominal degree d (coefficient of X^k is the complex conjugate of the coefficient of X^{d−k}). Inside the sum k ≤ d, so the natural subtraction d − k never truncates. Edge cases: if d < p.natDegree, the coefficients of p above X^d are silently dropped (truncation); if d > p.natDegree the result has zero coefficients for low powers (it equals X^{d − natDegree} times the reversal)."
+    },
+    {
+      "name": "SendovGap.quarticScalarPolarJ3",
+      "english": "Function (a R : ℝ) → ℝ: ((a·R + (1 − a²))⁴ − (a·R)⁴) / (4·R³·(1 − a²)), real division. With s = (1 − a²)/R this equals ((a + s)⁴ − a⁴)/(4s) = ∫₀¹ (a + s t)³ dt (the m = 3, xt = 1 case of the polar integral). Edge cases: R = 0 or a² = 1 makes the denominator 0 and the value junk 0."
+    },
+    {
+      "name": "SendovGap.rootCentroid",
+      "english": "Function {n : ℕ} (z : Fin n → ℂ) → ℂ: (1/n computed in ℝ, then cast to ℂ) times Σ_k z_k, the arithmetic mean of the tuple. Edge case: n = 0 gives 1/0 = 0 in ℝ, so the value is 0."
+    },
+    {
+      "name": "SendovGap.rootTwoVarianceSq",
+      "english": "Function {n : ℕ} (z : Fin n → ℂ) → ℝ: (1/n)·Σ_k ‖z_k‖² − ‖rootCentroid z‖², real arithmetic. This equals (1/n)Σ_k ‖z_k − mean‖² ≥ 0 for n ≥ 1 (the squared mean-square deviation, not its square root). Edge case: n = 0 gives 0 − 0 = 0."
+    },
+    {
+      "name": "SendovGap.sc2SingleClusterE1",
+      "english": "Function (n : ℕ) (c ε : ℝ) → ℝ: with local abbreviations a := 1 − ε, R := 1 − c·a·ε, α := R − a, the value is −a − n·α (n cast to ℝ). No division, no natural subtraction."
+    },
+    {
+      "name": "SendovGap.sc2SingleClusterMargin",
+      "english": "Function (n : ℕ) (c ε : ℝ) → ℝ: 1 − Q0² − |Qp0 + E1·Q0|, where Q0 = sc2SingleClusterQ0 n c ε, Qp0 = sc2SingleClusterQp0 n c ε, E1 = sc2SingleClusterE1 n c ε, and |·| is the real absolute value. (This has the shape 1 − |e|² − |…| of a second-order Schur–Cohn-type margin; the Lean term only defines the number.)"
+    },
+    {
+      "name": "SendovGap.sc2SingleClusterQ0",
+      "english": "Function (n : ℕ) (c ε : ℝ) → ℝ: with a := 1 − ε, R := 1 − c·a·ε, α := R − a, the value is (Rⁿ − αⁿ)/a (real division, natural exponent n). Edge case: ε = 1 gives a = 0 and the value junk 0."
+    },
+    {
+      "name": "SendovGap.sc2SingleClusterQp0",
+      "english": "Function (n : ℕ) (c ε : ℝ) → ℝ: with a := 1 − ε, R := 1 − c·a·ε, α := R − a, the value is (sc2SingleClusterQ0 n c ε − n·α^(n − 1))/a, where n − 1 is truncated natural subtraction in the exponent (n = 0 gives α⁰ = 1, multiplied by n = 0, so the term vanishes anyway) and real division by a (a = 0 ⇒ junk 0)."
+    },
+    {
+      "name": "SendovGap.sendovGapConst",
+      "english": "Function (n : ℕ) → EReal (extended reals with ±∞): the EReal infimum of {((1 − sendovRadius n a)/(a·(1 − a)) : ℝ) cast to EReal : a ∈ ℝ, 0 < a < 1}. The set is always nonempty (e.g. a = 1/2) and the denominator is never zero on the open interval. Because EReal is a complete lattice, the value is a genuine infimum but may be ⊥ (−∞) if the ratios are unbounded below; it cannot be ⊤ since the set is nonempty and real-valued. Junk inherited from sendovRadius: for n < 2 sendovRadius n a = 0, so the ratio is 1/(a(1 − a)) and the constant is 4."
+    },
+    {
+      "name": "SendovGap.sendovRadius",
+      "english": "Function (n : ℕ) (a : ℝ) → ℝ: the real supremum sSup of {nearestCritDist p a : p ∈ Polynomial ℂ with HasUnitDiskRoots p n a}. Edge cases: if n < 2 or a ∉ [0,1] the set is empty and sSup ∅ = 0 (junk); if the set were unbounded above the value would also be junk 0 (for n ≥ 2, a ∈ [0,1] the set is nonempty, e.g. (X − a)ⁿ, and bounded by 1 + a since critical points lie in the closed disk by the Gauss–Lucas-type theorem in this packet)."
+    },
+    {
+      "name": "SendovGap.singleClusterPoly",
+      "english": "Function (n : ℕ) (a R : ℝ) → Polynomial ℂ: (X + C(R − a))ⁿ − C(Rⁿ) with R − a and Rⁿ computed in ℝ and cast to ℂ. Its roots are a − R + R·ω for ω ranging over the n-th roots of unity (ω = 1 gives the root a), and its derivative n·(X + (R − a))^{n−1} has the single critical point a − R, at distance |R| from a. It is monic of natDegree n for n ≥ 1; for n = 0 it is the zero polynomial (1 − 1)."
+    },
+    {
+      "name": "SendovGap.twoChannelBdryThreshold",
+      "english": "Function (n : ℕ) → ℝ: (n − 2)·(9n² − 28n + 27) / (6·n·(n³ − 4n² + 6n − 5)), all in ℝ (real subtraction, no truncation). Edge cases: n = 0 gives division by 0 ⇒ 0; for n = 1, 2 the cubic n³ − 4n² + 6n − 5 equals −2 and −1 (value 7/12 at n = 1, 0 at n = 2); it is positive for n ≥ 3. Values: n = 3 ↦ 1/3, n = 4 ↦ 59/228, n = 5 ↦ 28/125."
+    },
+    {
+      "name": "SendovGap.xiOrig",
+      "english": "Function (n : ℕ) (c : ℝ) → ℝ: (2n − 3 − n²·c)·(n − 1)·(n − 3) / (n·(3n − 5)), real arithmetic (real subtraction, so n − 1 and n − 3 can be negative). Edge cases: n = 0 gives division by 0 ⇒ 0; 3n − 5 is never 0 for natural n; the value is 0 at n = 1 and n = 3 for every c."
+    },
+    {
+      "name": "SendovGap.xiPol",
+      "english": "Function (n : ℕ) (c : ℝ) → ℝ: c + (n − 5)/6 in ℝ (real subtraction, no truncation)."
+    },
+    {
+      "name": "SendovGap.xtGL",
+      "english": "Function (a R : ℝ) → ℝ: (R² + a² − 1)/(2·a·R), real division. Edge case: a = 0 or R = 0 gives junk 0."
+    }
+  ],
+  "renderings": [
+    {
+      "lean_theorem": "SendovGap.borcea_two_variance_cannot_exceed_inv_n",
+      "english": "For every natural n ≥ 3 and every real c with 1/n < c (strict), there exists a real a in the open interval (0,1) such that 1 − c·a·(1 − a) < √(rootTwoVarianceSq (borceaCapRoots n a)) (strict; Real.sqrt of a nonnegative quantity). Literal content: for that explicit cap tuple, the square root of the mean-square deviation exceeds the gap radius for some a. The statement only compares numbers; it does not assert that the tuple is the root tuple of a polynomial satisfying HasUnitDiskRoots or anything about critical points. By the centroid-zero structure, rootTwoVarianceSq of the tuple is (a² + n − 1)/n for 0 < a < 1."
+    },
+    {
+      "lean_theorem": "SendovGap.borcea_two_variance_implies_inv_n",
+      "english": "For every natural n ≥ 2: IF (hypothesis, an explicit higher-order assumption) for every complex polynomial p and real a with HasUnitDiskRoots p n a and every tuple z : Fin n → ℂ with p = ∏_k (X − z_k), there exists a root ζ of p′ with ‖ζ − a‖² ≤ rootTwoVarianceSq z, THEN IsValidSendovGapConst n (1/n) holds (1/n in ℝ). This is a conditional implication; the theorem does not prove the hypothesis, and if the hypothesis is false the theorem gives nothing about c = 1/n."
+    },
+    {
+      "lean_theorem": "SendovGap.center_window_inv_n",
+      "english": "For every natural n ≥ 2, every complex polynomial p and real a with HasUnitDiskRoots p n a and a ≤ 1/n (real), SatisfiesSendovGap p a (1 − (1/2)·a·(1 − a)): some root ζ of p′ has ‖ζ − a‖ ≤ 1 − a(1 − a)/2. (a ≥ 0 comes from HasUnitDiskRoots.) A local gap constant 1/2 on the window 0 ≤ a ≤ 1/n."
+    },
+    {
+      "lean_theorem": "SendovGap.center_window_log",
+      "english": "For all naturals n, k with 6 ≤ n, 1 ≤ k and 2·3^k ≤ n (natural arithmetic), every complex polynomial p and real a with HasUnitDiskRoots p n a and a ≤ k/(2n) (k and n cast to ℝ, real division): SatisfiesSendovGap p a (1 − (1/2)·a·(1 − a)). The window bound k/(2n) exceeds the 1/n window of center_window_inv_n only when k ≥ 3, i.e. n ≥ 54."
+    },
+    {
+      "lean_theorem": "SendovGap.center_window_nat_log",
+      "english": "For every natural n ≥ 6, every p and real a with HasUnitDiskRoots p n a and a ≤ ↑(Nat.log 3 (n / 2)) / (2n), where n / 2 is natural floor division and Nat.log 3 m is ⌊log₃ m⌋ (with Nat.log 3 m = 0 for m < 3): SatisfiesSendovGap p a (1 − (1/2)·a·(1 − a)). For 6 ≤ n ≤ 17, Nat.log 3 (n/2) = 1 so the window is a ≤ 1/(2n) (smaller than the 1/n window of center_window_inv_n); for 18 ≤ n ≤ 53 it equals 1/n; it is larger only for n ≥ 54. Since 2·3^{Nat.log 3 (n/2)} ≤ n this is the k = Nat.log 3 (n/2) instance of center_window_log."
+    },
+    {
+      "lean_theorem": "SendovGap.cohn_SC2_general",
+      "english": "For every natural m and every tuple z : Fin m → ℂ with ‖z_j‖ ≤ 1 for all j (closed disk): ‖Σ_j ∏_{k ≠ j} z_k − conj(Σ_j z_j)·∏_j z_j‖ ≤ 1 − ‖∏_j z_j‖². In elementary symmetric terms: ‖e_{m−1} − conj(e_1)·e_m‖ ≤ 1 − |e_m|². Edge case m = 0: the left side is ‖0 − 0·1‖ = 0 and the right is 1 − 1 = 0, so it holds with equality."
+    },
+    {
+      "lean_theorem": "SendovGap.cubic_sendov_gap_exact",
+      "english": "The real supremum sSup {c ∈ ℝ : IsValidSendovGapConst 3 c} equals 1/3. Because ℝ’s sSup returns junk 0 on empty or unbounded-above sets and 1/3 ≠ 0, the equality genuinely says the set is nonempty, bounded above, and has least upper bound 1/3 (together with cubic_sendov_gap_one_third the supremum is attained)."
+    },
+    {
+      "lean_theorem": "SendovGap.cubic_sendov_gap_le_one_third",
+      "english": "For every real c, if IsValidSendovGapConst 3 c then c ≤ 1/3 (non-strict). Equivalently, every c > 1/3 fails for some cubic."
+    },
+    {
+      "lean_theorem": "SendovGap.cubic_sendov_gap_one_third",
+      "english": "IsValidSendovGapConst 3 (1/3): for every monic cubic p ∈ ℂ[X] with all roots in the closed unit disk and a root at a real a ∈ [0,1], some root of p′ lies within closed distance 1 − a(1 − a)/3 of a."
+    },
+    {
+      "lean_theorem": "SendovGap.gauss_lucas_unit_disk",
+      "english": "For every complex polynomial p, natural n, real a with HasUnitDiskRoots p n a, and every complex w that is a root of p′: ‖w‖ ≤ 1 (closed unit disk). The parameters n and a only enter through the hypothesis."
+    },
+    {
+      "lean_theorem": "SendovGap.isValidSendovGapConst_iff_le_sendovGapConst",
+      "english": "For every natural n ≥ 2, three conjuncts hold. (i) For every real c: IsValidSendovGapConst n c ↔ (c cast to EReal) ≤ sendovGapConst n. (ii) For every real U: if every valid c satisfies c ≤ U, then sendovGapConst n ≤ U in EReal. (iii) If the set {c ∈ ℝ : IsValidSendovGapConst n c} is nonempty, then (its real sSup, cast to EReal) = sendovGapConst n. Observations: (i) makes the valid set a down-closed ray; (iii) uses ℝ’s sSup, which would be junk 0 on an unbounded set, but since (i) would then force sendovGapConst n = ⊤ while (iii) equates it with a real, the theorem as stated implies that a nonempty valid set is bounded above and sendovGapConst n is then a finite real equal to the maximum valid constant (the valid set is closed because (i) uses ≤). If the valid set is empty, sendovGapConst n may be ⊥ and only (i), (ii) apply."
+    },
+    {
+      "lean_theorem": "SendovGap.miller_nonconj_qi_n12",
+      "english": "There exists a complex polynomial p such that: HasUnitDiskRoots p 12 (789/800) (monic, degree 12, root at the real a = 789/800 = 0.98625, all roots in the CLOSED unit disk ‖z‖ ≤ 1); some coefficient of p has nonzero imaginary part (p does not have all-real coefficients); every root ζ of p′ satisfies 198969/200000 ≤ ‖ζ − 789/800‖ (non-strict lower bound on the distance from a to every critical point); and every real c with IsValidSendovGapConst 12 c satisfies c ≤ 16496/43395 (≈ 0.380136). The last bound is exactly (1 − 198969/200000)/(a(1 − a)) at a = 789/800, so it follows from the witness; it is weaker than miller_upper_n12 (≈ 0.329956)."
+    },
+    {
+      "lean_theorem": "SendovGap.miller_upper_n11",
+      "english": "For every real c, IsValidSendovGapConst 11 c implies c ≤ 1056975/3253639 (≈ 0.324859)."
+    },
+    {
+      "lean_theorem": "SendovGap.miller_upper_n12",
+      "english": "For every real c, IsValidSendovGapConst 12 c implies c ≤ 690425/2092479 (≈ 0.329956)."
+    },
+    {
+      "lean_theorem": "SendovGap.miller_upper_n15",
+      "english": "For every real c, IsValidSendovGapConst 15 c implies c ≤ 7150/22899 (≈ 0.312241)."
+    },
+    {
+      "lean_theorem": "SendovGap.miller_upper_n20",
+      "english": "For every real c, IsValidSendovGapConst 20 c implies c ≤ 835000/2749359 (≈ 0.303707)."
+    },
+    {
+      "lean_theorem": "SendovGap.miller_upper_n25",
+      "english": "For every real c, IsValidSendovGapConst 25 c implies c ≤ 27086/92391 (≈ 0.293167, strictly below 3/10)."
+    },
+    {
+      "lean_theorem": "SendovGap.miller_upper_n30",
+      "english": "For every real c, IsValidSendovGapConst 30 c implies c ≤ 7600/26477 (≈ 0.287042, strictly below 3/10)."
+    },
+    {
+      "lean_theorem": "SendovGap.miller_upper_n4",
+      "english": "For every real c, IsValidSendovGapConst 4 c implies c ≤ 3077500/8630697 (≈ 0.356576)."
+    },
+    {
+      "lean_theorem": "SendovGap.miller_upper_n5",
+      "english": "For every real c, IsValidSendovGapConst 5 c implies c ≤ 318000/999799 (≈ 0.318064, strictly below 1/3)."
+    },
+    {
+      "lean_theorem": "SendovGap.miller_upper_n6",
+      "english": "For every real c, IsValidSendovGapConst 6 c implies c ≤ 96250/262461 (≈ 0.366721; above 1/3, and larger than the n = 5 and n = 8 bounds, so the listed bounds are not monotone in n)."
+    },
+    {
+      "lean_theorem": "SendovGap.miller_upper_n8",
+      "english": "For every real c, IsValidSendovGapConst 8 c implies c ≤ 213125/621072 (≈ 0.343157)."
+    },
+    {
+      "lean_theorem": "SendovGap.origin_channel_exact",
+      "english": "For every complex polynomial p, natural m, reals a, R, and tuples z, w : Fin m → ℂ, assume m ≥ 2, 0 < a < R ≤ 1, p = (X − a)·∏_k (X − z_k) (so p is monic of degree m + 1 with root a), p′ = (m + 1)·∏_j (X − w_j) (the w_j list the critical points with multiplicity), ‖z_k‖ ≤ 1 for all k (closed disk), and R ≤ ‖w_j − a‖ for all j (every critical point at distance ≥ R). Define in ℂ: qt_j = R/(a − w_j) (nonzero denominator by the hypotheses), mu = (1/m, real then cast)·Σ_j qt_j, xt = Re(mu), Jt = (∏_j qt_j)·(∏_k z_k), WR = originA(m + 1, a) − originB(m + 1, a, R)·mu (so originA(m+1,a) = m a² + 1 and originB(m+1,a,R) = a((m + 1)R − m/R), no truncation). Conclusion (real inequality): (m + 1)·R^m ≤ ‖Jt‖·‖WR‖ + a(m + 1)/m·(1 − ‖Jt‖²) + (m + 1)·m·R^m·(a/R)²·∫₀¹ t·originQuad(a, R, xt, t)^((m − 1)/2) dt, where the exponent is ↑(m − 1)/2 with m − 1 natural subtraction (no truncation as m ≥ 2) cast to ℝ, i.e. a real power (rpow), and the integral is the interval integral over [0,1]. The base originQuad is ≥ 0 because |xt| ≤ 1 follows from |qt_j| ≤ 1."
+    },
+    {
+      "lean_theorem": "SendovGap.origin_channel_tangent_elim",
+      "english": "For all reals A, B, xt, yt, P, cJ with xt² + yt² ≤ 1, 0 ≤ P ≤ 1, 0 ≤ A, 0 ≤ B, 0 < A − B, 0 ≤ cJ and 2·cJ ≤ A − B: P·√((A − B·xt)² + (B·yt)²) + cJ·(1 − P²) ≤ A − B + A·B·(1 − xt)/(A − B). Purely real-algebraic; the square root has a nonnegative argument and A − B ≠ 0, so no junk."
+    },
+    {
+      "lean_theorem": "SendovGap.polar_channel_P_R",
+      "english": "For every complex polynomial p, natural m, reals a, R, and tuples z, w : Fin m → ℂ, assume m ≥ 1, 0 < a < 1, 0 < R, p = (X − a)·∏_k (X − z_k), p′ = (m + 1)·∏_j (X − w_j), ‖z_k‖ ≤ 1 for all k, and R ≤ ‖w_j − a‖ for all j. Define qt_j = R/(a − w_j) ∈ ℂ and xt = (1/m)·Σ_j Re(qt_j) (real). Conclusion: 1 ≤ ∫₀¹ polarQuad(a, R, xt, t)^(m/2) dt, with m/2 a real exponent (rpow) and the interval integral over [0,1]. No upper bound R ≤ 1 or relation a < R is assumed (for large R the distance hypothesis can be unsatisfiable, making the instance vacuous)."
+    },
+    {
+      "lean_theorem": "SendovGap.polar_strictly_implies_gt_xtGL",
+      "english": "For every natural m and reals a, R, xt with m ≥ 1, 0 < a < 1, 0 < R, −1 ≤ xtGL(a, R), −1 ≤ xt, and 1 ≤ ∫₀¹ polarQuad(a, R, xt, t)^(m/2) dt (real exponent m/2): xtGL(a, R) < xt (strict), where xtGL(a,R) = (R² + a² − 1)/(2aR). No upper bound on xt is assumed."
+    },
+    {
+      "lean_theorem": "SendovGap.quarter_window_third_inv_n",
+      "english": "For every natural n ≥ 3 and every real a with 0 ≤ a ≤ 1/(2n): sendovRadius n a ≤ 1 − 1/(3n) AND sendovRadius n a < 1 − 1/(4n). The second conjunct is implied by the first since 1/(3n) > 1/(4n). This includes a = 0. sendovRadius is a real sSup, but for n ≥ 3 and a ∈ [0,1] its set is nonempty and bounded (critical points in the closed disk), so the value is the genuine supremum of the nearest-critical-point distance over all admissible p; since the set is bounded and nonempty, the bound says every admissible p has a critical point within closed distance 1 − 1/(3n) of a."
+    },
+    {
+      "lean_theorem": "SendovGap.quartic_golden_identity",
+      "english": "For every complex polynomial p, reals a, R, and triples z, w : Fin 3 → ℂ with 0 < R, p = (X − a)·∏_{k<3} (X − z_k), p′ = 4·∏_{j<3} (X − w_j), ‖z_k‖ ≤ 1 for all k (closed disk), and R ≤ ‖w_j − a‖ for all j: define q_j = R/(a − w_j), μ₁ = (q₀ + q₁ + q₂)/3, μ₂ = (q₀q₁ + q₁q₂ + q₂q₀)/3, Π = q₀q₁q₂, Jt = 4R³ − 6aR²μ₁ + 4a²Rμ₂ − a³Π, E2P = 6R²μ₁ − 8aRμ₂ + 3a²Π, CE1_bar = 3a·conj(Π) − 4R·conj(μ₂) (all in ℂ). Conclusion: ‖conj(Π)·E2P + CE1_bar·Jt‖ ≤ ‖Π‖² − ‖Jt‖². Despite the word “identity” in the name, the statement is an inequality. No sign or range condition on a is assumed (a is any real; the root a need not lie in the disk)."
+    },
+    {
+      "lean_theorem": "SendovGap.quartic_polar_secant_majorant",
+      "english": "For all reals a, R, xt with 0 < a < 1, 0 < R, −1 ≤ xt ≤ 1 and 1 ≤ ∫₀¹ polarQuad(a, R, xt, t)^(3/2) dt (exponent 3/2 is a real number, rpow): 12·R³·(1 − a³) ≤ 18·a²·R²·(1 − a²)·xt + 12·a·R·(1 − a²)²·(xt + (2/3)·(1 − xt)²) + 3·(1 − a²)³. Note the left factor is (1 − a³), not (1 − a²). Consistency check by this reader: at xt = 1 the conclusion is algebraically equivalent to quarticScalarPolarJ3(a, R) ≥ 1, i.e. ∫₀¹(a + st)³dt ≥ 1 with s = (1 − a²)/R, which is exactly the hypothesis at xt = 1."
+    },
+    {
+      "lean_theorem": "SendovGap.quartic_scalar_polar_sharp_one_sixth",
+      "english": "For every real c with 1/6 < c (strict), there exists a real a₀ < 1 such that for every a in the open interval (a₀, 1): 1 < quarticScalarPolarJ3(a, 1 − c·a·(1 − a)) (strict). That is, near a = 1 the scalar polar integral with R = 1 − c a(1 − a) exceeds 1. No upper bound on c is assumed; a₀ may be any real below 1 (including negative), and only a close to 1 matters."
+    },
+    {
+      "lean_theorem": "SendovGap.quartic_sendov_gap_31_100",
+      "english": "IsValidSendovGapConst 4 (31/100): every monic quartic over ℂ with all roots in the closed unit disk and a root at real a ∈ [0,1] has a critical point within closed distance 1 − (31/100)·a·(1 − a) of a."
+    },
+    {
+      "lean_theorem": "SendovGap.quartic_sendov_gap_one_sixth",
+      "english": "IsValidSendovGapConst 4 (1/6). (Implied by quartic_sendov_gap_31_100 since the predicate is monotone in c and 1/6 < 31/100.)"
+    },
+    {
+      "lean_theorem": "SendovGap.quartic_two_channel_defeat_witness",
+      "english": "A purely rational-arithmetic statement (all divisions are in ℚ; no polynomials, no reals): 1/4 < 59/228, 59/228 < 3/10, 3/10 < 31/100, and for every c in the two-element LIST [3/10, 31/100] of rationals (list membership, so only c = 3/10 and c = 31/100 are checked, NOT the interval between them), with a = 99999/100000, xt = 999999/1000000, R = 1 − c·a·(1 − a), s1 = (1 − a²)/R, pol_lb = ((a + s1·xt)⁴ − a⁴)/(4·s1·xt), A = 3a² + 1, B = a·(4R − 3/R), w_sq = A² − 2·A·B·xt + B², at_ = a/R, orig_int = 12·R·a²·(1/2 − (2/3)·at_·xt + (1/4)·at_²), rem = 4R³ − orig_int: 1 < pol_lb and (rem ≤ 0 or rem² < w_sq). Independent exact-rational evaluation by this reader: both list points satisfy 1 < pol_lb (pol_lb − 1 ≈ 1.0e−11 and 1.3e−11) and rem² < w_sq (rem ≈ 3.0, w_sq ≈ 9.0); rem > 0 at both."
+    },
+    {
+      "lean_theorem": "SendovGap.quartic_two_sided_sandwich",
+      "english": "IsValidSendovGapConst 4 (31/100) AND for every real c, IsValidSendovGapConst 4 c implies c ≤ 3077500/8630697 (≈ 0.356576). Conjunction of quartic_sendov_gap_31_100 and miller_upper_n4."
+    },
+    {
+      "lean_theorem": "SendovGap.refute_miller_2004_three_tenths",
+      "english": "It is NOT the case that for every natural n ≥ 2, IsValidSendovGapConst n (3/10). Equivalently there exists n ≥ 2 for which 3/10 is not a valid gap constant (e.g. n = 25 or n = 30 by the corresponding upper bounds, both below 3/10)."
+    },
+    {
+      "lean_theorem": "SendovGap.refute_universal_one_third",
+      "english": "It is NOT the case that for every natural n ≥ 3, IsValidSendovGapConst n (1/3). Equivalently some n ≥ 3 has 1/3 invalid (e.g. n = 5, whose upper bound 318000/999799 < 1/3)."
+    },
+    {
+      "lean_theorem": "SendovGap.satisfiesSendovGap_one",
+      "english": "For every complex polynomial p and natural n with HasUnitDiskRoots p n 1 (root at a = 1): SatisfiesSendovGap p 1 1, i.e. some critical point lies within closed distance 1 of 1."
+    },
+    {
+      "lean_theorem": "SendovGap.satisfiesSendovGap_zero",
+      "english": "For every complex polynomial p and natural n with HasUnitDiskRoots p n 0 (root at a = 0): SatisfiesSendovGap p 0 1, i.e. some critical point lies in the closed unit disk about 0 (immediate from the Gauss–Lucas-type statement, given p′ has a root since n ≥ 2)."
+    },
+    {
+      "lean_theorem": "SendovGap.sc2SingleClusterMargin_tendsto_slope",
+      "english": "For every natural n ≥ 4 and real c < 1/2: the function ε ↦ sc2SingleClusterMargin(n, c, ε)/ε tends to (3c − 1)·n as ε → 0 through positive values (filter nhdsWithin 0 (Ioi 0), i.e. the right-sided limit at 0, with target nhds of the real number (3c − 1)n). The function’s value at ε = 0 is irrelevant (punctured right neighbourhood). The limit is negative for c < 1/3 and positive for 1/3 < c < 1/2."
+    },
+    {
+      "lean_theorem": "SendovGap.sc2_single_cluster_eliminates_below_one_third",
+      "english": "For every natural n ≥ 4 and real c < 1/3, there exists ε₀ > 0 such that for every ε in the open interval (0, ε₀): NOT HasUnitDiskRoots (singleClusterPoly n (1 − ε) (1 − c·(1 − ε)·ε)) n (1 − ε). Because singleClusterPoly n a R is monic of degree n with a root at a and n ≥ 2 and a = 1 − ε ∈ [0,1] for small ε, the only conjunct that can fail is the closed-disk condition: some root a − R + Rω has modulus > 1. Thus this single-cluster polynomial (whose unique critical point a − R is at distance exactly R = 1 − c·a·(1 − a) from a) is not an admissible configuration for c < 1/3 and small ε."
+    },
+    {
+      "lean_theorem": "SendovGap.schurCohn_step_open_disk",
+      "english": "For every natural d and complex polynomials p, q with 1 ≤ d, p.natDegree ≤ d, ‖p.coeff 0‖ < ‖p.coeff d‖ (strict; forces p.coeff d ≠ 0, hence natDegree p = d exactly, so polyRev d p does not truncate), and X·q = C(conj(p.coeff d))·p − C(p.coeff 0)·polyRev d p: if every complex root z of q (eval z q = 0) has ‖z‖ < 1 (OPEN disk), then every complex root of p has ‖z‖ < 1 (OPEN disk). Edge cases: if q = 0 the hypothesis on q fails (every z is a root), so the theorem is not vacuous-true there; if q is a nonzero constant the hypothesis on q is vacuous and the conclusion is asserted unconditionally (consistent with d = 1)."
+    },
+    {
+      "lean_theorem": "SendovGap.twoChannelBdryThreshold_lt_three_over_two_n",
+      "english": "For every natural n ≥ 3: twoChannelBdryThreshold n < 3/(2n) (strict, real). E.g. n = 3: 1/3 < 1/2; n = 4: 59/228 < 3/8."
+    },
+    {
+      "lean_theorem": "SendovGap.two_channel_boundary_feasible",
+      "english": "For every natural n ≥ 4 and real c with twoChannelBdryThreshold n < c ≤ 1, set ξ = (max(0, xiOrig n c) + xiPol n c)/2. Then there exists ε₀ > 0 such that for every ε ∈ (0, ε₀), with a = 1 − ε, R = 1 − c·a·ε, xt = 1 − ξ·ε and m = n − 1 (natural subtraction, no truncation since n ≥ 4): both (1) 1 ≤ ∫₀¹ polarQuad(a, R, xt, t)^(m/2) dt and (2) n·R^m ≤ √((originA(n, a) − originB(n, a, R)·xt)² + originB(n, a, R)²·(1 − xt²)) + n·m·R^m·(a/R)²·∫₀¹ t·originQuad(a, R, xt, t)^(↑(m − 1)/2) dt, where m − 1 = n − 2 is natural subtraction cast to ℝ and the powers are rpow. Literal content: the real parameters (a, R, xt) satisfy both channel inequalities simultaneously; no polynomial is constructed, so this is a feasibility statement about the inequalities, not the existence of an extremal polynomial. Note R = 1 − c·a·ε = 1 − c·a·(1 − a)."
+    },
+    {
+      "lean_theorem": "SendovGap.unconditional_separation_c30_lt_3_10_lt_31_100_le_c4",
+      "english": "Conjunction: (∀ real c, IsValidSendovGapConst 30 c → c ≤ 7600/26477) ∧ (∀ real c, IsValidSendovGapConst 25 c → c ≤ 27086/92391) ∧ 7600/26477 < 27086/92391 ∧ 27086/92391 < 3/10 ∧ 3/10 < 31/100 ∧ IsValidSendovGapConst 4 (31/100). All constants real. Hence every valid constant at n = 25 and n = 30 is < 3/10 < 31/100, which is valid at n = 4."
+    },
+    {
+      "lean_theorem": "SendovGap.xiOrig_lt_xiPol_iff",
+      "english": "For every natural n ≥ 3 and every real c: xiOrig n c < xiPol n c ↔ twoChannelBdryThreshold n < c (both strict)."
+    }
+  ]
+}

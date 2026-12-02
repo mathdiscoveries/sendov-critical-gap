@@ -11,5 +11,5 @@ public import SendovGap
 # Palomar Solution: Sendov Critical Gap
 
 Re-exports the proved theorems of `SendovGap` matching `Challenge.lean`.
-AI systems generated and checked this formalization. No human mathematician has yet refereed the proof.
+Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 -/

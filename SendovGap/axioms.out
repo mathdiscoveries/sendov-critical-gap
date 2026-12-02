@@ -1368,3 +1368,61 @@ SendovGap.sum_alt_pm_one : ∀ (r : ℕ), (∑ i ∈ Finset.range (2 * r), if i 
       1 / ↑n < c →
         ∃ a ∈ Set.Ioo 0 1, 1 - c * a * (1 - a) < √(SendovGap.rootTwoVarianceSq (SendovGap.borceaCapRoots n a))
 'SendovGap.borcea_two_variance_cannot_exceed_inv_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.nearestCritDist : Polynomial ℂ → ℝ → ℝ
+'SendovGap.nearestCritDist' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.sendovRadius : ℕ → ℝ → ℝ
+'SendovGap.sendovRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.sendovGapConst : ℕ → EReal
+'SendovGap.sendovGapConst' depends on axioms: [propext, Classical.choice, Quot.sound]
+SendovGap.quarticScalarPolarJ3 : ℝ → ℝ → ℝ
+'SendovGap.quarticScalarPolarJ3' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.nearestCritDist_le_iff : ∀ {p : Polynomial ℂ} {n : ℕ} {a R : ℝ},
+  SendovGap.HasUnitDiskRoots p n a → (SendovGap.nearestCritDist p a ≤ R ↔ SendovGap.SatisfiesSendovGap p a R)
+'SendovGap.nearestCritDist_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.exists_hasUnitDiskRoots : ∀ {n : ℕ}, 2 ≤ n → ∀ {a : ℝ}, 0 ≤ a → a ≤ 1 → ∃ p, SendovGap.HasUnitDiskRoots p n a
+'SendovGap.exists_hasUnitDiskRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.sendovRadius_le_iff : ∀ {n : ℕ},
+  2 ≤ n →
+    ∀ {a R : ℝ},
+      0 ≤ a →
+        a ≤ 1 →
+          (SendovGap.sendovRadius n a ≤ R ↔
+            ∀ (p : Polynomial ℂ), SendovGap.HasUnitDiskRoots p n a → SendovGap.SatisfiesSendovGap p a R)
+'SendovGap.sendovRadius_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.isValidSendovGapConst_iff_le_sendovGapConst : ∀ {n : ℕ},
+  2 ≤ n →
+    (∀ (c : ℝ), SendovGap.IsValidSendovGapConst n c ↔ ↑c ≤ SendovGap.sendovGapConst n) ∧
+      (∀ (U : ℝ), (∀ (c : ℝ), SendovGap.IsValidSendovGapConst n c → c ≤ U) → SendovGap.sendovGapConst n ≤ ↑U) ∧
+        ({c | SendovGap.IsValidSendovGapConst n c}.Nonempty →
+          ↑(sSup {c | SendovGap.IsValidSendovGapConst n c}) = SendovGap.sendovGapConst n)
+'SendovGap.isValidSendovGapConst_iff_le_sendovGapConst' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.quartic_scalar_polar_sharp_one_sixth : ∀ {c : ℝ},
+  1 / 6 < c → ∃ a₀ < 1, ∀ a ∈ Set.Ioo a₀ 1, 1 < SendovGap.quarticScalarPolarJ3 a (1 - c * a * (1 - a))
+'SendovGap.quartic_scalar_polar_sharp_one_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.quarter_window_third_inv_n : ∀ {n : ℕ},
+  3 ≤ n →
+    ∀ {a : ℝ},
+      0 ≤ a →
+        a ≤ 1 / (2 * ↑n) → SendovGap.sendovRadius n a ≤ 1 - 1 / (3 * ↑n) ∧ SendovGap.sendovRadius n a < 1 - 1 / (4 * ↑n)
+'SendovGap.quarter_window_third_inv_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.two_channel_boundary_feasible : ∀ {n : ℕ},
+  4 ≤ n →
+    ∀ {c : ℝ},
+      SendovGap.twoChannelBdryThreshold n < c →
+        c ≤ 1 →
+          have ξ := (max 0 (SendovGap.xiOrig n c) + SendovGap.xiPol n c) / 2;
+          ∃ ε₀ > 0,
+            ∀ ε ∈ Set.Ioo 0 ε₀,
+              have a := 1 - ε;
+              have R := 1 - c * a * ε;
+              have xt := 1 - ξ * ε;
+              have m := n - 1;
+              1 ≤ ∫ (t : ℝ) in 0..1, SendovGap.polarQuad a R xt t ^ (↑m / 2) ∧
+                ↑n * R ^ m ≤
+                  √((SendovGap.originA n a - SendovGap.originB n a R * xt) ^ 2 +
+                        SendovGap.originB n a R ^ 2 * (1 - xt ^ 2)) +
+                    ↑n * ↑m * R ^ m * (a / R) ^ 2 *
+                      ∫ (t : ℝ) in 0..1, t * SendovGap.originQuad a R xt t ^ (↑(m - 1) / 2)
+'SendovGap.two_channel_boundary_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SendovGap.isValidSendovGapConst_neg_two_mul : ∀ {n : ℕ}, 2 ≤ n → SendovGap.IsValidSendovGapConst n (-(2 * ↑n))
+'SendovGap.isValidSendovGapConst_neg_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]

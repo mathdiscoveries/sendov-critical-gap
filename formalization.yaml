@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Quantitative Sendov Critical-Gap Bounds: Complex Quartic Lower Bound 31/100, Certified Refutation of the 3/10 Conjecture, and All-Degree Structural Barriers"
-  description: "For n>= 2, let c_n be the largest c such that every complex polynomial of degree n with all zeros in the closed unit disk and a zero a in [0,1] has a critical point within 1-c a(1-a) of a. We prove c_3=1/3 and c_4>= 31/100, so with Miller's boundary expansion c_4 in [31/100,1/3]; the lower bound combines an exact form of Cohn's second inequality with 384 Bernstein certificates. Exact polynomials with Gaussian-rational critical points give c_30<= 7600/26477<3/10, refuting the universal constant 3/10 conjectured in Miller's 2004 preprint. For n>= 3, the two-channel boundary threshold is below 3/(2n) and Borcea's variance bound gives at most 1/n; for n>= 4 and c<1/3, Cohn's inequality excludes the single-cluster configuration near a=1; for n>= 6, a critical point lies within 1-1/2 a(1-a) of a whenever a<= k/(2n) with an integer k>= 1 and 3^k<= n/2. Lean 4 checks 13 of 13 main results and 8 of 8 abstract claims (31 comparator theorems). No human mathematician has yet refereed the proof. See companion page: https://mathdiscoveries.org/results/sendov-critical-gap."
+  description: "For n>= 2, let c_n be the largest c such that every complex polynomial of degree n with all zeros in the closed unit disk and a zero a in [0,1] has a critical point within 1-c a(1-a) of a. We prove c_3=1/3 and c_4>= 31/100, so with Miller's boundary expansion c_4 in [31/100,1/3]; the lower bound combines an exact form of Cohn's second inequality with 384 Bernstein certificates. Exact polynomials with Gaussian-rational critical points give c_30<= 7600/26477<3/10, refuting the universal constant 3/10 conjectured in Miller's 2004 preprint. For n>= 3, the two-channel boundary threshold is below 3/(2n) and Borcea's variance bound gives at most 1/n; for n>= 4 and c<1/3, Cohn's inequality excludes the single-cluster configuration near a=1; for n>= 6, a critical point lies within 1-1/2 a(1-a) of a whenever a<= k/(2n) with an integer k>= 1 and 3^k<= n/2. Lean 4 checks 13 of 13 main results and 8 of 8 abstract claims (45 comparator theorems). No human mathematician has yet refereed the proof. See companion page: https://mathdiscoveries.org/results/sendov-critical-gap"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -23,7 +23,7 @@ sources:
     location: "https://mathdiscoveries.org/results/sendov-critical-gap"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. It states and proves in writing the 31 compared statements of this package, covering all 13 of 13 main results and all 8 of 8 abstract claims (among 16 supporting statements, 1 — C27, sc2_single_cluster_eliminates_below_one_third — is named in this comparator, while the other 15 consist of 10 companion-library Lean proofs outside the comparator, 4 written proofs, and 1 companion Python certificate). AI systems generated and checked this formalization. No human mathematician has yet refereed the proof."
+    note: "The companion paper. It states and proves in writing the 45 compared statements of this package, covering all 13 of 13 main results, all 8 of 8 abstract claims, and 15 of 16 supporting statements (28 of 29 total claims; only the external multi-degree Bernstein companion table C24 remains outside Lean, and C28 takes Borcea's 2-variance inequality as an explicit parameter with zero custom axioms). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "On a problem of Ilyeff"
     authors:
       - "Z. Rubinstein"
@@ -41,7 +41,7 @@ sources:
     type: paper
     location: "https://doi.org/10.1090/S0002-9939-1969-0239062-6"
     relationship: independently-proves
-    note: "Proc. Amer. Math. Soc. 21(2) (1969), 273-274 (Theorem, pp. 273-274, read in full from AMS PDF). For a polynomial with all zeros in the closed unit disk and a distinguished zero normalized to 1 (equivalently at |z_0| = 1 after rotation, giving |w - z_0/2| <= 1/2), a critical point lies in the closed disk C*(1) = {w : |w - 1/2| <= 1/2}; independently proved as the intermediate step 1 <= ((1 - w_j)^{-1}).re inside SendovGap/Basic.lean:382 (also cited via the 1968 announcement in Meir and Sharma 1969, p. 459)."
+    note: "Proc. Amer. Math. Soc. 21(2) (1969), 273-274 (Theorem, pp. 273-274, read in full from AMS PDF). For a polynomial with all zeros in the closed unit disk and a distinguished zero normalized to 1 (equivalently at |z_0| = 1 after rotation, giving |w - z_0/2| <= 1/2), a critical point lies in the closed disk C*(1) = {w : |w - 1/2| <= 1/2}; independently proved as the intermediate step 1 <= ((1 - w_j)^{-1}).re inside SendovGap/Basic.lean:346 (also cited via the 1968 announcement in Meir and Sharma 1969, p. 459)."
   - title: "On Ilyeff's conjecture"
     authors:
       - "A. Meir"
@@ -50,7 +50,7 @@ sources:
     type: paper
     location: "https://doi.org/10.2140/pjm.1969.31.459"
     relationship: independently-proves
-    note: "Pacific J. Math. 31(2) (1969), 459-467 (read in full from MSP PDF). Equation (3.2) on p. 461 establishes the reciprocal-sum identity relating zeros of P and its derivatives; its first-derivative simple-root case is independently proved in SendovGap/Basic.lean:269 (sum_inv_sub_crit_eq_two_mul_sum_inv_sub_root) and invoked in satisfiesSendovGap_one at SendovGap/Basic.lean:363."
+    note: "Pacific J. Math. 31(2) (1969), 459-467 (read in full from MSP PDF). Equation (3.2) on p. 461 establishes the reciprocal-sum identity relating zeros of P and its derivatives; its first-derivative simple-root case is independently proved in SendovGap/Basic.lean:233 (sum_inv_sub_crit_eq_two_mul_sum_inv_sub_root) and invoked in satisfiesSendovGap_one at SendovGap/Basic.lean:327."
   - title: "Bemerkungen zu einer Vermutung von Ilieff"
     authors:
       - "G. Schmeisser"
@@ -164,7 +164,7 @@ related_formalizations:
     note: "Pinned Mathlib4 Gauss-Lucas formalization (Yury Kudryashov). SendovGap.gauss_lucas_unit_disk directly applies Polynomial.rootSet_derivative_subset_convexHull_rootSet and specializes it to the closed unit disk."
 
 status:
-  scope: "Lean 4 + Mathlib formalization across 417 audited public declarations in SendovGap (zero sorry, zero native_decide, standard axioms only). The 31 comparator theorems cover all 13 of 13 main results and all 8 of 8 abstract claims of the companion paper; among the 16 supporting statements, 1 (C27, sc2_single_cluster_eliminates_below_one_third) is named in this comparator, while the other 15 consist of 10 companion-library Lean proofs outside the comparator, 4 written proofs, and 1 companion Python certificate."
+  scope: "Lean 4 + Mathlib formalization across 429 audited public declarations in SendovGap (zero sorry, zero native_decide, standard axioms only), plus kernel-checked definition and non-vacuity sanity suite SendovGap/Sanity.lean. The 45 comparator theorems cover all 13 of 13 main results, all 8 of 8 abstract claims, and 15 of 16 supporting statements (28 of 29 total claims) of the companion paper; only the external multi-degree Bernstein companion table (C24, 290 rational boxes across 4 <= n <= 20 in m1_verify.py) remains outside Lean, and C28 (borcea_two_variance_implies_inv_n) takes Borcea's 2-variance inequality as an explicit hypothesis with zero custom axioms."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -181,16 +181,16 @@ automation:
         hardware: "local machine"
       prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
   spend_usd: "not tracked"
-  notes: "AI systems generated and checked this formalization. No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "None on the 31 compared theorems (which cover all 13 of 13 main results, all 8 of 8 abstract claims, and 1 of 16 supporting statements); among the remaining 15 supporting statements, 10 are proved in SendovGap outside the comparator, 4 have written proofs, and 1 rests on a companion Python certificate."
+  divergences: "None on the 45 compared theorems (which cover all 13 of 13 main results, all 8 of 8 abstract claims, and 15 of 16 supporting statements, with C28 / borcea_two_variance_implies_inv_n taking Borcea's 2-variance inequality as an explicit parameter hBorcea with zero custom axioms); the single unformalized supporting claim (C24, multi-degree Bernstein table for 4 <= n <= 20) rests on the companion exact rational Python verifier m1_verify.py and is documented in SendovGap/BARRIERS.md."
 
 review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated review)"
-  notes: "Locally verified via SendovGap/Verify.lean (417/417 public declarations, zero sorry, zero native_decide, standard axioms only). Palomar submission and independent mechanical verification report are pending for this commit. No human mathematician has yet refereed the proof."
+  notes: "Verified via SendovGap/Verify.lean (429/429 public declarations, zero sorry, zero native_decide, standard axioms only), SendovGap/Sanity.lean, and official lake comparator (45/45 compared theorems). Blind cross-family statement-fidelity audit and Palomar submission are pending for this commit. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "SendovGap"
@@ -257,3 +257,31 @@ alignment:
       informal: "For all n >= 4 and c < 1/3, Cohn's SC2 inequality eliminates the single-cluster boundary polynomial near a = 1 from S_n(1 - eps)."
     - name: "borcea_two_variance_cannot_exceed_inv_n"
       informal: "Exact 1/n boundary cap of Borcea's 2-variance method: for all n >= 3 and c > 1/n, there exists a in (0, 1) where the explicit unit-circle family borceaCapRoots n a has 1 - c a(1-a) < sigma_2."
+    - name: "polar_channel_P_R"
+      informal: "R-scaled Polar channel inequality: for m >= 1, 0 < a < 1, R > 0, and unit-disk roots with all critical points at distance >= R from a, 1 <= integral_0^1 P_R(t, xt)^{m/2} dt."
+    - name: "origin_channel_exact"
+      informal: "R-scaled Origin channel exact inequality for all m >= 2 (n = m + 1 >= 3) and 0 < a < R <= 1."
+    - name: "origin_channel_tangent_elim"
+      informal: "Exact tangent elimination of yt and |Jt| in the Origin channel bound."
+    - name: "cohn_SC2_general"
+      informal: "Universal Cohn first Schur-Cohn step SC2: for any m-tuple z in the closed unit disk, |e_{m-1}(z) - conj(e_1(z)) e_m(z)| <= 1 - |e_m(z)|^2."
+    - name: "quartic_golden_identity"
+      informal: "Golden-Quartic inequality ||conj(Pi) * E2P + CE1_bar * Jt|| <= ||Pi||^2 - ||Jt||^2 for quartics with all critical points at distance >= R from a."
+    - name: "quartic_polar_secant_majorant"
+      informal: "Degree-4 Polar channel secant majorant in cleared-denominator polynomial form."
+    - name: "quartic_two_channel_defeat_witness"
+      informal: "Exact rational benchmark comparison 1/4 < 59/228 < 3/10 < 31/100 and explicit Two-Channel defeat witness at (a, xt) = (99999/100000, 999999/1000000) for c in {3/10, 31/100}."
+    - name: "schurCohn_step_open_disk"
+      informal: "Pure-kernel Marden-Schur-Cohn open-unit-disk degree-reduction step."
+    - name: "xiOrig_lt_xiPol_iff"
+      informal: "Exact Two-Channel boundary feasibility characterization for all n >= 3: xi_orig(n, c) < xi_pol(n, c) iff twoChannelBdryThreshold(n) < c."
+    - name: "borcea_two_variance_implies_inv_n"
+      informal: "Conditional deduction (explicit Borcea 2-variance hypothesis, zero custom axioms) of IsValidSendovGapConst n (1/n) for all n >= 2."
+    - name: "isValidSendovGapConst_iff_le_sendovGapConst"
+      informal: "Admissible-constant EReal characterization for n >= 2: IsValidSendovGapConst n c iff c <= sendovGapConst n, with upper-bound and supremum transfer."
+    - name: "quartic_scalar_polar_sharp_one_sixth"
+      informal: "Sharpness of the degree-4 scalar polar method at c = 1/6: for every c > 1/6, J_3(a; 1 - c a(1-a)) > 1 on an open interval (a_0, 1)."
+    - name: "two_channel_boundary_feasible"
+      informal: "Constructive all-degree (n >= 4) boundary feasibility of both polar and origin channel inequalities for every c in (twoChannelBdryThreshold n, 1]."
+    - name: "quarter_window_third_inv_n"
+      informal: "All-degree (n >= 3) quarter-window bound: for 0 <= a <= 1/(2n), sendovRadius n a <= 1 - 1/(3n) < 1 - 1/(4n)."

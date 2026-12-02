@@ -1,0 +1,1104 @@
+{
+  "schema_version": 2,
+  "target": "SendovGap",
+  "spec_module": "Challenge",
+  "source_doc": "claims.md",
+  "sources_sha256": "144d7955f29c9a67f76f4ba96b8aed42d580d91af1c95f137ba30437003cd7e2",
+  "packet_sha256": "6d3de0a9c4f579463cefa394fa266edddb5a401c3baa09a2500e4aa04b8313c0",
+  "first_reading_sha256": "da0b28d2a70d3c20dbd7151d08cb2f88a4cf784db3f9cb3d91aae755e4950b70",
+  "spec_author": {
+    "model": "antigravity-gemini",
+    "family": "google"
+  },
+  "auditors": [
+    {
+      "seat": "lean-auditor-blind",
+      "model": "claude-opus-5-5",
+      "family": "anthropic",
+      "harness": "claude",
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "first_reading_sha256": "da0b28d2a70d3c20dbd7151d08cb2f88a4cf784db3f9cb3d91aae755e4950b70"
+    }
+  ],
+  "scope": "45 compared pure-kernel Lean 4 theorems T01-T45 in Challenge.lean / comparator.json, all of exact statement fidelity, covering 28 of 29 numbered paper claims: 13/13 main results (T06, T07, T19-T24, T26-T29, T31 = C01-C13), 8/8 abstract claims and 15/16 supporting statements; 44 theorems are unconditional and 1 (T41, borcea_two_variance_implies_inv_n, Paper C28) is conditional on the explicit inline external parameter hBorcea, with zero custom axioms. The single unformalized supporting claim is E1 (Paper C24, external_compute_scale: 290 rational Bernstein boxes in m1_verify.py). Open and not claimed: the exact value c_4 = 1/3 and uniform positivity inf_{n >= 2} c_n > 0. Round 2: the round-1 companion-prose red R1 (an unproved lower bound 7600/26477 < c_25 in finding.json and finding-README.md) and the wording notes N1-N3 are closed; no .lean file changed and no blocking red remains.",
+  "external_hypotheses": [
+    {
+      "name": "hBorcea",
+      "theorem": "SendovGap.borcea_two_variance_implies_inv_n",
+      "class": "external_literature_not_in_mathlib",
+      "citation": "Borcea's 2-variance theorem (d(p, a) <= sigma_2(p) for all n >= 2), proved via directed-integer interval arithmetic by L. Bouthat & S. Fallat (arXiv:2610.12499v1, 2026, Theorem 1.1) and T. Zhang (arXiv:2610.02035v1, 2026, Theorem 1.2); passed as an explicit parameter on SendovGap.borcea_two_variance_implies_inv_n (zero custom axioms) and constructively witnessed at n = 2 in SendovGap.Sanity.borcea_two_variance_implies_inv_n_nonvacuous."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "T01",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every `p : Polynomial ℂ`, `n : ℕ`, `a : ℝ` with `HasUnitDiskRoots p n a`, every critical point `w : ℂ` (`p.derivative.IsRoot w`) lies in the closed unit disk: `‖w‖ ≤ 1`.",
+      "lean_theorem": "SendovGap.gauss_lucas_unit_disk",
+      "lean_statement_sha256": "b973bc0417086c4e684dc20b0feb088ba789ba41095a6632a534444c558e1c6e",
+      "nonvacuous_witness": "SendovGap.Sanity.gauss_lucas_unit_disk_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Blind rendering, Lean and claims.md agree: from HasUnitDiskRoots p n a every root w of p.derivative has norm <= 1 (closed disk). n and a enter only through the hypothesis; Monic rules out the zero-polynomial junk for natDegree."
+    },
+    {
+      "claim_id": "T02",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every `n : ℕ` and `p : Polynomial ℂ` with `HasUnitDiskRoots p n 0`, `SatisfiesSendovGap p 0 1` holds (some critical point lies within distance `1` of `0`).",
+      "lean_theorem": "SendovGap.satisfiesSendovGap_zero",
+      "lean_statement_sha256": "fd70fdbdfb84c7ffd22fad89ab0b43d4173dc3e8bb2ac957d3e552223d9e0a73",
+      "nonvacuous_witness": "SendovGap.Sanity.satisfiesSendovGap_zero_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact. Lean quantifies over all n, but HasUnitDiskRoots forces n >= 2, matching the claims.md wording; the consequent SatisfiesSendovGap p 0 1 is an existential with a closed radius 1, as all three readings state."
+    },
+    {
+      "claim_id": "T03",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every `n : ℕ` and `p : Polynomial ℂ` with `HasUnitDiskRoots p n 1`, `SatisfiesSendovGap p 1 1` holds (some critical point lies within distance `1` of `1`).",
+      "lean_theorem": "SendovGap.satisfiesSendovGap_one",
+      "lean_statement_sha256": "19fe6d0e407d6e15333ea3fa3ccb0dc4eeb9f87908da030dd324889b05641260",
+      "nonvacuous_witness": "SendovGap.Sanity.satisfiesSendovGap_one_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact. Same shape as T02 at a = 1 (Rubinstein endpoint); the blind reading and claims.md both give a critical point within closed distance 1 of 1."
+    },
+    {
+      "claim_id": "T04",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For complex cubics (`n = 3`), `1 / 3` is an admissible critical-gap constant: `IsValidSendovGapConst 3 (1 / 3)`.",
+      "lean_theorem": "SendovGap.cubic_sendov_gap_one_third",
+      "lean_statement_sha256": "718abf0645c910470be3e51ace739c9699949aee7a64a55e37e992c4c4feebf6",
+      "nonvacuous_witness": "SendovGap.Sanity.cubic_sendov_gap_one_third_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact. IsValidSendovGapConst 3 (1/3): every monic complex cubic in S_3(a) has a critical point within 1 - a(1-a)/3 of a; all three readings agree, endpoints a = 0, 1 included."
+    },
+    {
+      "claim_id": "T05",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Every real constant `c` satisfying `IsValidSendovGapConst 3 c` obeys `c ≤ 1 / 3`.",
+      "lean_theorem": "SendovGap.cubic_sendov_gap_le_one_third",
+      "lean_statement_sha256": "c54af1862c90a283561786327d91f280cd1686ebb9c6d55ed323653d5350ca7b",
+      "nonvacuous_witness": "SendovGap.Sanity.cubic_sendov_gap_le_one_third_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact. For all real c, IsValidSendovGapConst 3 c -> c <= 1/3 (non-strict); matches claims.md and the blind reading."
+    },
+    {
+      "claim_id": "T06",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "The supremum of the real constants admissible for degree `3` equals `1 / 3`: `sSup { c : ℝ | IsValidSendovGapConst 3 c } = 1 / 3`.",
+      "lean_theorem": "SendovGap.cubic_sendov_gap_exact",
+      "lean_statement_sha256": "3624514589465ee0994cd30e446c7fce990df49f9fd3a48ba7f0efc20b265f86",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact (main C01). The real sSup equals 1/3; since Real.sSup junk is 0 and 1/3 != 0, the equation forces the admissible set to be nonempty and bounded above, so this is the genuine supremum (blind reader made the same observation). With T04 the supremum is attained."
+    },
+    {
+      "claim_id": "T07",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "The constant `1 / 6` is admissible for degree `4` (`IsValidSendovGapConst 4 (1 / 6)`), proved via a computer-free quartic scalar polar sum-of-squares identity.",
+      "lean_theorem": "SendovGap.quartic_sendov_gap_one_sixth",
+      "lean_statement_sha256": "b0bd7325ef6e39c5503fbb029742c4005414011e7d80fb755d2983f5e1aa3561",
+      "nonvacuous_witness": "SendovGap.Sanity.quartic_sendov_gap_one_sixth_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact (main C02). IsValidSendovGapConst 4 (1/6); the SOS proof method named in claims.md is proof provenance, not part of the statement, and is not claimed by the Lean statement."
+    },
+    {
+      "claim_id": "T08",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The constant `31 / 100` is unconditionally admissible for complex degree `4` (`IsValidSendovGapConst 4 (31 / 100)`).",
+      "lean_theorem": "SendovGap.quartic_sendov_gap_31_100",
+      "lean_statement_sha256": "2a4fa2e3fae991d42ae099121070feb8145606997aa30f63e73d270a6c0eee72",
+      "nonvacuous_witness": "SendovGap.Sanity.quartic_sendov_gap_31_100_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact. IsValidSendovGapConst 4 (31/100), unconditional (no hypotheses); matches claims.md lower half of C03 and the blind reading."
+    },
+    {
+      "claim_id": "T09",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Every real constant `c` satisfying `IsValidSendovGapConst 4 c` obeys `c ≤ 3077500 / 8630697`.",
+      "lean_theorem": "SendovGap.miller_upper_n4",
+      "lean_statement_sha256": "1d4c75f2bd3dba2b6446aab011fa03604dbb0fd0046801cbaf82161aa4ae8f22",
+      "nonvacuous_witness": "SendovGap.Sanity.miller_upper_n4_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact. forall c, valid 4 c -> c <= 3077500/8630697 (~0.356576); same constant in all three readings."
+    },
+    {
+      "claim_id": "T10",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Every real constant `c` satisfying `IsValidSendovGapConst 5 c` obeys `c ≤ 318000 / 999799`.",
+      "lean_theorem": "SendovGap.miller_upper_n5",
+      "lean_statement_sha256": "4c684370634a5e927acef338215f0d63b530fe84976c368c4b2f4c216c7bd7de",
+      "nonvacuous_witness": "SendovGap.Sanity.miller_upper_n5_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact. forall c, valid 5 c -> c <= 318000/999799 (~0.318064 < 1/3, checked exactly)."
+    },
+    {
+      "claim_id": "T11",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Every real constant `c` satisfying `IsValidSendovGapConst 6 c` obeys `c ≤ 96250 / 262461`.",
+      "lean_theorem": "SendovGap.miller_upper_n6",
+      "lean_statement_sha256": "592178a11c2bb26e3581b7bcd5ccbc1444f7e7e1926c1e1c2902630324834fbb",
+      "nonvacuous_witness": "SendovGap.Sanity.miller_upper_n6_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact. forall c, valid 6 c -> c <= 96250/262461 (~0.366721); constant matches claims.md verbatim."
+    },
+    {
+      "claim_id": "T12",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Every real constant `c` satisfying `IsValidSendovGapConst 8 c` obeys `c ≤ 213125 / 621072`.",
+      "lean_theorem": "SendovGap.miller_upper_n8",
+      "lean_statement_sha256": "32cc21b2fe3fc43110266a3e678cd41d1e57d18ab85b0734e5719264d430c1ea",
+      "nonvacuous_witness": "SendovGap.Sanity.miller_upper_n8_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact. forall c, valid 8 c -> c <= 213125/621072 (~0.343157)."
+    },
+    {
+      "claim_id": "T13",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Every real constant `c` satisfying `IsValidSendovGapConst 11 c` obeys `c ≤ 1056975 / 3253639`.",
+      "lean_theorem": "SendovGap.miller_upper_n11",
+      "lean_statement_sha256": "6baff0f6e313febfd0efdea2edbc45ea987e17bad7d3d7c199d07dd3108fcca1",
+      "nonvacuous_witness": "SendovGap.Sanity.miller_upper_n11_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact. forall c, valid 11 c -> c <= 1056975/3253639 (~0.324859)."
+    },
+    {
+      "claim_id": "T14",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Every real constant `c` satisfying `IsValidSendovGapConst 12 c` obeys `c ≤ 690425 / 2092479`.",
+      "lean_theorem": "SendovGap.miller_upper_n12",
+      "lean_statement_sha256": "fcc4e3efb3e29fa63003097375a102ced033c04b1c7207d3157895730c2b54d1",
+      "nonvacuous_witness": "SendovGap.Sanity.miller_upper_n12_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact. forall c, valid 12 c -> c <= 690425/2092479 (~0.329956)."
+    },
+    {
+      "claim_id": "T15",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Every real constant `c` satisfying `IsValidSendovGapConst 15 c` obeys `c ≤ 7150 / 22899`.",
+      "lean_theorem": "SendovGap.miller_upper_n15",
+      "lean_statement_sha256": "621dd85b10341a83bf63e76ea68b1af18d64970f98aa8913cf0dd981909f5cfe",
+      "nonvacuous_witness": "SendovGap.Sanity.miller_upper_n15_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact. forall c, valid 15 c -> c <= 7150/22899 (~0.312241)."
+    },
+    {
+      "claim_id": "T16",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Every real constant `c` satisfying `IsValidSendovGapConst 20 c` obeys `c ≤ 835000 / 2749359`.",
+      "lean_theorem": "SendovGap.miller_upper_n20",
+      "lean_statement_sha256": "2bf829ee4d28d76015b0ee6126ca7bfd8853e00598e0a6b7fd6d1876b345be87",
+      "nonvacuous_witness": "SendovGap.Sanity.miller_upper_n20_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact. forall c, valid 20 c -> c <= 835000/2749359 (~0.303707)."
+    },
+    {
+      "claim_id": "T17",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Every real constant `c` satisfying `IsValidSendovGapConst 25 c` obeys `c ≤ 27086 / 92391`.",
+      "lean_theorem": "SendovGap.miller_upper_n25",
+      "lean_statement_sha256": "05047887c0f041e630593950dc60084ca23033b77b322746f2468520d920fd8b",
+      "nonvacuous_witness": "SendovGap.Sanity.miller_upper_n25_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact. forall c, valid 25 c -> c <= 27086/92391 (~0.293167 < 3/10, checked exactly)."
+    },
+    {
+      "claim_id": "T18",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Every real constant `c` satisfying `IsValidSendovGapConst 30 c` obeys `c ≤ 7600 / 26477`.",
+      "lean_theorem": "SendovGap.miller_upper_n30",
+      "lean_statement_sha256": "09a85d24e9b225a4723b0dfec33a5ddf9b8fa5fdd2a5d438c6ab3cd2c0071fd1",
+      "nonvacuous_witness": "SendovGap.Sanity.miller_upper_n30_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact. forall c, valid 30 c -> c <= 7600/26477 (~0.287042 < 3/10, checked exactly)."
+    },
+    {
+      "claim_id": "T19",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "There exists a monic complex polynomial `p` satisfying `HasUnitDiskRoots p 12 (789 / 800)` (all zeros in the closed unit disk and a zero at `a = 789 / 800`) such that some coefficient of `p` has nonzero imaginary part (`∃ k : ℕ, (p.coeff k).im ≠ 0`), every critical point `ζ` of `p` satisfies `198969 / 200000 ≤ ‖ζ - (789 / 800 : ℂ)‖`, and every real constant `c` admissible for degree `12` satisfies `c ≤ 16496 / 43395`.",
+      "lean_theorem": "SendovGap.miller_nonconj_qi_n12",
+      "lean_statement_sha256": "e4b9ddcfe31a4e33436ff3bad29e5dcd7eb6282de193373099f887c78ae2718a",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact (main C07). Four conjuncts match claims.md: HasUnitDiskRoots p 12 (789/800) (closed disk), some coefficient with nonzero imaginary part, every critical point at distance >= 198969/200000, and c <= 16496/43395. Exact Fraction check: (1 - 198969/200000)/(a(1-a)) = 16496/43395 at a = 789/800, so the last conjunct follows from the witness; it is weaker than T14, as claims.md does not deny. The closed disk in HasUnitDiskRoots is the right class; the open-disk T39 step only feeds the certificate."
+    },
+    {
+      "claim_id": "T20",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "It is not true that `1 / 3` is admissible for every degree `n ≥ 3`: `¬ (∀ n ≥ 3, IsValidSendovGapConst n (1 / 3))`.",
+      "lean_theorem": "SendovGap.refute_universal_one_third",
+      "lean_statement_sha256": "2c0a6896d8bb58da55f375f4655b4c554bba8ee397dd7c172997b943b386ca57",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact (main C04). Negation of (forall n >= 3, valid n (1/3)); witnessed by T10 (318000/999799 < 1/3). claims.md states exactly this negation."
+    },
+    {
+      "claim_id": "T21",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "It is not true that `3 / 10` is admissible for every degree `n ≥ 2`: `¬ (∀ n ≥ 2, IsValidSendovGapConst n (3 / 10))`.",
+      "lean_theorem": "SendovGap.refute_miller_2004_three_tenths",
+      "lean_statement_sha256": "8d5294db133b6812b20d4056c819829d7a49ce282fd5e13f50bdec5016e34a3b",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact (main C05). Negation of (forall n >= 2, valid n (3/10)); witnessed by T17/T18. Matches Miller 2004 conjecture as stated in claims.md."
+    },
+    {
+      "claim_id": "T22",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "`31 / 100` is admissible for degree `4` (`IsValidSendovGapConst 4 (31 / 100)`), and every real constant `c` admissible for degree `4` satisfies `c ≤ 3077500 / 8630697`.",
+      "lean_theorem": "SendovGap.quartic_two_sided_sandwich",
+      "lean_statement_sha256": "b8a78baf2b27d302b94efc261b66abff34047f4051522e46dc236e11a10856ca",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact (main C03). Conjunction of T08 and T09; the blind reading, Lean and claims.md agree on 31/100 <= c_4 <= 3077500/8630697."
+    },
+    {
+      "claim_id": "T23",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "Every real constant admissible for degree `30` is at most `7600 / 26477`, every real constant admissible for degree `25` is at most `27086 / 92391`, `7600 / 26477 < 27086 / 92391 < 3 / 10 < 31 / 100` over `ℝ`, and `31 / 100` is admissible for degree `4`.",
+      "lean_theorem": "SendovGap.unconditional_separation_c30_lt_3_10_lt_31_100_le_c4",
+      "lean_statement_sha256": "7c47aa4fbcaa4a09acedf2e8c81db2a152bb6128720fb31f27234da60b1fdf75",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact (main C06). Six conjuncts: bounds at n = 30 and n = 25, the strict real chain 7600/26477 < 27086/92391 < 3/10 < 31/100 (exact Fraction check), and validity of 31/100 at n = 4. It gives no lower bound on c_25. Round 2: finding.json key_result and finding-README.md Key Result now read \"c_30 <= 7600/26477 < 27086/92391 and c_25 <= 27086/92391 < 3/10\", matching this statement (R1 closed)."
+    },
+    {
+      "claim_id": "T24",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every `n ≥ 2`, `p : Polynomial ℂ`, and `a : ℝ` with `HasUnitDiskRoots p n a` and `a ≤ 1 / n`, `SatisfiesSendovGap p a (1 - (1 / 2) * a * (1 - a))` holds.",
+      "lean_theorem": "SendovGap.center_window_inv_n",
+      "lean_statement_sha256": "27cb939e970a148f0028c27493c8271f8b0f9c480b285177b5e9015e765b930c",
+      "nonvacuous_witness": "SendovGap.Sanity.center_window_inv_n_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact (main C12). For n >= 2 and HasUnitDiskRoots p n a with a <= 1/n: SatisfiesSendovGap p a (1 - a(1-a)/2); a >= 0 comes from HasUnitDiskRoots. All three readings agree."
+    },
+    {
+      "claim_id": "T25",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every `n ≥ 6`, integer `k ≥ 1` with `2 * 3^k ≤ n`, `p : Polynomial ℂ`, and `a : ℝ` with `HasUnitDiskRoots p n a` and `a ≤ k / (2 * n)`, `SatisfiesSendovGap p a (1 - (1 / 2) * a * (1 - a))` holds.",
+      "lean_theorem": "SendovGap.center_window_log",
+      "lean_statement_sha256": "817ddb9eb2aef77f458a820cfd1fa283d54bafe153c44d48c1c78cd425fa6149",
+      "nonvacuous_witness": "SendovGap.Sanity.center_window_log_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact. n >= 6, k >= 1, 2*3^k <= n (Nat arithmetic) and a <= k/(2n) (real division); matches claims.md. The window exceeds 1/n only for k >= 3 (blind reader note), which is a property of the result, not a fidelity defect."
+    },
+    {
+      "claim_id": "T26",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every `n ≥ 6`, `p : Polynomial ℂ`, and `a : ℝ` with `HasUnitDiskRoots p n a` and `a ≤ Nat.log 3 (n / 2) / (2 * n)` (where `n / 2` is natural floor division, so `Nat.log 3 (n / 2) = ⌊log_3 ⌊n / 2⌋⌋`), `SatisfiesSendovGap p a (1 - (1 / 2) * a * (1 - a))` holds.",
+      "lean_theorem": "SendovGap.center_window_nat_log",
+      "lean_statement_sha256": "181a8b1d8c1dcc7c65ed274569d3dba7bcdc3ef834418cbc12a52f894e3b9293",
+      "nonvacuous_witness": "SendovGap.Sanity.center_window_nat_log_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact (main C13). Nat.log 3 (n / 2) with Nat floor division; claims.md states the floor reading explicitly. Checked for 6 <= n <= 1000: Nat.log 3 (n div 2) = floor(log_3(n/2)) exactly (3^k <= n/2 iff 3^k <= floor(n/2)), it is >= 1, and 2*3^k <= n, so T26 is the k = Nat.log 3 (n/2) instance of T25. The window exceeds 1/n only from n = 54 (computed)."
+    },
+    {
+      "claim_id": "T27",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every integer `n ≥ 3`, the two-channel boundary threshold satisfies `twoChannelBdryThreshold n < 3 / (2 * n)`.",
+      "lean_theorem": "SendovGap.twoChannelBdryThreshold_lt_three_over_two_n",
+      "lean_statement_sha256": "6b062439031d6b8fea4f34a0677c3f783407e73f36b39c04d72bebdc8343b16b",
+      "nonvacuous_witness": "SendovGap.Sanity.twoChannelBdryThreshold_lt_three_over_two_n_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact (main C08). twoChannelBdryThreshold n < 3/(2n) for n >= 3; exact Fraction check for n = 3..2000; thr(3) = 1/3, thr(4) = 59/228, thr(5) = 28/125. Denominator 6n(n^3 - 4n^2 + 6n - 5) is positive for n >= 3 (cubic increasing, value 4 at n = 3)."
+    },
+    {
+      "claim_id": "T28",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every integer `m ≥ 1` and reals `0 < a < 1`, `R > 0`, and `xt` satisfying `-1 ≤ xtGL a R`, `-1 ≤ xt`, and `1 ≤ ∫ t in (0 : ℝ)..1, (polarQuad a R xt t)^(m / 2)`, we have `xtGL a R < xt`.",
+      "lean_theorem": "SendovGap.polar_strictly_implies_gt_xtGL",
+      "lean_statement_sha256": "8d5c8d29b731ad49e732ca9e0aec09baa1305fcfc7a707c137ed40b735bdccf7",
+      "nonvacuous_witness": "SendovGap.Sanity.polar_strictly_implies_gt_xtGL_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact (main C09). Hypotheses m >= 1, 0 < a < 1, R > 0, -1 <= xtGL a R, -1 <= xt, polar integral >= 1; consequent xtGL a R < xt. Independent argument: at xt = xtGL the polar quadratic equals a^2 at t = 0 and exactly 1 at t = 1 and is convex, so the integral is < 1, and polarQuad is increasing in xt; 193 random admissible samples confirm. All readings agree; no upper bound on xt is assumed."
+    },
+    {
+      "claim_id": "T29",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every integer `n ≥ 4` and real `c < 1 / 2`, the normalized Cohn `SC2` single-cluster margin `sc2SingleClusterMargin n c ε / ε` tends to `(3 * c - 1) * n` as `ε → 0⁺` (`nhdsWithin 0 (Set.Ioi 0)`).",
+      "lean_theorem": "SendovGap.sc2SingleClusterMargin_tendsto_slope",
+      "lean_statement_sha256": "2b24e47466273e920d5c3268bf0b411dc282295cd0fa35e64f864a69761da7bf",
+      "nonvacuous_witness": "SendovGap.Sanity.sc2SingleClusterMargin_tendsto_slope_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact (main C10). Right limit (nhdsWithin 0 (Ioi 0)) of sc2SingleClusterMargin n c eps / eps equals (3c-1)n for n >= 4, c < 1/2. Margin sign checked: Q(0) = (-1)^m e_m, Q'(0) = (-1)^(m-1) e_(m-1), so |e_(m-1) - e_1 e_m| = |Qp0 + E1*Q0| with + as defined. Symbolic limits for n = 4, 5, 10 at c in {0, 1/5, 3/10, 1/3, 2/5, 9/20} equal (3c-1)n, confirmed numerically at eps = 1e-12."
+    },
+    {
+      "claim_id": "T30",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every integer `n ≥ 4` and real `c < 1 / 3`, there exists `ε₀ > 0` such that for all `ε ∈ (0, ε₀)`, `singleClusterPoly n (1 - ε) (1 - c * (1 - ε) * ε)` does not satisfy `HasUnitDiskRoots ... n (1 - ε)`.",
+      "lean_theorem": "SendovGap.sc2_single_cluster_eliminates_below_one_third",
+      "lean_statement_sha256": "0db8dc85de4b411035f43690dbef0e1bc4143d4a5837026fe3d80af19708d02c",
+      "nonvacuous_witness": "SendovGap.Sanity.sc2_single_cluster_eliminates_below_one_third_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact (supporting C27, abstract). For n >= 4, c < 1/3, small eps the single-cluster polynomial is not in S_n(1-eps); only the closed-disk conjunct can fail. Non-blocking context: the root moduli a - R + R*omega already leave the closed disk for c up to about cos(pi/n)/(1+cos(pi/n)) >= 0.447 (checked numerically at c = 0.3, 0.4 for n = 4..12), so the 1/3 cutoff reflects the SC2 method, which the claims.md and prose wording (\"Cohn's inequality excludes\") correctly attributes."
+    },
+    {
+      "claim_id": "T31",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every integer `n ≥ 3` and real `c > 1 / n`, there exists `a ∈ (0, 1)` such that `1 - c * a * (1 - a) < Real.sqrt (rootTwoVarianceSq (borceaCapRoots n a))`.",
+      "lean_theorem": "SendovGap.borcea_two_variance_cannot_exceed_inv_n",
+      "lean_statement_sha256": "5519ef982a7418943b261b78bc55050afebd2d1ec16ad9c062d9a3b967cf1ce3",
+      "nonvacuous_witness": "SendovGap.Sanity.borcea_two_variance_cannot_exceed_inv_n_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact (main C11). For n >= 3 and c > 1/n there is a in (0,1) with 1 - c a(1-a) < sqrt(rootTwoVarianceSq (borceaCapRoots n a)). Checked symbolically for n = 3..8: centroid 0, variance 1 - (1-a^2)/n, every entry in the closed unit disk (so the cap family is admissible, though the statement itself only compares numbers). Round 2: BARRIERS.md section 2 and target-README.md now say the cap is witnessed by the explicit closed-disk root family borceaCapRoots n a (N3 closed). A grid search finds the required a for n = 3..30 and c = 1/n + {0.01, 0.1, 1}."
+    },
+    {
+      "claim_id": "T32",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For `m ≥ 1`, `0 < a < 1`, `R > 0`, and root/critical-point tuples `z, w : Fin m → ℂ` with `p = (X - a) * ∏ k, (X - z k)`, `p' = (m + 1) * ∏ j, (X - w j)`, `‖z k‖ ≤ 1`, and `R ≤ ‖w j - a‖`, setting `qt j := R / (a - w j)` and `xt := (1 / m) * ∑ j, (qt j).re` gives `1 ≤ ∫ t in (0 : ℝ)..1, (polarQuad a R xt t)^(m / 2)`.",
+      "lean_theorem": "SendovGap.polar_channel_P_R",
+      "lean_statement_sha256": "2461b3b556ccdb571672097aa3eb3ee2c6259bb1885c860da5efd62634831953",
+      "nonvacuous_witness": "SendovGap.Sanity.polar_channel_P_R_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact (supporting C15). Hypotheses (m >= 1, 0 < a < 1, R > 0, factorizations of p and p', closed-disk z, R <= |w_j - a|) and consequent 1 <= int_0^1 polarQuad^(m/2) (rpow) agree with claims.md. Division R/(a - w_j) is nonzero by |w_j - a| >= R > 0. 400 random closed-disk polynomials confirm."
+    },
+    {
+      "claim_id": "T33",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For `m ≥ 2`, `0 < a < R ≤ 1`, and root/critical-point tuples `z, w : Fin m → ℂ` as in `T32`, setting `qt j := R / (a - w j)`, `mu := (1 / m) * ∑ j, qt j`, `xt := mu.re`, `Jt := (∏ j, qt j) * (∏ k, z k)`, and `WR := originA (m + 1) a - originB (m + 1) a R * mu` gives `(m + 1) * R^m ≤ ‖Jt‖ * ‖WR‖ + (a * (m + 1) / m) * (1 - ‖Jt‖^2) + (m + 1) * m * R^m * (a / R)^2 * ∫ t in (0 : ℝ)..1, t * (originQuad a R xt t)^((m - 1) / 2)`.",
+      "lean_theorem": "SendovGap.origin_channel_exact",
+      "lean_statement_sha256": "b2b65089c08ea9ec3604c0ad24989f7ba288ddf89414ddc0b99db3f3597d57dc",
+      "nonvacuous_witness": "SendovGap.Sanity.origin_channel_exact_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact (supporting C16). m >= 2 and 0 < a < R <= 1 as in claims.md; originA (m+1) a = m a^2 + 1 and originB (m+1) a R = a((m+1)R - m/R) (no truncation); exponent ((m-1 : Nat) : R)/2 with m >= 2. 59 random instances with R = min(1, min |w_j - a|) > a confirm."
+    },
+    {
+      "claim_id": "T34",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For reals `A, B, xt, yt, P, cJ` with `xt^2 + yt^2 ≤ 1`, `0 ≤ P ≤ 1`, `0 ≤ A`, `0 ≤ B`, `0 < A - B`, `0 ≤ cJ`, and `2 * cJ ≤ A - B`, `P * Real.sqrt ((A - B * xt)^2 + (B * yt)^2) + cJ * (1 - P^2) ≤ (A - B) + A * B * (1 - xt) / (A - B)`.",
+      "lean_theorem": "SendovGap.origin_channel_tangent_elim",
+      "lean_statement_sha256": "5f04330235ca010de617c9634c68740c4c674adcf80fa13d8da5bf3f348f1b98",
+      "nonvacuous_witness": "SendovGap.Sanity.origin_channel_tangent_elim_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact (supporting C17). Pure real inequality with A - B > 0 (no division junk) and sqrt of a sum of squares; _hcJ0 : 0 <= cJ is a real hypothesis (underscore only silences the unused-variable linter). 20000 random samples confirm."
+    },
+    {
+      "claim_id": "T35",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For any `m : ℕ` and `z : Fin m → ℂ` with `‖z j‖ ≤ 1` for all `j`, `‖(∑ j, ∏ k ∈ Finset.univ.erase j, z k) - conj (∑ j, z j) * (∏ j, z j)‖ ≤ 1 - ‖∏ j, z j‖^2`.",
+      "lean_theorem": "SendovGap.cohn_SC2_general",
+      "lean_statement_sha256": "7f2deb50134fc0f49aed6f058fbb7ccc491c5340ccc28a9950a8761e006247d4",
+      "nonvacuous_witness": "SendovGap.Sanity.cohn_SC2_general_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact (supporting C18). |e_(m-1) - conj(e_1) e_m| <= 1 - |e_m|^2 for every closed-disk m-tuple; m = 0 gives 0 <= 0 (blind reader). 5000 random tuples confirm."
+    },
+    {
+      "claim_id": "T36",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For any `a : ℝ`, `R > 0`, and `z, w : Fin 3 → ℂ` with `p = (X - a) * ∏ k, (X - z k)`, `p' = 4 * ∏ j, (X - w j)`, `‖z k‖ ≤ 1`, and `R ≤ ‖w j - a‖`, setting `q j := R / (a - w j)`, `μ₁ := (q 0 + q 1 + q 2) / 3`, `μ₂ := (q 0 * q 1 + q 1 * q 2 + q 2 * q 0) / 3`, `Pi_ := q 0 * q 1 * q 2`, `Jt := 4 R^3 - 6 a R^2 μ₁ + 4 a^2 R μ₂ - a^3 Pi_`, `E2P := 6 R^2 μ₁ - 8 a R μ₂ + 3 a^2 Pi_`, and `CE1_bar := 3 a conj Pi_ - 4 R conj μ₂` gives `‖conj Pi_ * E2P + CE1_bar * Jt‖ ≤ ‖Pi_‖^2 - ‖Jt‖^2`.",
+      "lean_theorem": "SendovGap.quartic_golden_identity",
+      "lean_statement_sha256": "b2b1f06c8e114c7da8203ed8fb8b17f819f382f9f3d850c214a256f0bf3e3b72",
+      "nonvacuous_witness": "SendovGap.Sanity.quartic_golden_identity_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact (supporting C19). Despite the name \"identity\", both Lean and claims.md state the inequality |conj(Pi) E2P + CE1_bar Jt| <= |Pi|^2 - |Jt|^2 with no range condition on a; signs (+4a^2 R mu2, -a^3 Pi, -8aR mu2, -4R conj mu2) match claims.md term by term. Round 2: the formalization.yaml alignment line now calls it the Golden-Quartic inequality (N2 closed). 3000 random quartics with a in [-1.2, 1.2] and R = min |w_j - a| confirm it."
+    },
+    {
+      "claim_id": "T37",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For `0 < a < 1`, `R > 0`, and `-1 ≤ xt ≤ 1`, if `1 ≤ ∫ t in (0 : ℝ)..1, (polarQuad a R xt t)^(3 / 2)`, then `12 * R^3 * (1 - a^3) ≤ 18 * a^2 * R^2 * (1 - a^2) * xt + 12 * a * R * (1 - a^2)^2 * (xt + (2 / 3) * (1 - xt)^2) + 3 * (1 - a^2)^3`.",
+      "lean_theorem": "SendovGap.quartic_polar_secant_majorant",
+      "lean_statement_sha256": "b01da4ddce4efcf5609cc20df00d42a8c875a1e3d52b3001025ac58f79a4a728",
+      "nonvacuous_witness": "SendovGap.Sanity.quartic_polar_secant_majorant_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact (supporting C20). Hypothesis exponent (3:R)/2 (rpow), consequent uses (1 - a^3) on the left as in claims.md. At xt = 1 the consequent is exactly (3/(1-a^2)) * [4R^3(1-a^2)(J3 - 1)] >= 0 (sympy identity). 542 random admissible samples confirm."
+    },
+    {
+      "claim_id": "T38",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Over `ℚ`, `1 / 4 < 59 / 228 < 3 / 10 < 31 / 100`, and for each `c ∈ {3 / 10, 31 / 100}` (the two-element list `[3 / 10, 31 / 100] : List ℚ`), at `a = 99999 / 100000` and `xt = 999999 / 1000000` with `R = 1 - c a (1 - a)`, `s1 = (1 - a^2) / R`, `A = 3 a^2 + 1`, `B = a (4 R - 3 / R)`, `w_sq = A^2 - 2 A B xt + B^2`, `at_ = a / R`, `orig_int = 12 R a^2 (1/2 - (2/3) at_ xt + (1/4) at_^2)`, and `rem = 4 R^3 - orig_int`, both `1 < ((a + s1 * xt)^4 - a^4) / (4 * s1 * xt)` and `(rem ≤ 0 ∨ rem^2 < w_sq)` hold.",
+      "lean_theorem": "SendovGap.quartic_two_channel_defeat_witness",
+      "lean_statement_sha256": "31f32e084137c35cac90d900fc68886d601036ec6c7d2e59f291732eb396862d",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact (supporting C21). Pure Q arithmetic; c ranges over the two-element List [3/10, 31/100] (two points, not an interval). Exact Fraction evaluation: pol_lb - 1 = 1.0e-11 and 1.3e-11, rem ~ 3.0 > 0, rem^2 < w_sq ~ 9.0 at both points. Round 2: claims.md now writes c in {3 / 10, 31 / 100} (the two-element list [3 / 10, 31 / 100] : List Q), closing N1. 59/228 = twoChannelBdryThreshold 4."
+    },
+    {
+      "claim_id": "T39",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For `d ≥ 1` and complex polynomials `p, q` with `p.natDegree ≤ d`, `‖p.coeff 0‖ < ‖p.coeff d‖`, `X * q = C (conj (p.coeff d)) * p - C (p.coeff 0) * polyRev d p`, and every root of `q` in the open unit disk `‖z‖ < 1`, every root of `p` lies in the open unit disk `‖z‖ < 1`.",
+      "lean_theorem": "SendovGap.schurCohn_step_open_disk",
+      "lean_statement_sha256": "97281d8425a9acbcbaab2b21aa61b44b4641baa297deb70e41206e42051a825c",
+      "nonvacuous_witness": "SendovGap.Sanity.schurCohn_step_open_disk_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact (supporting C23). Open disk in both hypothesis on q and consequent on p, as claims.md says; |p.coeff 0| < |p.coeff d| forces p.coeff d != 0, hence natDegree p = d and polyRev d p does not truncate."
+    },
+    {
+      "claim_id": "T40",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every integer `n ≥ 3` and real `c`, `xiOrig n c < xiPol n c ↔ twoChannelBdryThreshold n < c`.",
+      "lean_theorem": "SendovGap.xiOrig_lt_xiPol_iff",
+      "lean_statement_sha256": "87ac991e59634ddcfe62f0823038b992820b53008347b741e7af38e1c58b4504",
+      "nonvacuous_witness": "SendovGap.Sanity.xiOrig_lt_xiPol_iff_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact (supporting C25). Symbolically, xiPol - xiOrig has c-slope (n(n-1)(n-3) + 3n - 5)/(3n - 5) > 0 and its unique zero is (n-2)(9n^2 - 28n + 27)/(6n(n^3 - 4n^2 + 6n - 5)) = twoChannelBdryThreshold n; exact Fraction checks at c = thr, thr +- {1e-9, 1e-3, 1/3} for n = 3..20."
+    },
+    {
+      "claim_id": "T41",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every integer `n ≥ 2`, assuming the explicit Borcea 2-variance hypothesis `hBorcea` (that for every `p, a` with `HasUnitDiskRoots p n a` and every root listing `z : Fin n → ℂ` with `p = ∏ k, (X - C (z k))`, some critical point `ζ` satisfies `‖ζ - (a : ℂ)‖^2 ≤ rootTwoVarianceSq z`), `IsValidSendovGapConst n (1 / n)` holds.",
+      "lean_theorem": "SendovGap.borcea_two_variance_implies_inv_n",
+      "lean_statement_sha256": "5b24b9dcc7a6f9cf4658f611c3684bddec2779102a5166386ad9d7640de9f559",
+      "nonvacuous_witness": "SendovGap.Sanity.borcea_two_variance_implies_inv_n_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact (supporting C28, conditional). The explicit inline parameter hBorcea (for p in S_n(a) and any root listing z, some critical point has |zeta - a|^2 <= rootTwoVarianceSq z) is the restriction of the cited theorem d(p,a) <= sigma_2(p) to S_n(a), so the cited theorem implies it; claims.md labels T41 conditional. Deduction checked: sigma_2^2 <= 1 - (1-a^2)/n <= (1 - a(1-a)/n)^2 on a grid. Satisfiable at n = 2 by the kernel witness. No other compared theorem has a literature hypothesis."
+    },
+    {
+      "claim_id": "T42",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every integer `n ≥ 2`: (i) a real `c` satisfies `IsValidSendovGapConst n c` iff `(c : EReal) ≤ sendovGapConst n`; (ii) any real `U` upper-bounding all admissible constants for degree `n` satisfies `sendovGapConst n ≤ (U : EReal)`; and (iii) whenever `{ c : ℝ | IsValidSendovGapConst n c }` is nonempty, its real supremum coerced to `EReal` equals `sendovGapConst n`.",
+      "lean_theorem": "SendovGap.isValidSendovGapConst_iff_le_sendovGapConst",
+      "lean_statement_sha256": "5798503b3ec6c5810ba35e3dc57f7e2d3bf9494cca37d25c8a1a6e4dd5285e90",
+      "nonvacuous_witness": "SendovGap.Sanity.isValidSendovGapConst_iff_le_sendovGapConst_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact (supporting C14). (i) valid n c iff (c : EReal) <= sendovGapConst n, (ii) real upper bounds transfer, (iii) nonempty valid set has real sSup equal to sendovGapConst n. hn : 2 <= n is necessary: for n < 2 the valid set is all of R while sendovGapConst n = 4 via the junk sendovRadius = 0. (i) uses T02/T03 at the endpoints a = 0, 1 and genuine (attained, bounded) nearestCritDist / sendovRadius for n >= 2; (i) with (iii) excludes sendovGapConst n = top. EReal allows bottom, so no real-sInf junk."
+    },
+    {
+      "claim_id": "T43",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every real `c > 1 / 6`, there exists `a₀ < 1` such that `1 < quarticScalarPolarJ3 a (1 - c * a * (1 - a))` for all `a ∈ (a₀, 1)`.",
+      "lean_theorem": "SendovGap.quartic_scalar_polar_sharp_one_sixth",
+      "lean_statement_sha256": "a29478c044f1d1f39398f3e68ae3a894bb50c24767a482bc5b8a17783c47e5b4",
+      "nonvacuous_witness": "SendovGap.Sanity.quartic_scalar_polar_sharp_one_sixth_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact (supporting C22). For c > 1/6 there is a0 < 1 with 1 < J3(a, 1 - c a(1-a)) on (a0, 1). Series at a = 1 - eps: J3 - 1 = (6c - 1)/2 eps^2 + (3c^2 - 5c/2 - 1) eps^3 + ..., positive iff c > 1/6. Junk values of J3 (R = 0 or a^2 = 1) are 0 and would make 1 < J3 false, so they cannot help."
+    },
+    {
+      "claim_id": "T44",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every integer `n ≥ 4` and real `c` with `twoChannelBdryThreshold n < c ≤ 1`, setting `ξ := (max 0 (xiOrig n c) + xiPol n c) / 2`, there exists `ε₀ > 0` such that for every `ε ∈ (0, ε₀)`, at `a = 1 - ε`, `R = 1 - c a ε`, `xt = 1 - ξ ε`, and `m = n - 1`, both `1 ≤ ∫ t in (0 : ℝ)..1, (polarQuad a R xt t)^(m / 2)` and `n * R^m ≤ Real.sqrt ((originA n a - originB n a R * xt)^2 + (originB n a R)^2 * (1 - xt^2)) + n * m * R^m * (a / R)^2 * ∫ t in (0 : ℝ)..1, t * (originQuad a R xt t)^((m - 1) / 2)` hold.",
+      "lean_theorem": "SendovGap.two_channel_boundary_feasible",
+      "lean_statement_sha256": "5e9b8ec83c92715649157b389d6469d7b58a4279eff2cdab553cd8b3b56b4c7d",
+      "nonvacuous_witness": "SendovGap.Sanity.two_channel_boundary_feasible_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact (supporting C26). For n >= 4 and thr(n) < c <= 1, with xi = (max 0 xiOrig + xiPol)/2, a = 1 - eps, R = 1 - c a eps, xt = 1 - xi eps, m = n - 1, both channel inequalities hold on (0, eps0). The origin inequality is the T33 bound at |Jt| = |mu| = 1 (WR norm written as sqrt((A - B xt)^2 + B^2(1 - xt^2))). Numerically (40 digits) both margins are >= 0 at eps = 1e-4, 1e-6 for n in {4,5,8,12,20} and c in {thr+0.02, (thr+1)/2, 1}. A feasibility statement on real parameters, not a polynomial construction, which is how claims.md states it."
+    },
+    {
+      "claim_id": "T45",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every integer `n ≥ 3` and real `a` with `0 ≤ a ≤ 1 / (2 * n)`, `sendovRadius n a ≤ 1 - 1 / (3 * n)` and in particular `sendovRadius n a < 1 - 1 / (4 * n)`.",
+      "lean_theorem": "SendovGap.quarter_window_third_inv_n",
+      "lean_statement_sha256": "194ecfed06f7165ef748977ce3c01e7ec53347255c0b77ca002072916ca857ce",
+      "nonvacuous_witness": "SendovGap.Sanity.quarter_window_third_inv_n_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact (supporting C29). sendovRadius n a <= 1 - 1/(3n) and < 1 - 1/(4n) for n >= 3, 0 <= a <= 1/(2n). Not junk-vacuous: for these n, a the sSup set is nonempty ((X - a)^n) and bounded by 2, so the real sSup is genuine. Second conjunct is implied by the first (claims.md says \"in particular\")."
+    },
+    {
+      "claim_id": "E1",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The companion exact-rational Python certificate (`evidence/pod/theoretician/m1_verify.py` checking `m1_certs.py`, `140` piecewise-affine cuts and `290` rational Bernstein boxes across `17` degrees `4 ≤ n ≤ 20`, certifying `11 / 50` admissible for degree `4` and `1 / n` admissible for `5 ≤ n ≤ 20`) remains outside the Lean 4 kernel because certifying `290` high-degree Bernstein boxes up to degree `4n + 8 ≈ 88` without `native_decide` exceeds practical pure-kernel reduction scale; mathematically it is strictly superseded at `n = 4` by `T08` (`quartic_sendov_gap_31_100`, `31 / 100 > 11 / 50`) and conditionally for all `n ≥ 2` by `T41` (`borcea_two_variance_implies_inv_n`), and no main theorem or abstract claim depends on `E1`.",
+      "lean_theorem": "",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "external_compute_scale",
+      "outside_lean_barrier": "Paper C24 (prop:companion) is certified only by the external exact-rational Python verifier m1_verify.py over 140 piecewise-affine cuts and 290 rational Bernstein boxes across 17 degrees 4 <= n <= 20, with Bernstein polynomial degrees scaling up to 4n + 8 = 88; reducing all 290 boxes in the pure Lean kernel without native_decide is far beyond the 12 degree-4 pieces (384 checks) that already dominate the SendovGap build (see SendovGap/BARRIERS.md). Consistency check by this seat: 11/50 < twoChannelBdryThreshold 4 = 59/228 and 1/n < twoChannelBdryThreshold n for 5 <= n <= 20, so E1 does not contradict the two-channel barrier T44. No main or abstract claim depends on E1.",
+      "notes": "Unformalized; superseded at n = 4 by T08 (31/100 > 11/50) and conditionally for all n >= 2 by T41 (on hBorcea). Not counted as Lean."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "junk_value_api",
+      "declaration": "SendovGap.HasUnitDiskRoots",
+      "justification": ".natDegree is junk 0 for the zero polynomial, but p.Monic (over the nontrivial ring C) forces p != 0, and natDegree p = n with 2 <= n, so natDegree is the genuine degree."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.IsValidSendovGapConst",
+      "justification": "Static false positive: 1 - c * a * (1 - a) is subtraction in R (c, a : R)."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "SendovGap.borceaCapRoots",
+      "justification": "n % 2 and j % 2 on Nat with the constant nonzero modulus 2 select the intended parity branch; checked symbolically for n = 3..8 that both branches give centroid 0, variance 1 - (1 - a^2)/n and entries in the closed unit disk."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.borceaCapRoots",
+      "justification": "Static false positive: no Nat subtraction; the entries -1 and the conj terms are in C, and the match is on k.val with % 2."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.borceaEvenOmega",
+      "justification": "Only real division by the literal 2 in both coordinates ((1 - a)/2 and sqrt(4 - (1-a)^2)/2); nonzero constant."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SendovGap.borceaEvenOmega",
+      "justification": "Real.sqrt (4 - (1 - a)^2): the argument is >= 3 for a in [0, 1] (and >= 0 for a in [-1, 3]); T31 uses a in (0, 1), so no sqrt junk and the point has modulus 1."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.borceaEvenOmega",
+      "justification": "Static false positive: 1 - a and 4 - (1 - a)^2 are in R ((4 : Nat) cast to R first)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.borceaOddOmega",
+      "justification": "Only real division by the literal 2 in both coordinates (-a/2 and sqrt(4 - a^2)/2); nonzero constant."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SendovGap.borceaOddOmega",
+      "justification": "Real.sqrt (4 - a^2): the argument is >= 3 for a in [0, 1]; T31 uses a in (0, 1), so no sqrt junk and the point has modulus 1."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.borceaOddOmega",
+      "justification": "Static false positive: 4 - a^2 and -a are in R ((4 : Nat) cast to R first)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.borcea_two_variance_cannot_exceed_inv_n",
+      "justification": "Hypothesis 1 / (n : R) < c with hn : 3 <= n, so the denominator is >= 3; rootCentroid/rootTwoVarianceSq divide by n = 3+ as well."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SendovGap.borcea_two_variance_cannot_exceed_inv_n",
+      "justification": "Real.sqrt of rootTwoVarianceSq, a mean squared deviation (always >= 0; equal to 1 - (1 - a^2)/n here, checked symbolically for n = 3..8), so no negative-argument junk."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.borcea_two_variance_cannot_exceed_inv_n",
+      "justification": "Static false positive: 1 - c * a * (1 - a) is in R."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.borcea_two_variance_implies_inv_n",
+      "justification": "Consequent constant 1 / (n : R) and rootTwoVarianceSq (1/n) under hn : 2 <= n; denominators >= 2."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.borcea_two_variance_implies_inv_n",
+      "justification": "Static false positive: zeta - (a : C) is in C and X - C (z k) is in Polynomial C."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.center_window_inv_n",
+      "justification": "Window 1 / (n : R) with hn : 2 <= n, and literal 1/2 in the radius; nonzero denominators."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.center_window_inv_n",
+      "justification": "Static false positive: 1 - (1/2) a (1 - a) is in R."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.center_window_log",
+      "justification": "Window (k : R) / (2 * (n : R)) with hn : 6 <= n, and literal 1/2 in the radius; nonzero denominators."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.center_window_log",
+      "justification": "Static false positive: 1 - (1/2) a (1 - a) is in R; 2 * 3^k <= n is a comparison, not a subtraction."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.center_window_nat_log",
+      "justification": "Intentional Nat floor division n / 2 inside Nat.log 3 (n / 2) (n >= 6 gives n / 2 >= 3; floor(log_3 floor(n/2)) = floor(log_3(n/2)) exactly, checked for 6 <= n <= 1000), real division by 2 * (n : R) >= 12, and literal 1/2."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SendovGap.center_window_nat_log",
+      "justification": "Nat.log 3 m is junk 0 for m < 3; hn : 6 <= n gives n / 2 >= 3, so Nat.log 3 (n / 2) = floor(log_3 floor(n/2)) >= 1, equal to floor(log_3(n/2)) (checked for 6 <= n <= 1000)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.center_window_nat_log",
+      "justification": "Static false positive: 1 - (1/2) a (1 - a) is in R; the Nat operation here is floor division n / 2 (covered under division_operator), not subtraction."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.cohn_SC2_general",
+      "justification": "Static false positive: the sums/products are in C and 1 - |prod z|^2 is in R."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.cubic_sendov_gap_exact",
+      "justification": "Only the literal 1/3 (and 1/3 inside nothing else); nonzero constant denominator 3."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SendovGap.cubic_sendov_gap_exact",
+      "justification": "Real sSup is junk 0 on empty or unbounded-above sets; the right side is 1/3 != 0, so the equation forces a nonempty (1/3 is valid by T04) and bounded-above (by 1/3, T05) set and is the genuine supremum."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.cubic_sendov_gap_le_one_third",
+      "justification": "Only the literal 1 / 3; nonzero constant."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.cubic_sendov_gap_one_third",
+      "justification": "Only the literal 1 / 3 passed to IsValidSendovGapConst; nonzero constant."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SendovGap.isValidSendovGapConst_iff_le_sendovGapConst",
+      "justification": "Conjunct (iii) uses real sSup only under an explicit .Nonempty guard; boundedness above follows from conjunct (i), since an unbounded valid set would force sendovGapConst n = top while the sInf set consists of real casts (never top), so sSup is genuine."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.miller_nonconj_qi_n12",
+      "justification": "Rational literals 789/800, 198969/200000 and 16496/43395 (nonzero constant denominators); 16496/43395 equals (1 - 198969/200000)/(a(1-a)) exactly at a = 789/800."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.miller_nonconj_qi_n12",
+      "justification": "Static false positive: zeta - ((789/800 : R) : C) is in C."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.miller_upper_n11",
+      "justification": "Only the literal bound 1056975 / 3253639; nonzero constant denominator."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.miller_upper_n12",
+      "justification": "Only the literal bound 690425 / 2092479; nonzero constant denominator."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.miller_upper_n15",
+      "justification": "Only the literal bound 7150 / 22899; nonzero constant denominator."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.miller_upper_n20",
+      "justification": "Only the literal bound 835000 / 2749359; nonzero constant denominator."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.miller_upper_n25",
+      "justification": "Only the literal bound 27086 / 92391; nonzero constant denominator."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.miller_upper_n30",
+      "justification": "Only the literal bound 7600 / 26477; nonzero constant denominator."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.miller_upper_n4",
+      "justification": "Only the literal bound 3077500 / 8630697; nonzero constant denominator."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.miller_upper_n5",
+      "justification": "Only the literal bound 318000 / 999799; nonzero constant denominator."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.miller_upper_n6",
+      "justification": "Only the literal bound 96250 / 262461; nonzero constant denominator."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.miller_upper_n8",
+      "justification": "Only the literal bound 213125 / 621072; nonzero constant denominator."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SendovGap.nearestCritDist",
+      "justification": "sInf over {|zeta - a| : p'(zeta) = 0} is junk 0 when p' has no roots or p' = 0; for p in S_n(a), n >= 2, p' has degree n - 1 >= 1, so the set is finite, nonempty and bounded below by 0, and the sInf is an attained minimum."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.originA",
+      "justification": "True Nat subtraction (n - 1 : Nat), truncating only at n = 0; every use instantiates n = m + 1 with m >= 2 (origin_channel_exact) or n >= 4 (two_channel_boundary_feasible), so no truncation."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.originB",
+      "justification": "Division ((n - 1 : Nat) : R) / R; R = 0 would give junk 0, but every use has R > 0 (origin_channel_exact: R > a > 0; two_channel_boundary_feasible: R = 1 - c a eps >= 1 - eps > 0 since c <= 1)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.originB",
+      "justification": "True Nat subtraction (n - 1 : Nat) in ((n - 1 : Nat) : R) / R; uses have n = m + 1 >= 3 or n >= 4, so no truncation."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.originQuad",
+      "justification": "Division a / R; every use has R > 0 (origin_channel_exact: 0 < a < R; two_channel_boundary_feasible: R = 1 - c a eps > 0 for eps < 1, c <= 1)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.origin_channel_exact",
+      "justification": "Complex qt_j = R / (a - w_j) with |w_j - a| >= R > a > 0 so a - w_j != 0; real 1 / (m : R) and a * (m + 1) / m with hm : 2 <= m; (a / R) with R > 0; exponent ((m - 1 : Nat) : R) / 2 by the literal 2."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SendovGap.origin_channel_exact",
+      "justification": "intervalIntegral of t * originQuad^(((m-1):R)/2): the base is >= (1 - (a/R) t)^2 >= 0 since |xt| <= 1 (|qt_j| <= 1), the exponent >= 1/2 > 0, so the integrand is continuous on [0, 1]; junk 0 would only shrink the right side and make the consequent harder."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.origin_channel_exact",
+      "justification": "True Nat subtraction (m - 1 : Nat) in the exponent ((m - 1 : Nat) : R) / 2, guarded by hm : 2 <= m (so m - 1 >= 1); originA/originB are applied at m + 1, so their n - 1 = m exactly."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.origin_channel_tangent_elim",
+      "justification": "A * B * (1 - xt) / (A - B) with hAB : 0 < A - B, so the denominator is strictly positive."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SendovGap.origin_channel_tangent_elim",
+      "justification": "Real.sqrt of (A - B xt)^2 + (B yt)^2, a sum of squares, so the argument is >= 0 and no junk arises."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.polarQuad",
+      "justification": "Division (1 - a^2) / R; every use has R > 0 (hR in polar_strictly_implies_gt_xtGL, polar_channel_P_R, quartic_polar_secant_majorant; R = 1 - c a eps > 0 in two_channel_boundary_feasible)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.polar_channel_P_R",
+      "justification": "Complex qt_j = R / (a - w_j) with |w_j - a| >= R > 0 so a - w_j != 0; real 1 / (m : R) with hm : 1 <= m; exponent (m : R) / 2 by the literal 2."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SendovGap.polar_channel_P_R",
+      "justification": "intervalIntegral of polarQuad^(m/2) in the consequent 1 <= integral: polarQuad >= (a - s t)^2 >= 0 when xt >= -1 (|xt| <= 1 here), continuous integrand; junk 0 would make the consequent false, never vacuous."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.polar_channel_P_R",
+      "justification": "Static false positive: X - C (a : C) is in Polynomial C and (a : C) - w j is in C."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.polar_strictly_implies_gt_xtGL",
+      "justification": "xtGL a R divides by 2 a R with ha0 : 0 < a and hR : 0 < R; polarQuad divides by R > 0; exponent (m : R) / 2 by the literal 2."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SendovGap.polar_strictly_implies_gt_xtGL",
+      "justification": "intervalIntegral appears in the hypothesis 1 <= integral; junk 0 would make the hypothesis false (theorem harder to use, not vacuously true). The integrand is continuous on [0, 1] with base >= (a - s t)^2 >= 0 for xt >= -1."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.polyRev",
+      "justification": "True Nat subtraction d - k with k ranging over Finset.range (d + 1), so k <= d and d - k is exact."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.quarter_window_third_inv_n",
+      "justification": "1 / (2 * (n : R)), 1 / (3 * (n : R)), 1 / (4 * (n : R)) with hn : 3 <= n; all denominators >= 6."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.quarter_window_third_inv_n",
+      "justification": "Static false positive: 1 - 1/(3n) and 1 - 1/(4n) are in R."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.quarticScalarPolarJ3",
+      "justification": "Denominator 4 R^3 (1 - a^2) vanishes only at R = 0 or a^2 = 1, where the junk value 0 makes the sole use (1 < J3 in quartic_scalar_polar_sharp_one_sixth) false, so junk can never help; near a = 1 with R = 1 - c a(1-a) ~ 1 the denominator is positive."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.quartic_golden_identity",
+      "justification": "Complex q_j = R / (a - w_j) with |w_j - a| >= R > 0 so a - w_j != 0; mu1, mu2 divide by the literal 3."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.quartic_golden_identity",
+      "justification": "Static false positive: all subtractions (X - C ..., (a : C) - w j, Jt and E2P combinations) are in Polynomial C or C."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.quartic_polar_secant_majorant",
+      "justification": "polarQuad divides by R with hR : 0 < R; exponent (3 : R) / 2 and coefficient 2/3 are nonzero literal denominators."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SendovGap.quartic_polar_secant_majorant",
+      "justification": "intervalIntegral of polarQuad^(3/2) appears in the hypothesis; with -1 <= xt <= 1 the base is >= 0 and the integrand continuous, and junk 0 would only falsify the hypothesis."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.quartic_scalar_polar_sharp_one_sixth",
+      "justification": "Literal 1 / 6 in the hypothesis; the J3 division is covered under quarticScalarPolarJ3 (junk 0 cannot satisfy 1 < J3)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.quartic_sendov_gap_31_100",
+      "justification": "Only the literal 31 / 100; nonzero constant."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.quartic_sendov_gap_one_sixth",
+      "justification": "Only the literal 1 / 6; nonzero constant."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.quartic_two_channel_defeat_witness",
+      "justification": "All divisions are in Q: literals 1/4, 59/228, 3/10, 31/100, 99999/100000, 999999/1000000, 1/2, 2/3, 1/4; (1 - a^2)/R, 3/R, a/R with R = 1 - c a (1 - a) ~ 1 > 0; and /(4 s1 xt) with s1 > 0, xt > 0. Exact Fraction evaluation confirms every denominator is nonzero at both c."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.quartic_two_sided_sandwich",
+      "justification": "Only the literals 31 / 100 and 3077500 / 8630697; nonzero constants."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.refute_miller_2004_three_tenths",
+      "justification": "Only the literal 3 / 10; nonzero constant."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.refute_universal_one_third",
+      "justification": "Only the literal 1 / 3; nonzero constant."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.rootCentroid",
+      "justification": "Real 1 / (n : R) is junk 0 only at n = 0, where the sum is empty anyway; every use (borceaCapRoots with n >= 3, hBorcea with n >= 2) has n >= 2."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.rootTwoVarianceSq",
+      "justification": "Real 1 / (n : R) (and via rootCentroid) is junk 0 only at n = 0; every use has n >= 2 (T41) or n >= 3 (T31)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.sc2SingleClusterE1",
+      "justification": "Static false positive: (-a) - n * alpha with a = 1 - eps, alpha = R - a, all in R."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.sc2SingleClusterMargin",
+      "justification": "Static false positive: (1 - Q0^2) - |...| is in R."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.sc2SingleClusterMargin_tendsto_slope",
+      "justification": "Function eps -> margin / eps under the filter nhdsWithin 0 (Ioi 0), so eps > 0 on the filter; literal 1 / 2 in hc. The value at eps = 0 is irrelevant."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.sc2SingleClusterMargin_tendsto_slope",
+      "justification": "Static false positive: (3 * c - 1) * n is in R."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.sc2SingleClusterQ0",
+      "justification": "Division by a = 1 - eps, zero only at eps = 1; the only uses (T29 limit at 0+, T30 for eps in (0, eps0)) live near eps = 0, where a ~ 1."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.sc2SingleClusterQ0",
+      "justification": "Static false positive: 1 - eps, 1 - c a eps, R - a and R^n - alpha^n are in R (the exponent n has no subtraction)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.sc2SingleClusterQp0",
+      "justification": "Division by a = 1 - eps, zero only at eps = 1; only used as eps -> 0+ (T29), where a ~ 1."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.sc2SingleClusterQp0",
+      "justification": "True Nat subtraction in the exponent alpha^(n - 1); every use has n >= 4 (T29), so n - 1 >= 3 and no truncation."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.sc2_single_cluster_eliminates_below_one_third",
+      "justification": "Literal 1 / 3 in hc; no variable denominator in the statement (singleClusterPoly has none)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.sc2_single_cluster_eliminates_below_one_third",
+      "justification": "Static false positive: 1 - eps and 1 - c (1 - eps) eps are in R."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SendovGap.schurCohn_step_open_disk",
+      "justification": ".natDegree appears as p.natDegree <= d; |p.coeff 0| < |p.coeff d| forces p.coeff d != 0, hence p != 0 and natDegree p = d exactly (no zero-polynomial junk; polyRev d p does not truncate)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.schurCohn_step_open_disk",
+      "justification": "Static false positive: C (conj ..) * p - C (p.coeff 0) * polyRev d p is in Polynomial C (the Nat d - k sits inside polyRev, signed off there)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.sendovGapConst",
+      "justification": "Division (1 - sendovRadius n a) / (a (1 - a)) is taken only over a with 0 < a < 1, so a(1-a) > 0."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SendovGap.sendovGapConst",
+      "justification": "sInf in the complete lattice EReal: no real-sInf default-0 junk; the value may be bottom, never top (the set is a nonempty set of real casts over a in (0, 1))."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.sendovGapConst",
+      "justification": "Static false positive: 1 - sendovRadius n a and 1 - a are in R."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SendovGap.sendovRadius",
+      "justification": "Real sSup is junk 0 on empty or unbounded sets; for n >= 2 and a in [0, 1] the set is nonempty ((X - a)^n) and bounded above by 2 (critical points in the closed disk), and every use (sendovGapConst over a in (0,1), T42 with n >= 2, T45 with n >= 3, 0 <= a <= 1/(2n)) is in that range, so T45 is not junk-vacuous."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.singleClusterPoly",
+      "justification": "Static false positive: (X + C ((R - a : R) : C))^n - C (..) is in Polynomial C and R - a is in R."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.twoChannelBdryThreshold",
+      "justification": "Denominator 6 n (n^3 - 4n^2 + 6n - 5) is positive for n >= 3 (cubic increasing since 3n^2 - 8n + 6 > 0, value 4 at n = 3); all uses have n >= 3 (T27, T40) or n >= 4 (T44)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.twoChannelBdryThreshold",
+      "justification": "Static false positive: every subtraction is between real casts, e.g. (n : R) - ((2 : Nat) : R), so n = 2 gives 0, not a truncation artefact."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.twoChannelBdryThreshold_lt_three_over_two_n",
+      "justification": "3 / (2 * (n : R)) with hn : 3 <= n; denominator >= 6; threshold denominator positive for n >= 3."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.two_channel_boundary_feasible",
+      "justification": "xiPol/xiOrig denominators 6 and n(3n - 5) > 0 for n >= 4; (m : R) / 2 and ((m - 1 : Nat) : R) / 2 by the literal 2; a / R, (1 - a^2) / R, (n - 1) / R with R = 1 - c a eps >= 1 - eps > 0 for eps < 1 and c <= 1; the outer ξ divides by 2."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SendovGap.two_channel_boundary_feasible",
+      "justification": "Real.sqrt of (A - B xt)^2 + B^2 (1 - xt^2): xi > 0 for n >= 4, c > thr(n) (xiPol(n, c) = c + (n - 5)/6 > 0: at n = 4 because c > 59/228 > 1/6, for n >= 5 because c > 0; max 0 xiOrig >= 0), so xt = 1 - xi eps in (-1, 1) for small eps and the argument is a sum of squares; the two intervalIntegrals have bases polarQuad >= (a - s t)^2 >= 0 and originQuad >= (1 - (a/R) t)^2 >= 0 with exponents (n-1)/2, (n-2)/2 >= 1, so integrands are continuous; any junk 0 would only make the consequent harder."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.two_channel_boundary_feasible",
+      "justification": "True Nat subtractions m := n - 1 and (m - 1 : Nat) with hn : 4 <= n, giving m = n - 1 >= 3 and m - 1 = n - 2 >= 2; no truncation."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.unconditional_separation_c30_lt_3_10_lt_31_100_le_c4",
+      "justification": "Only literals 7600/26477, 27086/92391, 3/10, 31/100; nonzero constant denominators, chain checked exactly."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.xiOrig",
+      "justification": "Denominator n(3n - 5) vanishes only at n = 0 (3n = 5 has no Nat solution); all uses have n >= 3."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.xiOrig",
+      "justification": "Static false positive: 2n - 3 - n^2 c, n - 1, n - 3, 3n - 5 are all in R after casting n."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.xiPol",
+      "justification": "Only division by the literal 6 in ((n : R) - 5) / 6."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.xiPol",
+      "justification": "Static false positive: (n : R) - 5 is in R."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SendovGap.xtGL",
+      "justification": "Denominator 2 a R; the only use (polar_strictly_implies_gt_xtGL) has 0 < a and 0 < R."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SendovGap.xtGL",
+      "justification": "Static false positive: R^2 + a^2 - 1 is in R."
+    }
+  ]
+}

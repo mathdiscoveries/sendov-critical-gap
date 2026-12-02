@@ -89,10 +89,6 @@ theorem poly_exists_root_of_sphere_bound (P : Polynomial ℂ) (z₀ : ℂ) {ε m
   have hge : m ≤ ‖P.eval z₀‖ := (inv_le_inv₀ hpos hm).mp hle
   linarith
 
-/-- The degree-`d` conjugate-reciprocal polynomial `p*(z) = ∑_{k=0}^d conj(p.coeff (d - k)) * z^k`. -/
-noncomputable def polyRev (d : ℕ) (p : Polynomial ℂ) : Polynomial ℂ :=
-  ∑ k ∈ Finset.range (d + 1), C (conj (p.coeff (d - k))) * X ^ k
-
 theorem polyRev_coeff (d : ℕ) (p : Polynomial ℂ) (k : ℕ) :
     (polyRev d p).coeff k = if k ≤ d then conj (p.coeff (d - k)) else 0 := by
   simp only [polyRev, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow]

@@ -32,7 +32,21 @@
     "SendovGap.polar_strictly_implies_gt_xtGL",
     "SendovGap.sc2SingleClusterMargin_tendsto_slope",
     "SendovGap.sc2_single_cluster_eliminates_below_one_third",
-    "SendovGap.borcea_two_variance_cannot_exceed_inv_n"
+    "SendovGap.borcea_two_variance_cannot_exceed_inv_n",
+    "SendovGap.polar_channel_P_R",
+    "SendovGap.origin_channel_exact",
+    "SendovGap.origin_channel_tangent_elim",
+    "SendovGap.cohn_SC2_general",
+    "SendovGap.quartic_golden_identity",
+    "SendovGap.quartic_polar_secant_majorant",
+    "SendovGap.quartic_two_channel_defeat_witness",
+    "SendovGap.schurCohn_step_open_disk",
+    "SendovGap.xiOrig_lt_xiPol_iff",
+    "SendovGap.borcea_two_variance_implies_inv_n",
+    "SendovGap.isValidSendovGapConst_iff_le_sendovGapConst",
+    "SendovGap.quartic_scalar_polar_sharp_one_sixth",
+    "SendovGap.two_channel_boundary_feasible",
+    "SendovGap.quarter_window_third_inv_n"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -12,7 +12,7 @@ public import SendovGap
 
 Pure-kernel declaration & axiom audit covering 100% of public declarations
 across every module of `SendovGap` (`Basic`, `QuarticCert`, `CubicAndQuartic`,
-`MillerCert`, `MillerRefutation`, `BoundaryAndWindows`).
+`MillerCert`, `MillerRefutation`, `BoundaryAndWindows`, `Supporting`).
 -/
 
 -- === Basic.lean (74 public declarations) ===
@@ -860,3 +860,29 @@ across every module of `SendovGap` (`Basic`, `QuarticCert`, `CubicAndQuartic`,
 #print axioms SendovGap.borceaCapRoots_twoVarianceSq
 #check @SendovGap.borcea_two_variance_cannot_exceed_inv_n
 #print axioms SendovGap.borcea_two_variance_cannot_exceed_inv_n
+
+-- === Supporting.lean (12 public declarations) ===
+#check @SendovGap.nearestCritDist
+#print axioms SendovGap.nearestCritDist
+#check @SendovGap.sendovRadius
+#print axioms SendovGap.sendovRadius
+#check @SendovGap.sendovGapConst
+#print axioms SendovGap.sendovGapConst
+#check @SendovGap.quarticScalarPolarJ3
+#print axioms SendovGap.quarticScalarPolarJ3
+#check @SendovGap.nearestCritDist_le_iff
+#print axioms SendovGap.nearestCritDist_le_iff
+#check @SendovGap.exists_hasUnitDiskRoots
+#print axioms SendovGap.exists_hasUnitDiskRoots
+#check @SendovGap.sendovRadius_le_iff
+#print axioms SendovGap.sendovRadius_le_iff
+#check @SendovGap.isValidSendovGapConst_iff_le_sendovGapConst
+#print axioms SendovGap.isValidSendovGapConst_iff_le_sendovGapConst
+#check @SendovGap.quartic_scalar_polar_sharp_one_sixth
+#print axioms SendovGap.quartic_scalar_polar_sharp_one_sixth
+#check @SendovGap.quarter_window_third_inv_n
+#print axioms SendovGap.quarter_window_third_inv_n
+#check @SendovGap.two_channel_boundary_feasible
+#print axioms SendovGap.two_channel_boundary_feasible
+#check @SendovGap.isValidSendovGapConst_neg_two_mul
+#print axioms SendovGap.isValidSendovGapConst_neg_two_mul

@@ -1,0 +1,1130 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "SendovGap.HasUnitDiskRoots",
+      "type": "Polynomial ℂ → ℕ → ℝ → Prop",
+      "value": "fun (p : Polynomial ℂ) (n : ℕ) (a : ℝ) =>\n  p.Monic ∧ p.natDegree = n ∧ 2 ≤ n ∧ 0 ≤ a ∧ a ≤ 1 ∧ p.IsRoot ↑a ∧ ∀ (z : ℂ), p.IsRoot z → ‖z‖ ≤ 1",
+      "value_typed": "fun (p : Polynomial ℂ) (n : ℕ) (a : ℝ) =>\n  p.Monic ∧ p.natDegree = n ∧ 2 ≤ n ∧ 0 ≤ a ∧ a ≤ 1 ∧ p.IsRoot (↑a : ℂ) ∧ ∀ (z : ℂ), p.IsRoot z → ‖z‖ ≤ 1"
+    },
+    {
+      "kind": "def",
+      "name": "SendovGap.IsValidSendovGapConst",
+      "type": "ℕ → ℝ → Prop",
+      "value": "fun (n : ℕ) (c : ℝ) =>\n  ∀ (p : Polynomial ℂ) (a : ℝ),\n    SendovGap.HasUnitDiskRoots p n a → SendovGap.SatisfiesSendovGap p a (1 - c * a * (1 - a))"
+    },
+    {
+      "kind": "def",
+      "name": "SendovGap.SatisfiesSendovGap",
+      "type": "Polynomial ℂ → ℝ → ℝ → Prop",
+      "value": "fun (p : Polynomial ℂ) (a R : ℝ) => ∃ (ζ : ℂ), (Polynomial.derivative p).IsRoot ζ ∧ ‖ζ - ↑a‖ ≤ R",
+      "value_typed": "fun (p : Polynomial ℂ) (a R : ℝ) =>\n  ∃ (ζ : ℂ), ((Polynomial.derivative : Polynomial ℂ → Polynomial ℂ) p).IsRoot ζ ∧ ‖ζ - (↑a : ℂ)‖ ≤ R"
+    },
+    {
+      "kind": "def",
+      "name": "SendovGap.borceaCapRoots",
+      "type": "(n : ℕ) → ℝ → Fin n → ℂ",
+      "value": "fun (n : ℕ) (a : ℝ) (k : Fin n) =>\n  if n % 2 = 1 then\n    match ↑k with\n    | 0 => ↑a\n    | 1 => SendovGap.borceaOddOmega a\n    | 2 => (starRingEnd ℂ) (SendovGap.borceaOddOmega a)\n    | j => if j % 2 = 1 then 1 else -1\n  else\n    match ↑k with\n    | 0 => ↑a\n    | 1 => -1\n    | 2 => SendovGap.borceaEvenOmega a\n    | 3 => (starRingEnd ℂ) (SendovGap.borceaEvenOmega a)\n    | j => if j % 2 = 0 then 1 else -1",
+      "value_typed": "fun (n : ℕ) (a : ℝ) (k : Fin n) =>\n  if n % 2 = 1 then\n    match (↑k : ℕ) with\n    | 0 => (↑a : ℂ)\n    | 1 => SendovGap.borceaOddOmega a\n    | 2 => (starRingEnd ℂ : ℂ → ℂ) (SendovGap.borceaOddOmega a)\n    | j => if j % 2 = 1 then 1 else -1\n  else\n    match (↑k : ℕ) with\n    | 0 => (↑a : ℂ)\n    | 1 => -1\n    | 2 => SendovGap.borceaEvenOmega a\n    | 3 => (starRingEnd ℂ : ℂ → ℂ) (SendovGap.borceaEvenOmega a)\n    | j => if j % 2 = 0 then 1 else -1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SendovGap.borceaEvenOmega",
+      "type": "ℝ → ℂ",
+      "value": "fun (a : ℝ) => { re := (1 - a) / ↑2, im := √(↑4 - (1 - a) ^ 2) / ↑2 }",
+      "value_typed": "fun (a : ℝ) => { re := (1 - a) / (↑2 : ℝ), im := √((↑4 : ℝ) - (1 - a) ^ 2) / (↑2 : ℝ) }"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SendovGap.borceaOddOmega",
+      "type": "ℝ → ℂ",
+      "value": "fun (a : ℝ) => { re := -a / ↑2, im := √(↑4 - a ^ 2) / ↑2 }",
+      "value_typed": "fun (a : ℝ) => { re := -a / (↑2 : ℝ), im := √((↑4 : ℝ) - a ^ 2) / (↑2 : ℝ) }"
+    },
+    {
+      "kind": "def",
+      "name": "SendovGap.nearestCritDist",
+      "type": "Polynomial ℂ → ℝ → ℝ",
+      "value": "fun (p : Polynomial ℂ) (a : ℝ) => sInf {r : ℝ | ∃ (ζ : ℂ), (Polynomial.derivative p).IsRoot ζ ∧ r = ‖ζ - ↑a‖}",
+      "value_typed": "fun (p : Polynomial ℂ) (a : ℝ) =>\n  sInf {r : ℝ | ∃ (ζ : ℂ), ((Polynomial.derivative : Polynomial ℂ → Polynomial ℂ) p).IsRoot ζ ∧ r = ‖ζ - (↑a : ℂ)‖}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SendovGap.originA",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (n : ℕ) (a : ℝ) => ↑(n - 1) * a ^ 2 + 1",
+      "value_typed": "fun (n : ℕ) (a : ℝ) => (↑(n - 1) : ℝ) * a ^ 2 + 1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SendovGap.originB",
+      "type": "ℕ → ℝ → ℝ → ℝ",
+      "value": "fun (n : ℕ) (a R : ℝ) => a * (↑n * R - ↑(n - 1) / R)",
+      "value_typed": "fun (n : ℕ) (a R : ℝ) => a * ((↑n : ℝ) * R - (↑(n - 1) : ℝ) / R)"
+    },
+    {
+      "kind": "def",
+      "name": "SendovGap.originQuad",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (a R xt t : ℝ) => 1 - 2 * (a / R) * xt * t + (a / R) ^ 2 * t ^ 2"
+    },
+    {
+      "equations": [
+        {
+          "name": "SendovGap.polarQuad.eq_1",
+          "statement": "∀ (a R xt t : ℝ), SendovGap.polarQuad a R xt t = a ^ 2 + 2 * a * ((1 - a ^ 2) / R) * xt * t + ((1 - a ^ 2) / R) ^ 2 * t ^ 2"
+        }
+      ],
+      "kind": "def",
+      "name": "SendovGap.polarQuad",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (a R xt t : ℝ) => a ^ 2 + 2 * a * ((1 - a ^ 2) / R) * xt * t + ((1 - a ^ 2) / R) ^ 2 * t ^ 2"
+    },
+    {
+      "kind": "def",
+      "name": "SendovGap.polyRev",
+      "type": "ℕ → Polynomial ℂ → Polynomial ℂ",
+      "value": "fun (d : ℕ) (p : Polynomial ℂ) =>\n  ∑ k ∈ Finset.range (d + 1), Polynomial.C ((starRingEnd ℂ) (p.coeff (d - k))) * Polynomial.X ^ k",
+      "value_typed": "fun (d : ℕ) (p : Polynomial ℂ) =>\n  ∑ k ∈ Finset.range (d + 1),\n    (Polynomial.C : ℂ → Polynomial ℂ) ((starRingEnd ℂ : ℂ → ℂ) ((p.coeff : ℕ → ℂ) (d - k))) * Polynomial.X ^ k"
+    },
+    {
+      "equations": [
+        {
+          "name": "SendovGap.quarticScalarPolarJ3.eq_1",
+          "statement": "∀ (a R : ℝ), SendovGap.quarticScalarPolarJ3 a R = ((a * R + (1 - a ^ 2)) ^ 4 - (a * R) ^ 4) / (4 * R ^ 3 * (1 - a ^ 2))"
+        }
+      ],
+      "kind": "def",
+      "name": "SendovGap.quarticScalarPolarJ3",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (a R : ℝ) => ((a * R + (1 - a ^ 2)) ^ 4 - (a * R) ^ 4) / (4 * R ^ 3 * (1 - a ^ 2))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SendovGap.rootCentroid",
+      "type": "{n : ℕ} → (Fin n → ℂ) → ℂ",
+      "value": "fun {n : ℕ} (z : Fin n → ℂ) => ↑(1 / ↑n) * ∑ k : Fin n, z k",
+      "value_typed": "fun {n : ℕ} (z : Fin n → ℂ) => (↑(1 / (↑n : ℝ)) : ℂ) * ∑ k : Fin n, z k"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SendovGap.rootTwoVarianceSq",
+      "type": "{n : ℕ} → (Fin n → ℂ) → ℝ",
+      "value": "fun {n : ℕ} (z : Fin n → ℂ) => 1 / ↑n * ∑ k : Fin n, ‖z k‖ ^ 2 - ‖SendovGap.rootCentroid z‖ ^ 2",
+      "value_typed": "fun {n : ℕ} (z : Fin n → ℂ) => 1 / (↑n : ℝ) * ∑ k : Fin n, ‖z k‖ ^ 2 - ‖SendovGap.rootCentroid z‖ ^ 2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SendovGap.sc2SingleClusterE1",
+      "type": "ℕ → ℝ → ℝ → ℝ",
+      "value": "fun (n : ℕ) (c ε : ℝ) =>\n  have a := 1 - ε;\n  have R := 1 - c * a * ε;\n  have α := R - a;\n  -a - ↑n * α",
+      "value_typed": "fun (n : ℕ) (c ε : ℝ) =>\n  have a := 1 - ε;\n  have R := 1 - c * a * ε;\n  have α := R - a;\n  -a - (↑n : ℝ) * α"
+    },
+    {
+      "kind": "def",
+      "name": "SendovGap.sc2SingleClusterMargin",
+      "type": "ℕ → ℝ → ℝ → ℝ",
+      "value": "fun (n : ℕ) (c ε : ℝ) =>\n  1 - SendovGap.sc2SingleClusterQ0 n c ε ^ 2 -\n    |SendovGap.sc2SingleClusterQp0 n c ε + SendovGap.sc2SingleClusterE1 n c ε * SendovGap.sc2SingleClusterQ0 n c ε|"
+    },
+    {
+      "kind": "def",
+      "name": "SendovGap.sc2SingleClusterQ0",
+      "type": "ℕ → ℝ → ℝ → ℝ",
+      "value": "fun (n : ℕ) (c ε : ℝ) =>\n  have a := 1 - ε;\n  have R := 1 - c * a * ε;\n  have α := R - a;\n  (R ^ n - α ^ n) / a"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SendovGap.sc2SingleClusterQp0",
+      "type": "ℕ → ℝ → ℝ → ℝ",
+      "value": "fun (n : ℕ) (c ε : ℝ) =>\n  have a := 1 - ε;\n  have R := 1 - c * a * ε;\n  have α := R - a;\n  (SendovGap.sc2SingleClusterQ0 n c ε - ↑n * α ^ (n - 1)) / a",
+      "value_typed": "fun (n : ℕ) (c ε : ℝ) =>\n  have a := 1 - ε;\n  have R := 1 - c * a * ε;\n  have α := R - a;\n  (SendovGap.sc2SingleClusterQ0 n c ε - (↑n : ℝ) * α ^ (n - 1)) / a"
+    },
+    {
+      "kind": "def",
+      "name": "SendovGap.sendovGapConst",
+      "type": "ℕ → EReal",
+      "value": "fun (n : ℕ) => sInf {x : EReal | ∃ (a : ℝ), 0 < a ∧ a < 1 ∧ x = ↑((1 - SendovGap.sendovRadius n a) / (a * (1 - a)))}",
+      "value_typed": "fun (n : ℕ) =>\n  sInf {x : EReal | ∃ (a : ℝ), 0 < a ∧ a < 1 ∧ x = (↑((1 - SendovGap.sendovRadius n a) / (a * (1 - a))) : EReal)}"
+    },
+    {
+      "kind": "def",
+      "name": "SendovGap.sendovRadius",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (n : ℕ) (a : ℝ) =>\n  sSup {r : ℝ | ∃ (p : Polynomial ℂ), SendovGap.HasUnitDiskRoots p n a ∧ r = SendovGap.nearestCritDist p a}"
+    },
+    {
+      "kind": "def",
+      "name": "SendovGap.singleClusterPoly",
+      "type": "ℕ → ℝ → ℝ → Polynomial ℂ",
+      "value": "fun (n : ℕ) (a R : ℝ) => (Polynomial.X + Polynomial.C ↑(R - a)) ^ n - Polynomial.C ↑(R ^ n)",
+      "value_typed": "fun (n : ℕ) (a R : ℝ) =>\n  (Polynomial.X + (Polynomial.C : ℂ → Polynomial ℂ) (↑(R - a) : ℂ)) ^ n -\n    (Polynomial.C : ℂ → Polynomial ℂ) (↑(R ^ n) : ℂ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SendovGap.twoChannelBdryThreshold",
+      "type": "ℕ → ℝ",
+      "value": "fun (n : ℕ) => (↑n - ↑2) * (↑9 * ↑n ^ 2 - ↑28 * ↑n + ↑27) / (↑6 * ↑n * (↑n ^ 3 - ↑4 * ↑n ^ 2 + ↑6 * ↑n - ↑5))",
+      "value_typed": "fun (n : ℕ) =>\n  ((↑n : ℝ) - (↑2 : ℝ)) * ((↑9 : ℝ) * (↑n : ℝ) ^ 2 - (↑28 : ℝ) * (↑n : ℝ) + (↑27 : ℝ)) /\n    ((↑6 : ℝ) * (↑n : ℝ) * ((↑n : ℝ) ^ 3 - (↑4 : ℝ) * (↑n : ℝ) ^ 2 + (↑6 : ℝ) * (↑n : ℝ) - (↑5 : ℝ)))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "SendovGap.xiOrig.eq_1",
+          "statement": "∀ (n : ℕ) (c : ℝ), SendovGap.xiOrig n c = (2 * (↑n : ℝ) - 3 - (↑n : ℝ) ^ 2 * c) * ((↑n : ℝ) - 1) * ((↑n : ℝ) - 3) / ((↑n : ℝ) * (3 * (↑n : ℝ) - 5))"
+        }
+      ],
+      "kind": "def",
+      "name": "SendovGap.xiOrig",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (n : ℕ) (c : ℝ) => (2 * ↑n - 3 - ↑n ^ 2 * c) * (↑n - 1) * (↑n - 3) / (↑n * (3 * ↑n - 5))",
+      "value_typed": "fun (n : ℕ) (c : ℝ) =>\n  (2 * (↑n : ℝ) - 3 - (↑n : ℝ) ^ 2 * c) * ((↑n : ℝ) - 1) * ((↑n : ℝ) - 3) / ((↑n : ℝ) * (3 * (↑n : ℝ) - 5))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "SendovGap.xiPol.eq_1",
+          "statement": "∀ (n : ℕ) (c : ℝ), SendovGap.xiPol n c = c + ((↑n : ℝ) - 5) / 6"
+        }
+      ],
+      "kind": "def",
+      "name": "SendovGap.xiPol",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (n : ℕ) (c : ℝ) => c + (↑n - 5) / 6",
+      "value_typed": "fun (n : ℕ) (c : ℝ) => c + ((↑n : ℝ) - 5) / 6"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SendovGap.xtGL",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (a R : ℝ) => (R ^ 2 + a ^ 2 - 1) / (↑2 * a * R)",
+      "value_typed": "fun (a R : ℝ) => (R ^ 2 + a ^ 2 - 1) / ((↑2 : ℝ) * a * R)"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "SendovGap.HasUnitDiskRoots",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SendovGap.borceaCapRoots",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SendovGap.borceaEvenOmega",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.borceaEvenOmega",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SendovGap.borceaOddOmega",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.borceaOddOmega",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SendovGap.borcea_two_variance_cannot_exceed_inv_n",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.borcea_two_variance_cannot_exceed_inv_n",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SendovGap.borcea_two_variance_implies_inv_n",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.center_window_inv_n",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.center_window_log",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.center_window_nat_log",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.center_window_nat_log",
+      "details": [
+        "Nat.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SendovGap.cubic_sendov_gap_exact",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.cubic_sendov_gap_exact",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SendovGap.cubic_sendov_gap_le_one_third",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.cubic_sendov_gap_one_third",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.isValidSendovGapConst_iff_le_sendovGapConst",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SendovGap.miller_nonconj_qi_n12",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.miller_upper_n11",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.miller_upper_n12",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.miller_upper_n15",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.miller_upper_n20",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.miller_upper_n25",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.miller_upper_n30",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.miller_upper_n4",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.miller_upper_n5",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.miller_upper_n6",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.miller_upper_n8",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.nearestCritDist",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SendovGap.originA",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SendovGap.originB",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.originB",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SendovGap.originQuad",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.origin_channel_exact",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.origin_channel_exact",
+      "details": [
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SendovGap.origin_channel_exact",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SendovGap.origin_channel_tangent_elim",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.origin_channel_tangent_elim",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SendovGap.polarQuad",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.polar_channel_P_R",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.polar_channel_P_R",
+      "details": [
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SendovGap.polar_strictly_implies_gt_xtGL",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.polar_strictly_implies_gt_xtGL",
+      "details": [
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SendovGap.polyRev",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SendovGap.quarter_window_third_inv_n",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.quarticScalarPolarJ3",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.quartic_golden_identity",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.quartic_polar_secant_majorant",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.quartic_polar_secant_majorant",
+      "details": [
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SendovGap.quartic_scalar_polar_sharp_one_sixth",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.quartic_sendov_gap_31_100",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.quartic_sendov_gap_one_sixth",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.quartic_two_channel_defeat_witness",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.quartic_two_sided_sandwich",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.refute_miller_2004_three_tenths",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.refute_universal_one_third",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.rootCentroid",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.rootTwoVarianceSq",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.sc2SingleClusterMargin_tendsto_slope",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.sc2SingleClusterQ0",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.sc2SingleClusterQp0",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.sc2SingleClusterQp0",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SendovGap.sc2_single_cluster_eliminates_below_one_third",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.schurCohn_step_open_disk",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SendovGap.sendovGapConst",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.sendovGapConst",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SendovGap.sendovRadius",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SendovGap.twoChannelBdryThreshold",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.twoChannelBdryThreshold_lt_three_over_two_n",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.two_channel_boundary_feasible",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.two_channel_boundary_feasible",
+      "details": [
+        "Real.sqrt",
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SendovGap.two_channel_boundary_feasible",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SendovGap.unconditional_separation_c30_lt_3_10_lt_31_100_le_c4",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.xiOrig",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.xiPol",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SendovGap.xtGL",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SendovGap.borcea_two_variance_cannot_exceed_inv_n",
+      "statement": "∀ {n : ℕ}, 3 ≤ n → ∀ {c : ℝ}, 1 / ↑n < c → ∃ a ∈ Set.Ioo 0 1, 1 - c * a * (1 - a) < √(SendovGap.rootTwoVarianceSq (SendovGap.borceaCapRoots n a))",
+      "statement_sha256": "5519ef982a7418943b261b78bc55050afebd2d1ec16ad9c062d9a3b967cf1ce3",
+      "statement_typed": "∀ {n : ℕ}, 3 ≤ n → ∀ {c : ℝ}, 1 / (↑n : ℝ) < c → ∃ a ∈ Set.Ioo 0 1, 1 - c * a * (1 - a) < √(SendovGap.rootTwoVarianceSq (SendovGap.borceaCapRoots n a))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SendovGap.borcea_two_variance_implies_inv_n",
+      "statement": "∀ (n : ℕ), 2 ≤ n → (∀ (p : Polynomial ℂ) (a : ℝ), SendovGap.HasUnitDiskRoots p n a → ∀ (z : Fin n → ℂ), p = ∏ k : Fin n, (Polynomial.X - Polynomial.C (z k)) → ∃ (ζ : ℂ), (Polynomial.derivative p).IsRoot ζ ∧ ‖ζ - ↑a‖ ^ 2 ≤ SendovGap.rootTwoVarianceSq z) → SendovGap.IsValidSendovGapConst n (1 / ↑n)",
+      "statement_sha256": "5b24b9dcc7a6f9cf4658f611c3684bddec2779102a5166386ad9d7640de9f559",
+      "statement_typed": "∀ (n : ℕ), 2 ≤ n → (∀ (p : Polynomial ℂ) (a : ℝ), SendovGap.HasUnitDiskRoots p n a → ∀ (z : Fin n → ℂ), p = ∏ k : Fin n, (Polynomial.X - (Polynomial.C : ℂ → Polynomial ℂ) (z k)) → ∃ (ζ : ℂ), ((Polynomial.derivative : Polynomial ℂ → Polynomial ℂ) p).IsRoot ζ ∧ ‖ζ - (↑a : ℂ)‖ ^ 2 ≤ SendovGap.rootTwoVarianceSq z) → SendovGap.IsValidSendovGapConst n (1 / (↑n : ℝ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SendovGap.center_window_inv_n",
+      "statement": "∀ {n : ℕ}, 2 ≤ n → ∀ {p : Polynomial ℂ} {a : ℝ}, SendovGap.HasUnitDiskRoots p n a → a ≤ 1 / ↑n → SendovGap.SatisfiesSendovGap p a (1 - 1 / 2 * a * (1 - a))",
+      "statement_sha256": "27cb939e970a148f0028c27493c8271f8b0f9c480b285177b5e9015e765b930c",
+      "statement_typed": "∀ {n : ℕ}, 2 ≤ n → ∀ {p : Polynomial ℂ} {a : ℝ}, SendovGap.HasUnitDiskRoots p n a → a ≤ 1 / (↑n : ℝ) → SendovGap.SatisfiesSendovGap p a (1 - 1 / 2 * a * (1 - a))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SendovGap.center_window_log",
+      "statement": "∀ {n k : ℕ}, 6 ≤ n → 1 ≤ k → 2 * 3 ^ k ≤ n → ∀ {p : Polynomial ℂ} {a : ℝ}, SendovGap.HasUnitDiskRoots p n a → a ≤ ↑k / (2 * ↑n) → SendovGap.SatisfiesSendovGap p a (1 - 1 / 2 * a * (1 - a))",
+      "statement_sha256": "817ddb9eb2aef77f458a820cfd1fa283d54bafe153c44d48c1c78cd425fa6149",
+      "statement_typed": "∀ {n k : ℕ}, 6 ≤ n → 1 ≤ k → 2 * 3 ^ k ≤ n → ∀ {p : Polynomial ℂ} {a : ℝ}, SendovGap.HasUnitDiskRoots p n a → a ≤ (↑k : ℝ) / (2 * (↑n : ℝ)) → SendovGap.SatisfiesSendovGap p a (1 - 1 / 2 * a * (1 - a))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SendovGap.center_window_nat_log",
+      "statement": "∀ {n : ℕ}, 6 ≤ n → ∀ {p : Polynomial ℂ} {a : ℝ}, SendovGap.HasUnitDiskRoots p n a → a ≤ ↑(Nat.log 3 (n / 2)) / (2 * ↑n) → SendovGap.SatisfiesSendovGap p a (1 - 1 / 2 * a * (1 - a))",
+      "statement_sha256": "181a8b1d8c1dcc7c65ed274569d3dba7bcdc3ef834418cbc12a52f894e3b9293",
+      "statement_typed": "∀ {n : ℕ}, 6 ≤ n → ∀ {p : Polynomial ℂ} {a : ℝ}, SendovGap.HasUnitDiskRoots p n a → a ≤ (↑(Nat.log 3 (n / 2)) : ℝ) / (2 * (↑n : ℝ)) → SendovGap.SatisfiesSendovGap p a (1 - 1 / 2 * a * (1 - a))"
+    },
+    {
+      "name": "SendovGap.cohn_SC2_general",
+      "statement": "∀ {m : ℕ} (z : Fin m → ℂ), (∀ (j : Fin m), ‖z j‖ ≤ 1) → ‖∑ j : Fin m, ∏ k ∈ Finset.univ.erase j, z k - (starRingEnd ℂ) (∑ j : Fin m, z j) * ∏ j : Fin m, z j‖ ≤ 1 - ‖∏ j : Fin m, z j‖ ^ 2",
+      "statement_sha256": "7f2deb50134fc0f49aed6f058fbb7ccc491c5340ccc28a9950a8761e006247d4",
+      "statement_typed": "∀ {m : ℕ} (z : Fin m → ℂ), (∀ (j : Fin m), ‖z j‖ ≤ 1) → ‖∑ j : Fin m, ∏ k ∈ Finset.univ.erase j, z k - (starRingEnd ℂ : ℂ → ℂ) (∑ j : Fin m, z j) * ∏ j : Fin m, z j‖ ≤ 1 - ‖∏ j : Fin m, z j‖ ^ 2"
+    },
+    {
+      "name": "SendovGap.cubic_sendov_gap_exact",
+      "statement": "sSup {c : ℝ | SendovGap.IsValidSendovGapConst 3 c} = 1 / 3",
+      "statement_sha256": "3624514589465ee0994cd30e446c7fce990df49f9fd3a48ba7f0efc20b265f86"
+    },
+    {
+      "name": "SendovGap.cubic_sendov_gap_le_one_third",
+      "statement": "∀ (c : ℝ), SendovGap.IsValidSendovGapConst 3 c → c ≤ 1 / 3",
+      "statement_sha256": "c54af1862c90a283561786327d91f280cd1686ebb9c6d55ed323653d5350ca7b"
+    },
+    {
+      "name": "SendovGap.cubic_sendov_gap_one_third",
+      "statement": "SendovGap.IsValidSendovGapConst 3 (1 / 3)",
+      "statement_sha256": "718abf0645c910470be3e51ace739c9699949aee7a64a55e37e992c4c4feebf6"
+    },
+    {
+      "name": "SendovGap.gauss_lucas_unit_disk",
+      "statement": "∀ {p : Polynomial ℂ} {n : ℕ} {a : ℝ}, SendovGap.HasUnitDiskRoots p n a → ∀ {w : ℂ}, (Polynomial.derivative p).IsRoot w → ‖w‖ ≤ 1",
+      "statement_sha256": "b973bc0417086c4e684dc20b0feb088ba789ba41095a6632a534444c558e1c6e",
+      "statement_typed": "∀ {p : Polynomial ℂ} {n : ℕ} {a : ℝ}, SendovGap.HasUnitDiskRoots p n a → ∀ {w : ℂ}, ((Polynomial.derivative : Polynomial ℂ → Polynomial ℂ) p).IsRoot w → ‖w‖ ≤ 1"
+    },
+    {
+      "name": "SendovGap.isValidSendovGapConst_iff_le_sendovGapConst",
+      "statement": "∀ {n : ℕ}, 2 ≤ n → (∀ (c : ℝ), SendovGap.IsValidSendovGapConst n c ↔ ↑c ≤ SendovGap.sendovGapConst n) ∧ (∀ (U : ℝ), (∀ (c : ℝ), SendovGap.IsValidSendovGapConst n c → c ≤ U) → SendovGap.sendovGapConst n ≤ ↑U) ∧ ({c : ℝ | SendovGap.IsValidSendovGapConst n c}.Nonempty → ↑(sSup {c : ℝ | SendovGap.IsValidSendovGapConst n c}) = SendovGap.sendovGapConst n)",
+      "statement_sha256": "5798503b3ec6c5810ba35e3dc57f7e2d3bf9494cca37d25c8a1a6e4dd5285e90",
+      "statement_typed": "∀ {n : ℕ}, 2 ≤ n → (∀ (c : ℝ), SendovGap.IsValidSendovGapConst n c ↔ (↑c : EReal) ≤ SendovGap.sendovGapConst n) ∧ (∀ (U : ℝ), (∀ (c : ℝ), SendovGap.IsValidSendovGapConst n c → c ≤ U) → SendovGap.sendovGapConst n ≤ (↑U : EReal)) ∧ ({c : ℝ | SendovGap.IsValidSendovGapConst n c}.Nonempty → (↑(sSup {c : ℝ | SendovGap.IsValidSendovGapConst n c}) : EReal) = SendovGap.sendovGapConst n)"
+    },
+    {
+      "name": "SendovGap.miller_nonconj_qi_n12",
+      "statement": "∃ (p : Polynomial ℂ), SendovGap.HasUnitDiskRoots p 12 (789 / 800) ∧ (∃ (k : ℕ), (p.coeff k).im ≠ 0) ∧ (∀ (ζ : ℂ), (Polynomial.derivative p).IsRoot ζ → 198969 / 200000 ≤ ‖ζ - ↑(789 / 800)‖) ∧ ∀ (c : ℝ), SendovGap.IsValidSendovGapConst 12 c → c ≤ 16496 / 43395",
+      "statement_sha256": "e4b9ddcfe31a4e33436ff3bad29e5dcd7eb6282de193373099f887c78ae2718a",
+      "statement_typed": "∃ (p : Polynomial ℂ), SendovGap.HasUnitDiskRoots p 12 (789 / 800) ∧ (∃ (k : ℕ), ((p.coeff : ℕ → ℂ) k).im ≠ 0) ∧ (∀ (ζ : ℂ), ((Polynomial.derivative : Polynomial ℂ → Polynomial ℂ) p).IsRoot ζ → 198969 / 200000 ≤ ‖ζ - (↑(789 / 800) : ℂ)‖) ∧ ∀ (c : ℝ), SendovGap.IsValidSendovGapConst 12 c → c ≤ 16496 / 43395"
+    },
+    {
+      "name": "SendovGap.miller_upper_n11",
+      "statement": "∀ (c : ℝ), SendovGap.IsValidSendovGapConst 11 c → c ≤ 1056975 / 3253639",
+      "statement_sha256": "6baff0f6e313febfd0efdea2edbc45ea987e17bad7d3d7c199d07dd3108fcca1"
+    },
+    {
+      "name": "SendovGap.miller_upper_n12",
+      "statement": "∀ (c : ℝ), SendovGap.IsValidSendovGapConst 12 c → c ≤ 690425 / 2092479",
+      "statement_sha256": "fcc4e3efb3e29fa63003097375a102ced033c04b1c7207d3157895730c2b54d1"
+    },
+    {
+      "name": "SendovGap.miller_upper_n15",
+      "statement": "∀ (c : ℝ), SendovGap.IsValidSendovGapConst 15 c → c ≤ 7150 / 22899",
+      "statement_sha256": "621dd85b10341a83bf63e76ea68b1af18d64970f98aa8913cf0dd981909f5cfe"
+    },
+    {
+      "name": "SendovGap.miller_upper_n20",
+      "statement": "∀ (c : ℝ), SendovGap.IsValidSendovGapConst 20 c → c ≤ 835000 / 2749359",
+      "statement_sha256": "2bf829ee4d28d76015b0ee6126ca7bfd8853e00598e0a6b7fd6d1876b345be87"
+    },
+    {
+      "name": "SendovGap.miller_upper_n25",
+      "statement": "∀ (c : ℝ), SendovGap.IsValidSendovGapConst 25 c → c ≤ 27086 / 92391",
+      "statement_sha256": "05047887c0f041e630593950dc60084ca23033b77b322746f2468520d920fd8b"
+    },
+    {
+      "name": "SendovGap.miller_upper_n30",
+      "statement": "∀ (c : ℝ), SendovGap.IsValidSendovGapConst 30 c → c ≤ 7600 / 26477",
+      "statement_sha256": "09a85d24e9b225a4723b0dfec33a5ddf9b8fa5fdd2a5d438c6ab3cd2c0071fd1"
+    },
+    {
+      "name": "SendovGap.miller_upper_n4",
+      "statement": "∀ (c : ℝ), SendovGap.IsValidSendovGapConst 4 c → c ≤ 3077500 / 8630697",
+      "statement_sha256": "1d4c75f2bd3dba2b6446aab011fa03604dbb0fd0046801cbaf82161aa4ae8f22"
+    },
+    {
+      "name": "SendovGap.miller_upper_n5",
+      "statement": "∀ (c : ℝ), SendovGap.IsValidSendovGapConst 5 c → c ≤ 318000 / 999799",
+      "statement_sha256": "4c684370634a5e927acef338215f0d63b530fe84976c368c4b2f4c216c7bd7de"
+    },
+    {
+      "name": "SendovGap.miller_upper_n6",
+      "statement": "∀ (c : ℝ), SendovGap.IsValidSendovGapConst 6 c → c ≤ 96250 / 262461",
+      "statement_sha256": "592178a11c2bb26e3581b7bcd5ccbc1444f7e7e1926c1e1c2902630324834fbb"
+    },
+    {
+      "name": "SendovGap.miller_upper_n8",
+      "statement": "∀ (c : ℝ), SendovGap.IsValidSendovGapConst 8 c → c ≤ 213125 / 621072",
+      "statement_sha256": "32cc21b2fe3fc43110266a3e678cd41d1e57d18ab85b0734e5719264d430c1ea"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℂ",
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SendovGap.origin_channel_exact",
+      "statement": "∀ {p : Polynomial ℂ} {m : ℕ} {a R : ℝ} {z w : Fin m → ℂ},\n  2 ≤ m →\n    0 < a →\n      a < R →\n        R ≤ 1 →\n          p = (Polynomial.X - Polynomial.C ↑a) * ∏ k : Fin m, (Polynomial.X - Polynomial.C (z k)) →\n            Polynomial.derivative p = Polynomial.C ↑(m + 1) * ∏ j : Fin m, (Polynomial.X - Polynomial.C (w j)) →\n              (∀ (k : Fin m), ‖z k‖ ≤ 1) →\n                (∀ (j : Fin m), R ≤ ‖w j - ↑a‖) →\n                  have qt := fun (j : Fin m) => ↑R / (↑a - w j);\n                  have mu := ↑(1 / ↑m) * ∑ j : Fin m, qt j;\n                  have xt := mu.re;\n                  have Jt := (∏ j : Fin m, qt j) * ∏ k : Fin m, z k;\n                  have WR := ↑(SendovGap.originA (m + 1) a) - ↑(SendovGap.originB (m + 1) a R) * mu;\n                  ↑(m + 1) * R ^ m ≤ ‖Jt‖ * ‖WR‖ + a * ↑(m + 1) / ↑m * (1 - ‖Jt‖ ^ 2) + ↑(m + 1) * ↑m * R ^ m * (a / R) ^ 2 * ∫ (t : ℝ) in 0..1, t * SendovGap.originQuad a R xt t ^ (↑(m - 1) / 2)",
+      "statement_sha256": "b2b65089c08ea9ec3604c0ad24989f7ba288ddf89414ddc0b99db3f3597d57dc",
+      "statement_typed": "∀ {p : Polynomial ℂ} {m : ℕ} {a R : ℝ} {z w : Fin m → ℂ},\n  2 ≤ m →\n    0 < a →\n      a < R →\n        R ≤ 1 →\n          p = (Polynomial.X - (Polynomial.C : ℂ → Polynomial ℂ) (↑a : ℂ)) * ∏ k : Fin m, (Polynomial.X - (Polynomial.C : ℂ → Polynomial ℂ) (z k)) →\n            (Polynomial.derivative : Polynomial ℂ → Polynomial ℂ) p = (Polynomial.C : ℂ → Polynomial ℂ) (↑(m + 1) : ℂ) * ∏ j : Fin m, (Polynomial.X - (Polynomial.C : ℂ → Polynomial ℂ) (w j)) →\n              (∀ (k : Fin m), ‖z k‖ ≤ 1) →\n                (∀ (j : Fin m), R ≤ ‖w j - (↑a : ℂ)‖) →\n                  have qt := fun (j : Fin m) => (↑R : ℂ) / ((↑a : ℂ) - w j);\n                  have mu := (↑(1 / (↑m : ℝ)) : ℂ) * ∑ j : Fin m, qt j;\n                  have xt := mu.re;\n                  have Jt := (∏ j : Fin m, qt j) * ∏ k : Fin m, z k;\n                  have WR := (↑(SendovGap.originA (m + 1) a) : ℂ) - (↑(SendovGap.originB (m + 1) a R) : ℂ) * mu;\n                  (↑(m + 1) : ℝ) * R ^ m ≤ ‖Jt‖ * ‖WR‖ + a * (↑(m + 1) : ℝ) / (↑m : ℝ) * (1 - ‖Jt‖ ^ 2) + (↑(m + 1) : ℝ) * (↑m : ℝ) * R ^ m * (a / R) ^ 2 * ∫ (t : ℝ) in 0..1, t * SendovGap.originQuad a R xt t ^ ((↑(m - 1) : ℝ) / 2)"
+    },
+    {
+      "name": "SendovGap.origin_channel_tangent_elim",
+      "statement": "∀ {A B xt yt P cJ : ℝ}, xt ^ 2 + yt ^ 2 ≤ 1 → 0 ≤ P → P ≤ 1 → 0 ≤ A → 0 ≤ B → 0 < A - B → 0 ≤ cJ → 2 * cJ ≤ A - B → P * √((A - B * xt) ^ 2 + (B * yt) ^ 2) + cJ * (1 - P ^ 2) ≤ A - B + A * B * (1 - xt) / (A - B)",
+      "statement_sha256": "5f04330235ca010de617c9634c68740c4c674adcf80fa13d8da5bf3f348f1b98"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℂ",
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SendovGap.polar_channel_P_R",
+      "statement": "∀ {p : Polynomial ℂ} {m : ℕ} {a R : ℝ} {z w : Fin m → ℂ},\n  1 ≤ m →\n    0 < a →\n      a < 1 →\n        0 < R →\n          p = (Polynomial.X - Polynomial.C ↑a) * ∏ k : Fin m, (Polynomial.X - Polynomial.C (z k)) →\n            Polynomial.derivative p = Polynomial.C ↑(m + 1) * ∏ j : Fin m, (Polynomial.X - Polynomial.C (w j)) →\n              (∀ (k : Fin m), ‖z k‖ ≤ 1) →\n                (∀ (j : Fin m), R ≤ ‖w j - ↑a‖) →\n                  have qt := fun (j : Fin m) => ↑R / (↑a - w j);\n                  have xt := 1 / ↑m * ∑ j : Fin m, (qt j).re;\n                  1 ≤ ∫ (t : ℝ) in 0..1, SendovGap.polarQuad a R xt t ^ (↑m / 2)",
+      "statement_sha256": "2461b3b556ccdb571672097aa3eb3ee2c6259bb1885c860da5efd62634831953",
+      "statement_typed": "∀ {p : Polynomial ℂ} {m : ℕ} {a R : ℝ} {z w : Fin m → ℂ},\n  1 ≤ m →\n    0 < a →\n      a < 1 →\n        0 < R →\n          p = (Polynomial.X - (Polynomial.C : ℂ → Polynomial ℂ) (↑a : ℂ)) * ∏ k : Fin m, (Polynomial.X - (Polynomial.C : ℂ → Polynomial ℂ) (z k)) →\n            (Polynomial.derivative : Polynomial ℂ → Polynomial ℂ) p = (Polynomial.C : ℂ → Polynomial ℂ) (↑(m + 1) : ℂ) * ∏ j : Fin m, (Polynomial.X - (Polynomial.C : ℂ → Polynomial ℂ) (w j)) →\n              (∀ (k : Fin m), ‖z k‖ ≤ 1) →\n                (∀ (j : Fin m), R ≤ ‖w j - (↑a : ℂ)‖) →\n                  have qt := fun (j : Fin m) => (↑R : ℂ) / ((↑a : ℂ) - w j);\n                  have xt := 1 / (↑m : ℝ) * ∑ j : Fin m, (qt j).re;\n                  1 ≤ ∫ (t : ℝ) in 0..1, SendovGap.polarQuad a R xt t ^ ((↑m : ℝ) / 2)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SendovGap.polar_strictly_implies_gt_xtGL",
+      "statement": "∀ {m : ℕ} {a R xt : ℝ}, 1 ≤ m → 0 < a → a < 1 → 0 < R → -1 ≤ SendovGap.xtGL a R → -1 ≤ xt → 1 ≤ ∫ (t : ℝ) in 0..1, SendovGap.polarQuad a R xt t ^ (↑m / 2) → SendovGap.xtGL a R < xt",
+      "statement_sha256": "8d5c8d29b731ad49e732ca9e0aec09baa1305fcfc7a707c137ed40b735bdccf7",
+      "statement_typed": "∀ {m : ℕ} {a R xt : ℝ}, 1 ≤ m → 0 < a → a < 1 → 0 < R → -1 ≤ SendovGap.xtGL a R → -1 ≤ xt → 1 ≤ ∫ (t : ℝ) in 0..1, SendovGap.polarQuad a R xt t ^ ((↑m : ℝ) / 2) → SendovGap.xtGL a R < xt"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SendovGap.quarter_window_third_inv_n",
+      "statement": "∀ {n : ℕ}, 3 ≤ n → ∀ {a : ℝ}, 0 ≤ a → a ≤ 1 / (2 * ↑n) → SendovGap.sendovRadius n a ≤ 1 - 1 / (3 * ↑n) ∧ SendovGap.sendovRadius n a < 1 - 1 / (4 * ↑n)",
+      "statement_sha256": "194ecfed06f7165ef748977ce3c01e7ec53347255c0b77ca002072916ca857ce",
+      "statement_typed": "∀ {n : ℕ}, 3 ≤ n → ∀ {a : ℝ}, 0 ≤ a → a ≤ 1 / (2 * (↑n : ℝ)) → SendovGap.sendovRadius n a ≤ 1 - 1 / (3 * (↑n : ℝ)) ∧ SendovGap.sendovRadius n a < 1 - 1 / (4 * (↑n : ℝ))"
+    },
+    {
+      "name": "SendovGap.quartic_golden_identity",
+      "statement": "∀ {p : Polynomial ℂ} {a R : ℝ} {z w : Fin 3 → ℂ},\n  0 < R →\n    p = (Polynomial.X - Polynomial.C ↑a) * ∏ k : Fin 3, (Polynomial.X - Polynomial.C (z k)) →\n      Polynomial.derivative p = Polynomial.C 4 * ∏ j : Fin 3, (Polynomial.X - Polynomial.C (w j)) →\n        (∀ (k : Fin 3), ‖z k‖ ≤ 1) →\n          (∀ (j : Fin 3), R ≤ ‖w j - ↑a‖) →\n            have q := fun (j : Fin 3) => ↑R / (↑a - w j);\n            have μ₁ := (q 0 + q 1 + q 2) / 3;\n            have μ₂ := (q 0 * q 1 + q 1 * q 2 + q 2 * q 0) / 3;\n            have Pi_ := q 0 * q 1 * q 2;\n            have Jt := 4 * ↑R ^ 3 - 6 * ↑a * ↑R ^ 2 * μ₁ + 4 * ↑a ^ 2 * ↑R * μ₂ - ↑a ^ 3 * Pi_;\n            have E2P := 6 * ↑R ^ 2 * μ₁ - 8 * ↑a * ↑R * μ₂ + 3 * ↑a ^ 2 * Pi_;\n            have CE1_bar := 3 * ↑a * (starRingEnd ℂ) Pi_ - 4 * ↑R * (starRingEnd ℂ) μ₂;\n            ‖(starRingEnd ℂ) Pi_ * E2P + CE1_bar * Jt‖ ≤ ‖Pi_‖ ^ 2 - ‖Jt‖ ^ 2",
+      "statement_sha256": "b2b1f06c8e114c7da8203ed8fb8b17f819f382f9f3d850c214a256f0bf3e3b72",
+      "statement_typed": "∀ {p : Polynomial ℂ} {a R : ℝ} {z w : Fin 3 → ℂ},\n  0 < R →\n    p = (Polynomial.X - (Polynomial.C : ℂ → Polynomial ℂ) (↑a : ℂ)) * ∏ k : Fin 3, (Polynomial.X - (Polynomial.C : ℂ → Polynomial ℂ) (z k)) →\n      (Polynomial.derivative : Polynomial ℂ → Polynomial ℂ) p = (Polynomial.C : ℂ → Polynomial ℂ) 4 * ∏ j : Fin 3, (Polynomial.X - (Polynomial.C : ℂ → Polynomial ℂ) (w j)) →\n        (∀ (k : Fin 3), ‖z k‖ ≤ 1) →\n          (∀ (j : Fin 3), R ≤ ‖w j - (↑a : ℂ)‖) →\n            have q := fun (j : Fin 3) => (↑R : ℂ) / ((↑a : ℂ) - w j);\n            have μ₁ := (q 0 + q 1 + q 2) / 3;\n            have μ₂ := (q 0 * q 1 + q 1 * q 2 + q 2 * q 0) / 3;\n            have Pi_ := q 0 * q 1 * q 2;\n            have Jt := 4 * (↑R : ℂ) ^ 3 - 6 * (↑a : ℂ) * (↑R : ℂ) ^ 2 * μ₁ + 4 * (↑a : ℂ) ^ 2 * (↑R : ℂ) * μ₂ - (↑a : ℂ) ^ 3 * Pi_;\n            have E2P := 6 * (↑R : ℂ) ^ 2 * μ₁ - 8 * (↑a : ℂ) * (↑R : ℂ) * μ₂ + 3 * (↑a : ℂ) ^ 2 * Pi_;\n            have CE1_bar := 3 * (↑a : ℂ) * (starRingEnd ℂ : ℂ → ℂ) Pi_ - 4 * (↑R : ℂ) * (starRingEnd ℂ : ℂ → ℂ) μ₂;\n            ‖(starRingEnd ℂ : ℂ → ℂ) Pi_ * E2P + CE1_bar * Jt‖ ≤ ‖Pi_‖ ^ 2 - ‖Jt‖ ^ 2"
+    },
+    {
+      "name": "SendovGap.quartic_polar_secant_majorant",
+      "statement": "∀ {a R xt : ℝ}, 0 < a → a < 1 → 0 < R → -1 ≤ xt → xt ≤ 1 → 1 ≤ ∫ (t : ℝ) in 0..1, SendovGap.polarQuad a R xt t ^ (3 / 2) → 12 * R ^ 3 * (1 - a ^ 3) ≤ 18 * a ^ 2 * R ^ 2 * (1 - a ^ 2) * xt + 12 * a * R * (1 - a ^ 2) ^ 2 * (xt + 2 / 3 * (1 - xt) ^ 2) + 3 * (1 - a ^ 2) ^ 3",
+      "statement_sha256": "b01da4ddce4efcf5609cc20df00d42a8c875a1e3d52b3001025ac58f79a4a728"
+    },
+    {
+      "name": "SendovGap.quartic_scalar_polar_sharp_one_sixth",
+      "statement": "∀ {c : ℝ}, 1 / 6 < c → ∃ a₀ < 1, ∀ a ∈ Set.Ioo a₀ 1, 1 < SendovGap.quarticScalarPolarJ3 a (1 - c * a * (1 - a))",
+      "statement_sha256": "a29478c044f1d1f39398f3e68ae3a894bb50c24767a482bc5b8a17783c47e5b4"
+    },
+    {
+      "name": "SendovGap.quartic_sendov_gap_31_100",
+      "statement": "SendovGap.IsValidSendovGapConst 4 (31 / 100)",
+      "statement_sha256": "2a4fa2e3fae991d42ae099121070feb8145606997aa30f63e73d270a6c0eee72"
+    },
+    {
+      "name": "SendovGap.quartic_sendov_gap_one_sixth",
+      "statement": "SendovGap.IsValidSendovGapConst 4 (1 / 6)",
+      "statement_sha256": "b0bd7325ef6e39c5503fbb029742c4005414011e7d80fb755d2983f5e1aa3561"
+    },
+    {
+      "name": "SendovGap.quartic_two_channel_defeat_witness",
+      "statement": "1 / 4 < 59 / 228 ∧\n  59 / 228 < 3 / 10 ∧\n    3 / 10 < 31 / 100 ∧\n      ∀ c ∈ [3 / 10, 31 / 100],\n        have a := 99999 / 100000;\n        have xt := 999999 / 1000000;\n        have R := 1 - c * a * (1 - a);\n        have s1 := (1 - a ^ 2) / R;\n        have pol_lb := ((a + s1 * xt) ^ 4 - a ^ 4) / (4 * s1 * xt);\n        have A := 3 * a ^ 2 + 1;\n        have B := a * (4 * R - 3 / R);\n        have w_sq := A ^ 2 - 2 * A * B * xt + B ^ 2;\n        have at_ := a / R;\n        have orig_int := 12 * R * a ^ 2 * (1 / 2 - 2 / 3 * at_ * xt + 1 / 4 * at_ ^ 2);\n        have rem := 4 * R ^ 3 - orig_int;\n        1 < pol_lb ∧ (rem ≤ 0 ∨ rem ^ 2 < w_sq)",
+      "statement_sha256": "31f32e084137c35cac90d900fc68886d601036ec6c7d2e59f291732eb396862d"
+    },
+    {
+      "name": "SendovGap.quartic_two_sided_sandwich",
+      "statement": "SendovGap.IsValidSendovGapConst 4 (31 / 100) ∧ ∀ (c : ℝ), SendovGap.IsValidSendovGapConst 4 c → c ≤ 3077500 / 8630697",
+      "statement_sha256": "b8a78baf2b27d302b94efc261b66abff34047f4051522e46dc236e11a10856ca"
+    },
+    {
+      "name": "SendovGap.refute_miller_2004_three_tenths",
+      "statement": "¬∀ n ≥ 2, SendovGap.IsValidSendovGapConst n (3 / 10)",
+      "statement_sha256": "8d5294db133b6812b20d4056c819829d7a49ce282fd5e13f50bdec5016e34a3b"
+    },
+    {
+      "name": "SendovGap.refute_universal_one_third",
+      "statement": "¬∀ n ≥ 3, SendovGap.IsValidSendovGapConst n (1 / 3)",
+      "statement_sha256": "2c0a6896d8bb58da55f375f4655b4c554bba8ee397dd7c172997b943b386ca57"
+    },
+    {
+      "name": "SendovGap.satisfiesSendovGap_one",
+      "statement": "∀ {p : Polynomial ℂ} {n : ℕ}, SendovGap.HasUnitDiskRoots p n 1 → SendovGap.SatisfiesSendovGap p 1 1",
+      "statement_sha256": "19fe6d0e407d6e15333ea3fa3ccb0dc4eeb9f87908da030dd324889b05641260"
+    },
+    {
+      "name": "SendovGap.satisfiesSendovGap_zero",
+      "statement": "∀ {p : Polynomial ℂ} {n : ℕ}, SendovGap.HasUnitDiskRoots p n 0 → SendovGap.SatisfiesSendovGap p 0 1",
+      "statement_sha256": "fd70fdbdfb84c7ffd22fad89ab0b43d4173dc3e8bb2ac957d3e552223d9e0a73"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SendovGap.sc2SingleClusterMargin_tendsto_slope",
+      "statement": "∀ {n : ℕ}, 4 ≤ n → ∀ {c : ℝ}, c < 1 / 2 → Filter.Tendsto (fun (ε : ℝ) => SendovGap.sc2SingleClusterMargin n c ε / ε) (nhdsWithin 0 (Set.Ioi 0)) (nhds ((3 * c - 1) * ↑n))",
+      "statement_sha256": "2b24e47466273e920d5c3268bf0b411dc282295cd0fa35e64f864a69761da7bf",
+      "statement_typed": "∀ {n : ℕ}, 4 ≤ n → ∀ {c : ℝ}, c < 1 / 2 → Filter.Tendsto (fun (ε : ℝ) => SendovGap.sc2SingleClusterMargin n c ε / ε) (nhdsWithin 0 (Set.Ioi 0)) (nhds ((3 * c - 1) * (↑n : ℝ)))"
+    },
+    {
+      "name": "SendovGap.sc2_single_cluster_eliminates_below_one_third",
+      "statement": "∀ {n : ℕ}, 4 ≤ n → ∀ {c : ℝ}, c < 1 / 3 → ∃ ε₀ > 0, ∀ ε ∈ Set.Ioo 0 ε₀, ¬SendovGap.HasUnitDiskRoots (SendovGap.singleClusterPoly n (1 - ε) (1 - c * (1 - ε) * ε)) n (1 - ε)",
+      "statement_sha256": "0db8dc85de4b411035f43690dbef0e1bc4143d4a5837026fe3d80af19708d02c"
+    },
+    {
+      "name": "SendovGap.schurCohn_step_open_disk",
+      "statement": "∀ {d : ℕ} {p q : Polynomial ℂ}, 1 ≤ d → p.natDegree ≤ d → ‖p.coeff 0‖ < ‖p.coeff d‖ → Polynomial.X * q = Polynomial.C ((starRingEnd ℂ) (p.coeff d)) * p - Polynomial.C (p.coeff 0) * SendovGap.polyRev d p → (∀ (z : ℂ), Polynomial.eval z q = 0 → ‖z‖ < 1) → ∀ (z : ℂ), Polynomial.eval z p = 0 → ‖z‖ < 1",
+      "statement_sha256": "97281d8425a9acbcbaab2b21aa61b44b4641baa297deb70e41206e42051a825c",
+      "statement_typed": "∀ {d : ℕ} {p q : Polynomial ℂ}, 1 ≤ d → p.natDegree ≤ d → ‖(p.coeff : ℕ → ℂ) 0‖ < ‖(p.coeff : ℕ → ℂ) d‖ → Polynomial.X * q = (Polynomial.C : ℂ → Polynomial ℂ) ((starRingEnd ℂ : ℂ → ℂ) ((p.coeff : ℕ → ℂ) d)) * p - (Polynomial.C : ℂ → Polynomial ℂ) ((p.coeff : ℕ → ℂ) 0) * SendovGap.polyRev d p → (∀ (z : ℂ), Polynomial.eval z q = 0 → ‖z‖ < 1) → ∀ (z : ℂ), Polynomial.eval z p = 0 → ‖z‖ < 1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SendovGap.twoChannelBdryThreshold_lt_three_over_two_n",
+      "statement": "∀ {n : ℕ}, 3 ≤ n → SendovGap.twoChannelBdryThreshold n < 3 / (2 * ↑n)",
+      "statement_sha256": "6b062439031d6b8fea4f34a0677c3f783407e73f36b39c04d72bebdc8343b16b",
+      "statement_typed": "∀ {n : ℕ}, 3 ≤ n → SendovGap.twoChannelBdryThreshold n < 3 / (2 * (↑n : ℝ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SendovGap.two_channel_boundary_feasible",
+      "statement": "∀ {n : ℕ},\n  4 ≤ n →\n    ∀ {c : ℝ},\n      SendovGap.twoChannelBdryThreshold n < c →\n        c ≤ 1 →\n          have ξ := (max 0 (SendovGap.xiOrig n c) + SendovGap.xiPol n c) / 2;\n          ∃ ε₀ > 0,\n            ∀ ε ∈ Set.Ioo 0 ε₀,\n              have a := 1 - ε;\n              have R := 1 - c * a * ε;\n              have xt := 1 - ξ * ε;\n              have m := n - 1;\n              1 ≤ ∫ (t : ℝ) in 0..1, SendovGap.polarQuad a R xt t ^ (↑m / 2) ∧ ↑n * R ^ m ≤ √((SendovGap.originA n a - SendovGap.originB n a R * xt) ^ 2 + SendovGap.originB n a R ^ 2 * (1 - xt ^ 2)) + ↑n * ↑m * R ^ m * (a / R) ^ 2 * ∫ (t : ℝ) in 0..1, t * SendovGap.originQuad a R xt t ^ (↑(m - 1) / 2)",
+      "statement_sha256": "5e9b8ec83c92715649157b389d6469d7b58a4279eff2cdab553cd8b3b56b4c7d",
+      "statement_typed": "∀ {n : ℕ},\n  4 ≤ n →\n    ∀ {c : ℝ},\n      SendovGap.twoChannelBdryThreshold n < c →\n        c ≤ 1 →\n          have ξ := (max 0 (SendovGap.xiOrig n c) + SendovGap.xiPol n c) / 2;\n          ∃ ε₀ > 0,\n            ∀ ε ∈ Set.Ioo 0 ε₀,\n              have a := 1 - ε;\n              have R := 1 - c * a * ε;\n              have xt := 1 - ξ * ε;\n              have m := n - 1;\n              1 ≤ ∫ (t : ℝ) in 0..1, SendovGap.polarQuad a R xt t ^ ((↑m : ℝ) / 2) ∧ (↑n : ℝ) * R ^ m ≤ √((SendovGap.originA n a - SendovGap.originB n a R * xt) ^ 2 + SendovGap.originB n a R ^ 2 * (1 - xt ^ 2)) + (↑n : ℝ) * (↑m : ℝ) * R ^ m * (a / R) ^ 2 * ∫ (t : ℝ) in 0..1, t * SendovGap.originQuad a R xt t ^ ((↑(m - 1) : ℝ) / 2)"
+    },
+    {
+      "name": "SendovGap.unconditional_separation_c30_lt_3_10_lt_31_100_le_c4",
+      "statement": "(∀ (c : ℝ), SendovGap.IsValidSendovGapConst 30 c → c ≤ 7600 / 26477) ∧ (∀ (c : ℝ), SendovGap.IsValidSendovGapConst 25 c → c ≤ 27086 / 92391) ∧ 7600 / 26477 < 27086 / 92391 ∧ 27086 / 92391 < 3 / 10 ∧ 3 / 10 < 31 / 100 ∧ SendovGap.IsValidSendovGapConst 4 (31 / 100)",
+      "statement_sha256": "7c47aa4fbcaa4a09acedf2e8c81db2a152bb6128720fb31f27234da60b1fdf75"
+    },
+    {
+      "name": "SendovGap.xiOrig_lt_xiPol_iff",
+      "statement": "∀ {n : ℕ}, 3 ≤ n → ∀ (c : ℝ), SendovGap.xiOrig n c < SendovGap.xiPol n c ↔ SendovGap.twoChannelBdryThreshold n < c",
+      "statement_sha256": "87ac991e59634ddcfe62f0823038b992820b53008347b741e7af38e1c58b4504"
+    }
+  ]
+}

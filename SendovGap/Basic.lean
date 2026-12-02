@@ -5,10 +5,7 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import Mathlib.Analysis.Complex.Polynomial.GaussLucas
-public import Mathlib.Analysis.Calculus.LocalExtr.Polynomial
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import SendovGap.Defs
 
 import Mathlib.Tactic
 
@@ -33,40 +30,7 @@ open Polynomial Complex MeasureTheory
 
 namespace SendovGap
 
-/-! ## Core Definitions -/
-
-/-- A monic complex polynomial `p` of degree `n ≥ 2` with all roots in the closed
-unit disk `‖z‖ ≤ 1` and a distinguished real root `a ∈ [0, 1]`. -/
-def HasUnitDiskRoots (p : Polynomial ℂ) (n : ℕ) (a : ℝ) : Prop :=
-  p.Monic ∧ p.natDegree = n ∧ 2 ≤ n ∧ 0 ≤ a ∧ a ≤ 1 ∧
-  p.IsRoot (a : ℂ) ∧ ∀ z : ℂ, p.IsRoot z → ‖z‖ ≤ 1
-
-/-- `p` has a critical point `ζ` (`p'(ζ) = 0`) within distance `R` of `a`. -/
-def SatisfiesSendovGap (p : Polynomial ℂ) (a R : ℝ) : Prop :=
-  ∃ ζ : ℂ, p.derivative.IsRoot ζ ∧ ‖ζ - (a : ℂ)‖ ≤ R
-
-/-- `c` is a valid quadratic critical-gap constant for degree `n`: every monic
-degree-`n` complex polynomial with roots in the closed unit disk and root `a ∈ [0, 1]`
-has a critical point within `1 - c * a * (1 - a)` of `a`. -/
-def IsValidSendovGapConst (n : ℕ) (c : ℝ) : Prop :=
-  ∀ (p : Polynomial ℂ) (a : ℝ), HasUnitDiskRoots p n a →
-    SatisfiesSendovGap p a (1 - c * a * (1 - a))
-
-/-- Polar-channel quadratic `P_R(t, xt) = a^2 + 2 a s₁ xt t + s₁^2 t^2` where `s₁ = (1 - a^2) / R`. -/
-noncomputable def polarQuad (a R xt t : ℝ) : ℝ :=
-  a ^ 2 + 2 * a * ((1 - a ^ 2) / R) * xt * t + ((1 - a ^ 2) / R) ^ 2 * t ^ 2
-
-/-- Origin-channel quadratic `Q_tilde(t, xt) = 1 - 2 (a / R) xt t + (a / R)^2 t^2`. -/
-noncomputable def originQuad (a R xt t : ℝ) : ℝ :=
-  1 - 2 * (a / R) * xt * t + (a / R) ^ 2 * t ^ 2
-
-/-- Origin-channel coefficient `A(a) = (n - 1) a^2 + 1`. -/
-noncomputable def originA (n : ℕ) (a : ℝ) : ℝ :=
-  ((n - 1 : ℕ) : ℝ) * a ^ 2 + 1
-
-/-- Origin-channel coefficient `B(a, R) = a (n R - (n - 1) / R)`. -/
-noncomputable def originB (n : ℕ) (a R : ℝ) : ℝ :=
-  a * ((n : ℝ) * R - ((n - 1 : ℕ) : ℝ) / R)
+/-! ## Auxiliary Origin-Channel Majorant (core definitions live in `SendovGap.Defs`) -/
 
 /-- Rational tangent majorant `K_R(a, xt)` for `|W_R|` in Lemma 1.2(2). -/
 noncomputable def originK (n : ℕ) (a R xt : ℝ) : ℝ :=
@@ -1457,14 +1421,6 @@ theorem origin_channel_exact {p : Polynomial ℂ} {m : ℕ} {a R : ℝ}
         simp only [at_]; ring
 
 /-! ## Borcea 2-Variance 3-Line Deduction (`c_n ≥ 1 / n`) -/
-
-/-- Root centroid `(1 / n) ∑ z_k` of an `n`-tuple of roots. -/
-noncomputable def rootCentroid {n : ℕ} (z : Fin n → ℂ) : ℂ :=
-  ((1 / (n : ℝ) : ℝ) : ℂ) * ∑ k : Fin n, z k
-
-/-- Squared root 2-variance `σ₂(z)^2 = (1 / n) ∑ ‖z_k‖^2 - ‖centroid(z)‖^2`. -/
-noncomputable def rootTwoVarianceSq {n : ℕ} (z : Fin n → ℂ) : ℝ :=
-  (1 / (n : ℝ)) * (∑ k : Fin n, ‖z k‖ ^ 2) - ‖rootCentroid z‖ ^ 2
 
 /-- Universal variance cap `σ₂(z)^2 ≤ 1 - (1 - a^2) / n` whenever all `‖z_k‖ ≤ 1`
 and one root equals `a`. -/
