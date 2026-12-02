@@ -1,13 +1,13 @@
 # Formalization Barriers and Explicit Hypotheses (`SendovGap`)
 
-This note documents the exact scope boundary of the pure-kernel Lean 4 formalization `SendovGap` against all 29 numbered claims of the companion paper (`papers/sendov-critical-gap/draft3/trust-boundary.json`).
+This note documents the exact scope boundary of the pure-kernel Lean 4 formalization `SendovGap` against all 29 numbered claims of the companion paper (`papers/sendov-critical-gap/draft4/trust-boundary.json`).
 
 ## Summary of Claim Coverage
 
 - **Main results:** **13 of 13** (`100%`) proved in pure-kernel Lean 4 and restated in `Challenge.lean` / `comparator.json`.
 - **Abstract claims:** **8 of 8** (`100%`) proved in pure-kernel Lean 4 and restated in `Challenge.lean` / `comparator.json`.
 - **Supporting claims:** **16 of 16** (`100%`) proved in pure-kernel Lean 4 and restated in `Challenge.lean` / `comparator.json` (15 unconditional; 1 conditional on an explicit external theorem hypothesis with zero custom axioms).
-- **Total claims formalized and compared:** **29 of 29** (`100%`, **zero** `outside_lean` compute barriers) across **46** Comparator-restated theorems (`0 sorry`, `0 native_decide`, standard axioms `{propext, Quot.sound, Classical.choice}` only; `701/701` audited public declarations and `46/46` official `lake comparator` PASS in `SendovGap/receipt.json`, `sources_sha256` `2b03b932...`, `axioms_stdout_sha256` `8115e6e9...`, `packet_sha256` `70cfec6e...`).
+- **Total claims formalized and compared:** **29 of 29** (`100%`, **zero** `outside_lean` compute barriers) across **46** Comparator-restated theorems (`0 sorry`, `0 native_decide`, standard axioms `{propext, Quot.sound, Classical.choice}` only; `701/701` audited public declarations and `46/46` official `lake comparator` PASS in `SendovGap/receipt.json`, `sources_sha256` `b3a80cb6...`, `axioms_stdout_sha256` `8115e6e9...`, `packet_sha256` `70cfec6e...`).
 
 ## 1. Resolved Prior Compute Barrier: `C24` (`prop:companion`) — Now Proved Unconditionally in Pure-Kernel Lean 4
 
@@ -15,7 +15,7 @@ This note documents the exact scope boundary of the pure-kernel Lean 4 formaliza
 - **Resolution in `SendovGap`:** Fully formalized unconditionally inside pure-kernel Lean 4 (`0 sorry`, `0 native_decide`, standard 3 axioms only) and exposed as `SendovGap.companion_two_channel_bounds_4_to_20` in `Challenge.lean` / `comparator.json` (`46` of `46` compared theorems):
   - `SendovGap/PackedHorner.lean`: Kronecker polynomial-identity soundness (`poly_eq_of_eval_big`, `L¹` norm bounds) and balanced-base homogeneous Horner positivity engine (`goodBox`, `checkBoxesCover`, `checkBoxesCover_sound`).
   - `SendovGap/CompanionAnalytic.lean`: All-degree (`n ≥ 4`) exact cleared-integer LCM integration, even/odd Polar Cauchy–Schwarz reduction, even/odd Origin `m_cap` secant majorant (`(u^2 + δ)^(3/2) ≤ u^3 + (3/2) u δ + M δ`), and assembly theorem `isValidSendovGapConst_of_cuts`.
-  - `SendovGap/CompanionCertA.lean` .. `SendovGap/CompanionCertD.lean` & `SendovGap/CompanionTwoChannel.lean`: Sharded pure-kernel `decide +kernel` certificates (`110` merged cuts and `311` `goodBox` intervals across all `17` degrees `4 ≤ n ≤ 20`, matching `evidence/pod/theoretician/m1_verify.py` / `m1_certs.py` bit-for-bit, up to degree `114` at `n = 20`; complementing `SendovGap/QuarticCert.lean`'s `12` quartic pieces — `1` degree-`9` scalar-polar piece, `3` degree-`13` `polar_origin` pieces, and `8` degree-`12` `polar_golden` pieces, `384` checks total).
+  - `SendovGap/CompanionCertA.lean` .. `SendovGap/CompanionCertD.lean` & `SendovGap/CompanionTwoChannel.lean`: Sharded pure-kernel `decide +kernel` certificates (`110` merged cuts and `311` `goodBox` intervals across all `17` degrees `4 ≤ n ≤ 20`, matching `papers/sendov-critical-gap/draft4/certificate/m1_verify.py` / `m1_certs.py` bit-for-bit, up to degree `114` at `n = 20`; complementing `SendovGap/QuarticCert.lean`'s `12` quartic pieces — `1` degree-`9` scalar-polar piece, `3` degree-`13` `polar_origin` pieces, and `8` degree-`12` `polar_golden` pieces, `384` checks total).
 - **Remaining `outside_lean` compute barriers:** **None (`0 of 29` claims outside Lean).**
 
 ## 2. Explicit External Hypothesis on `C28` (`borcea_two_variance_implies_inv_n`)

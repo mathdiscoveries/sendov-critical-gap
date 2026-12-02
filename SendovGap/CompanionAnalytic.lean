@@ -17,7 +17,7 @@ All-degree (`n ≥ 4`) Borcea-independent Two-Channel (`Polar + Origin`) analyti
 reductions and pure-kernel certificate checker for Proposition 3.2 (`C24`):
 
 - Exact integer-cleared polynomial convolution & `∫_0^1 t^d (...) dt` integration
-  using `lcmUpTo`, matching `evidence/pod/theoretician/m1_verify.py` bit-for-bit.
+  using `lcmUpTo`, matching `papers/sendov-critical-gap/draft4/certificate/m1_verify.py` bit-for-bit.
 - Even-`m` (exact polynomial integral) and odd-`m` (Cauchy–Schwarz) Polar channel
   contradiction lemmas.
 - Even-`(n - 2)` (exact polynomial integral) and odd-`(n - 2)` (`m_cap` secant
