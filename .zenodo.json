@@ -21,6 +21,11 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "https://doi.org/10.5281/zenodo.24793723",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://mathdiscoveries.org/results/sendov-critical-gap",
       "relation": "isSupplementTo",
       "resource_type": "other"

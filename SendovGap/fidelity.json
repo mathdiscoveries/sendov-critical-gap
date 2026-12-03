@@ -3,16 +3,12 @@
   "slug": "sendov-critical-gap",
   "target": "SendovGap",
   "spec_module": "Challenge",
-  "source_doc": "claims.md",
   "sources_sha256": "2b03b932d5e07106b261335e6c5ffe386485585fc925abd2faef6a3152c89a73",
-  "packet_sha256": "70cfec6ea723c71dcdd3dd63e3d060953d7d04d3aed6eac45e796de9328b6d6a",
   "axioms_stdout_sha256": "8115e6e99012fc1ef60e077e1bcedc028adb8ec7a334a5e8e61d7a4669251df0",
-  "first_reading_sha256": "d926e6c32b5917afe152b279bde0f8fbd30aefedcec1de046fa6bbd3c16a588d",
   "auditors": [
     {
       "verdict": "PASS",
-      "blocking_reds": 0,
-      "first_reading_sha256": "d926e6c32b5917afe152b279bde0f8fbd30aefedcec1de046fa6bbd3c16a588d"
+      "blocking_reds": 0
     }
   ],
   "scope": {

@@ -11,20 +11,36 @@
       "summary": "reader checksum note added"
     },
     {
+      "path": "SendovGap/fidelity-packet.json",
+      "source_sha256": "f8f56239fb8f0d8aeac6cc97e555c22e5bda89849daf884ff08c4e04db564324",
+      "source_lines": 1147,
+      "reader_sha256": "5b83af0332cac36296e5863021c525d943256a268f930223575b8c870d1e97d0",
+      "reader_lines": 1147,
+      "summary": "1 internal workflow field removed"
+    },
+    {
       "path": "SendovGap/fidelity.json",
       "source_sha256": "748c6c423b872342508052dc78aea4b3612c6e4ed2de1c3356544e2a8b0a5eb9",
       "source_lines": 1079,
-      "reader_sha256": "ba9df414098bfee299819f21590121ac079116f8c27a17f213c5bf4277dcc4a9",
-      "reader_lines": 1071,
-      "summary": "5 internal workflow fields removed"
+      "reader_sha256": "138ea5f3c87ed50b900403019ac1f8bd02401dd9228733d481e494270c0f1ae3",
+      "reader_lines": 1067,
+      "summary": "9 internal workflow fields removed"
     },
     {
       "path": "SendovGap/receipt.json",
       "source_sha256": "d9afd69590394d5d34b1e9f623f08d8953013bf7d4f303ef7fb417cfdd380a00",
       "source_lines": 6770,
-      "reader_sha256": "8b5cf4a1ec09dd3ed30779885afd1dc59508e9d8c05b940b404ab392e5b3d3d5",
-      "reader_lines": 6768,
-      "summary": "2 internal workflow fields removed"
+      "reader_sha256": "c0d29d63acc1df806b245cdbdd01943217fd7e8dc4bef1bb74ccae64c5cfd600",
+      "reader_lines": 6753,
+      "summary": "9 internal workflow fields removed"
+    },
+    {
+      "path": "lake-manifest.json",
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "source_lines": 96,
+      "reader_sha256": "66243548c13a4874316a736c9eab8aac63a72d6cf1f23d62fb161e518d9ac681",
+      "reader_lines": 117,
+      "summary": "1 internal workflow field removed"
     }
   ]
 }
