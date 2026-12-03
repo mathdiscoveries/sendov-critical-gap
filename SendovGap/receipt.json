@@ -6746,7 +6746,6 @@
         "name": "SendovGap.Sanity.nearestCritDist_aff",
         "statement": "SendovGap.nearestCritDist ((Polynomial.X - Polynomial.C 0) * Polynomial.X) 0 = 0"
       }
-    ],
-    "bridges": []
+    ]
   }
 }
