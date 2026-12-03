@@ -22,9 +22,9 @@
       "path": "SendovGap/fidelity.json",
       "source_sha256": "748c6c423b872342508052dc78aea4b3612c6e4ed2de1c3356544e2a8b0a5eb9",
       "source_lines": 1079,
-      "reader_sha256": "138ea5f3c87ed50b900403019ac1f8bd02401dd9228733d481e494270c0f1ae3",
-      "reader_lines": 1067,
-      "summary": "9 internal workflow fields removed"
+      "reader_sha256": "42a4c0b3bb51a037afd73bbc8557fc3b12927110c7e8dd19ef474609c4d296a5",
+      "reader_lines": 1068,
+      "summary": "9 internal workflow fields removed; 1 shipped source digest/count field recomputed"
     },
     {
       "path": "SendovGap/receipt.json",
