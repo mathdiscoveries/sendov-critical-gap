@@ -17,3 +17,5 @@ lake build
 ## Provenance and Review Status
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof. Audited via `SendovGap/Verify.lean` (`701/701` public declarations across `18` receipt-tracked source files / `20` total `.lean` files, `26,815` lines total / `26,249` library lines, zero `sorry`, zero `native_decide`, standard axioms only) and `SendovGap/Sanity.lean` (`90` tests), with `46` target theorems specified in `Challenge.lean` / `comparator.json` and checked in `SendovGap/receipt.json` (`status: PASS`, `spec_comparator_checked: 79`, `spec_mismatches: []`, current `sources_sha256` `ddfb43a8...` via docstring-only rebind over full-kernel-build `base_sources_sha256` `2b03b932...`, `axioms_stdout_sha256` `8115e6e9...`; `SendovGap/fidelity-packet.json` `packet_sha256` `70cfec6e...`; `SendovGap/audit.md` and `SendovGap/fidelity.json` bind `base_sources_sha256` `2b03b932...`). Palomar submission has not yet occurred.
+
+Note: Checksums printed in the paper or companion dossier identify the audited source files; `READER_CHECKSUMS.json` maps each modified file to the reader copy supplied here.

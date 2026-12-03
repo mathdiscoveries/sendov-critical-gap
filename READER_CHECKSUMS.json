@@ -1,0 +1,30 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "files": [
+    {
+      "path": "README.md",
+      "source_sha256": "294859193e3af25e8039b4376170dcbff46bff0128c21617c0564a73b09266be",
+      "source_lines": 19,
+      "reader_sha256": "b0dcc88e3f18129b4c26c265d5fc7e042a9cec18504ade75995a7bc055add14f",
+      "reader_lines": 21,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "SendovGap/fidelity.json",
+      "source_sha256": "748c6c423b872342508052dc78aea4b3612c6e4ed2de1c3356544e2a8b0a5eb9",
+      "source_lines": 1079,
+      "reader_sha256": "ba9df414098bfee299819f21590121ac079116f8c27a17f213c5bf4277dcc4a9",
+      "reader_lines": 1071,
+      "summary": "5 internal workflow fields removed"
+    },
+    {
+      "path": "SendovGap/receipt.json",
+      "source_sha256": "d9afd69590394d5d34b1e9f623f08d8953013bf7d4f303ef7fb417cfdd380a00",
+      "source_lines": 6770,
+      "reader_sha256": "8b5cf4a1ec09dd3ed30779885afd1dc59508e9d8c05b940b404ab392e5b3d3d5",
+      "reader_lines": 6768,
+      "summary": "2 internal workflow fields removed"
+    }
+  ]
+}

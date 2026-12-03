@@ -1,6 +1,5 @@
 {
   "status": "PASS",
-  "mode": "comment_only_certified",
   "verify_file": "SendovGap/Verify.lean",
   "print_axioms_statements": 701,
   "kernel_bound": true,
@@ -1473,7 +1472,6 @@
       "different": 0,
       "unformalized": 0
     },
-    "g11_summary": "46 of 46 claims exact in Lean",
     "auditors_count": 1,
     "errors": []
   },
