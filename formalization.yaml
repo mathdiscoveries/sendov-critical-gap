@@ -59,16 +59,6 @@ sources:
     location: "https://doi.org/10.1007/BF01111192"
     relationship: independently-proves
     note: "Math. Z. 111(2) (1969), 121-125 (read in full via GDZ scan). Satz 3 (pp. 124-125) proves Sendov's conjecture for every zero of a polynomial having 0 as a zero, beginning on p. 124 by observing that the zero at 0 itself follows immediately from Gauss-Lucas; satisfiesSendovGap_zero independently proves this specialization directly via gauss_lucas_unit_disk."
-  - title: "On a Conjecture about the Critical Points of a Polynomial"
-    authors:
-      - "B. D. Bojanov"
-      - "Q. I. Rahman"
-      - "J. Szynal"
-    id: "https://doi.org/10.1007/978-3-0348-7376-5_5"
-    type: paper
-    location: "https://doi.org/10.1007/978-3-0348-7376-5_5"
-    relationship: background
-    note: "Full text unread beyond the free Springer preview pp. 83-84 (which cover only the conjecture statement and Grace's apolarity theorem). In Delay Equations, Approximation and Application, Birkhauser, 1985, pp. 83-93 (distinct from the 1985 Math. Z. journal article). Miller (2004, arXiv:math/0312130, p. 1) attributes the sharp origin bound r_n(0) = n^{-1/(n-1)} (remarked in the companion paper's Introduction; attainment by z^n - z is separate) to this chapter. SendovGap does NOT formalize that sharp bound: satisfiesSendovGap_zero proves only the unit-radius endpoint bound d(p, 0) <= 1 directly via gauss_lucas_unit_disk (matching Schmeisser 1969, p. 124)."
   - title: "On the zeros of a polynomial and its derivative"
     authors:
       - "Q. I. Rahman"
@@ -162,6 +152,12 @@ related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Complex/Polynomial/GaussLucas.lean"
     relationship: builds-on
     note: "Pinned Mathlib4 Gauss-Lucas formalization (Yury Kudryashov). SendovGap.gauss_lucas_unit_disk directly applies Polynomial.rootSet_derivative_subset_convexHull_rootSet and specializes it to the closed unit disk."
+  - id: "https://github.com/teorth/sendov"
+    relationship: independent
+    note: "Lean 4 formalization by Terence Tao (Aug-Oct 2026) of Lech Mazur's proof of the qualitative Sendov and Phelps-Rodriguez conjectures (r_n(a) <= 1). This package uses independent pure-kernel Lean 4 definitions focused on quantitative critical-gap bounds c_n, adapting the polar and origin channels from radius 1 to general R > 0 and 0 < a < R <= 1."
+  - id: "https://github.com/zhangteng2000/Borcea-2-variance-conjecture-Lean-4"
+    relationship: independent
+    note: "Standalone third-party Lean v4.34.0-rc1 formalization by T. Zhang of Borcea's 2-variance inequality d(p, a) <= sigma_2(p). This package does not import it; instead borcea_two_variance_implies_inv_n takes Borcea's inequality as an explicit parameter hBorcea, borcea_two_variance_cannot_exceed_inv_n proves the 2-variance method cannot exceed 1/n for n >= 3, and companion_two_channel_bounds_4_to_20 proves Borcea-independent bounds for 4 <= n <= 20."
 
 status:
   scope: "Lean 4 + Mathlib formalization across 701 audited public declarations in SendovGap (zero sorry, zero native_decide, standard axioms only), plus kernel-checked definition and non-vacuity sanity suite SendovGap/Sanity.lean. The 46 comparator theorems cover all 29 of 29 numbered claims of the companion paper (all 13 of 13 main results, all 8 of 8 abstract claims, and all 16 of 16 supporting statements, including C24 via Borcea-independent pure-kernel Two-Channel certificates for 4 <= n <= 20; zero claims remain outside Lean, and C28 / borcea_two_variance_implies_inv_n takes Borcea's 2-variance inequality as an explicit hypothesis with zero custom axioms)."
