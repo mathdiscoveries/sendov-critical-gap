@@ -1,6 +1,0 @@
-# Removed Unread Background Citations (`sendov-critical-gap`)
-
-- **B. D. Bojanov, Q. I. Rahman, and J. Szynal**, *On a Conjecture about the Critical Points of a Polynomial*, in *Delay Equations, Approximation and Application*, Birkhäuser, Basel, 1985, pp. 83–93, DOI `10.1007/978-3-0348-7376-5_5`.
-  - **Action:** Removed from `findings/sendov-critical-gap/lean/formalization.yaml` and `.zenodo.json` on 2026-12-03 (G4 Option (b), commit `b91419e`).
-  - **Reason:** Paywalled beyond the free Springer preview pp. 83–84 (distinct from the 1985 *Math. Z.* journal article `10.1007/BF01160464`, which was read in full), carried `relationship: background` only, and no proof or claim in `SendovGap` or Draft 4 depends on it. Draft 4 Section 1 attributes the sharp origin remark via Miller 2004/2005 (`arXiv:math/0312130`, `arXiv:math/0310004`, read in full), and `SendovGap.satisfiesSendovGap_zero` proves only `d(p, 0) <= 1` directly via `gauss_lucas_unit_disk` (matching Schmeisser 1969, p. 124, read in full).
-  - **Receipt preservation note:** `papers/sendov-critical-gap/draft4/references-checked.md` (already documenting the preview-only status and non-dependence on line 51) is preserved at its receipt-pinned SHA-256 so the live published Draft 4 receipt remains byte-identical.
