@@ -51,11 +51,6 @@
       "resource_type": "publication-article"
     },
     {
-      "identifier": "https://doi.org/10.1007/978-3-0348-7376-5_5",
-      "relation": "references",
-      "resource_type": "publication-section"
-    },
-    {
       "identifier": "https://doi.org/10.2140/pjm.1972.41.525",
       "relation": "references",
       "resource_type": "publication-article"
