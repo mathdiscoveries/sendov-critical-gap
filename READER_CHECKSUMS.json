@@ -30,9 +30,9 @@
       "path": "SendovGap/receipt.json",
       "source_sha256": "d9afd69590394d5d34b1e9f623f08d8953013bf7d4f303ef7fb417cfdd380a00",
       "source_lines": 6770,
-      "reader_sha256": "68f2799e44d9d146e7b73e0b6843753f2b36361c2bb5123c1a6a2f6dc560da50",
-      "reader_lines": 6751,
-      "summary": "11 internal workflow fields removed"
+      "reader_sha256": "227a884ea0a562b90000e002c7d3232021e30574b52598aff33a20c4c2811d75",
+      "reader_lines": 6749,
+      "summary": "13 internal workflow fields removed"
     },
     {
       "path": "lake-manifest.json",
