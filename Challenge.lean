@@ -23,7 +23,7 @@ supporting claims of the companion paper (29 of 29 total claims; zero claims out
 - Computer-free complex quartic SOS bound `c_4 ≥ 1 / 6` and scalar polar sharpness (`quartic_scalar_polar_sharp_one_sixth`)
 - Unconditional complex quartic bound `c_4 ≥ 31 / 100` (`quartic_sendov_gap_31_100`) and Golden-Quartic / secant-majorant lemmas
 - Companion Borcea-independent multi-degree Two-Channel bounds `c_4 ≥ 11 / 50` and `c_n ≥ 1 / n` for all `5 ≤ n ≤ 20` (`companion_two_channel_bounds_4_to_20`)
-- All 11 exact `ℚ[i]` Marden–Schur–Cohn upper-bound witnesses (`n ∈ {4, 5, 6, 8, 11, 12, 12_Qi, 15, 20, 25, 30}`) and the Schur–Cohn open-disk induction step
+- All 11 certified finite-degree upper bounds (`n ∈ {4, 5, 6, 8, 11, 12, 15, 20, 25, 30}` plus the nonreal degree-12 complex polynomial witness `miller_nonconj_qi_n12`, constructed internally from exact `ℚ[i]` polynomials) and the Schur–Cohn open-disk induction step
 - Unconditional refutation of universal `c_n ≥ 1 / 3` (`refute_universal_one_third`)
 - Unconditional refutation of Miller's (2004) conjecture `c_n ≥ 3 / 10` (`refute_miller_2004_three_tenths`)
 - Two-sided quartic sandwich `31 / 100 ≤ c_4 ≤ 3077500 / 8630697` and separation `c_30 < 3 / 10 < 31 / 100 ≤ c_4`
@@ -268,8 +268,10 @@ theorem miller_upper_n25 : ∀ c : ℝ, IsValidSendovGapConst 25 c → c ≤ 270
 theorem miller_upper_n30 : ∀ c : ℝ, IsValidSendovGapConst 30 c → c ≤ 7600 / 26477 := by
   sorry
 
-/-- Certified non-conjugate nonreal `ℚ[i]` witness at `n = 12`:
-`c_12 ≤ 16496 / 43395`. -/
+/-- Certified degree-12 nonreal complex polynomial witness yielding `c_12 ≤ 16496 / 43395`:
+the compared statement asserts existence of `p : Polynomial ℂ` with `HasUnitDiskRoots p 12 (789 / 800)`,
+a nonreal coefficient `(p.coeff k).im ≠ 0`, and all critical points at distance `≥ 198969 / 200000`
+(constructed internally from an explicit `ℚ[i]` polynomial in `SendovGap/MillerRefutation.lean`). -/
 theorem miller_nonconj_qi_n12 :
     ∃ p : Polynomial ℂ,
       HasUnitDiskRoots p 12 (789 / 800) ∧

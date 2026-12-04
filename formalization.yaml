@@ -139,6 +139,35 @@ sources:
     location: "https://doi.org/10.1090/S0025-5718-1968-0226829-0"
     relationship: background
     note: "Math. Comp. 22(103) (1968), 565-578. Credited solely for the fraction-free (integer-preserving) scaling technique used when certifying the exact Gaussian-integer Schur-Cohn witness polynomials; primary full text unavailable to scripts."
+  - title: "Borcea's variance conjectures on the critical points of polynomials"
+    authors:
+      - "D. Khavinson"
+      - "R. Pereira"
+      - "M. Putinar"
+      - "E. B. Saff"
+      - "S. Shimorin"
+    id: "https://doi.org/10.1007/978-3-0348-0142-3_16"
+    type: paper
+    location: "https://doi.org/10.1007/978-3-0348-0142-3_16"
+    relationship: background
+    note: "In Notions of Positivity and the Geometry of Polynomials, Springer Basel (2011), 283-309 (arXiv:1010.5167v2). Formulates Borcea's variance conjectures on critical points of polynomials; the 2-variance inequality is taken as the explicit external hypothesis hBorcea in borcea_two_variance_implies_inv_n (not formalized in Lean) and shown capped at 1/n in borcea_two_variance_cannot_exceed_inv_n."
+  - title: "A proof of Borcea's quadratic variance conjecture"
+    authors:
+      - "L. Bouthat"
+      - "S. Fallat"
+    id: "https://arxiv.org/abs/2610.12499"
+    type: paper
+    location: "https://arxiv.org/abs/2610.12499"
+    relationship: background
+    note: "arXiv:2610.12499v1 (2026). Theorem 1.1 establishes Borcea's 2-variance inequality d(p, a) <= sigma_2(p) via directed-integer interval arithmetic; cited in SendovGap/BARRIERS.md as external prior work supplying the explicit parameter hBorcea of the conditional theorem borcea_two_variance_implies_inv_n (not formalized in Lean)."
+  - title: "Borcea's 2-variance conjecture"
+    authors:
+      - "T. Zhang"
+    id: "https://arxiv.org/abs/2610.02035"
+    type: paper
+    location: "https://arxiv.org/abs/2610.02035"
+    relationship: background
+    note: "arXiv:2610.02035v1 (2026). Theorem 1.2 establishes Borcea's 2-variance inequality d(p, a) <= sigma_2(p) (with standalone Lean repository https://github.com/zhangteng2000/Borcea-2-variance-conjecture-Lean-4); cited in SendovGap/BARRIERS.md as external prior work supplying the explicit parameter hBorcea of the conditional theorem borcea_two_variance_implies_inv_n (not formalized in Lean)."
   - title: "Mathlib/Analysis/Complex/Polynomial/GaussLucas.lean"
     authors:
       - "Yury Kudryashov"
@@ -228,7 +257,7 @@ alignment:
     - name: "miller_upper_n30"
       informal: "Certified upper bound c_30 <= 7600/26477 < 3/10."
     - name: "miller_nonconj_qi_n12"
-      informal: "Certified non-conjugate nonreal Q[i] witness at n = 12 yielding c_12 <= 16496/43395."
+      informal: "Certified degree-12 nonreal complex polynomial witness yielding c_12 <= 16496/43395: the compared statement asserts existence of p : Polynomial C with root a = 789/800, a nonreal coefficient, and all critical points at distance >= 198969/200000 (constructed internally from an explicit Q[i] polynomial in SendovGap/MillerRefutation.lean)."
     - name: "refute_universal_one_third"
       informal: "Unconditional refutation of universal c_n >= 1/3."
     - name: "refute_miller_2004_three_tenths"
