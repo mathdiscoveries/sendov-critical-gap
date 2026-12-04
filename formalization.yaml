@@ -68,7 +68,7 @@ sources:
     type: paper
     location: "https://doi.org/10.1007/978-3-0348-7376-5_5"
     relationship: background
-    note: "[to check] — full text unread beyond the free Springer preview pp. 83-84 (which cover only the conjecture statement and Grace's apolarity theorem). In Delay Equations, Approximation and Application, Birkhauser, 1985, pp. 83-93 (distinct from the 1985 Math. Z. journal article). Miller (2004, arXiv:math/0312130, p. 1) attributes the sharp origin bound r_n(0) = n^{-1/(n-1)} (remarked in the companion paper's Introduction; attainment by z^n - z is separate) to this chapter. SendovGap does NOT formalize that sharp bound: satisfiesSendovGap_zero proves only the unit-radius endpoint bound d(p, 0) <= 1 directly via gauss_lucas_unit_disk (matching Schmeisser 1969, p. 124)."
+    note: "Full text unread beyond the free Springer preview pp. 83-84 (which cover only the conjecture statement and Grace's apolarity theorem). In Delay Equations, Approximation and Application, Birkhauser, 1985, pp. 83-93 (distinct from the 1985 Math. Z. journal article). Miller (2004, arXiv:math/0312130, p. 1) attributes the sharp origin bound r_n(0) = n^{-1/(n-1)} (remarked in the companion paper's Introduction; attainment by z^n - z is separate) to this chapter. SendovGap does NOT formalize that sharp bound: satisfiesSendovGap_zero proves only the unit-radius endpoint bound d(p, 0) <= 1 directly via gauss_lucas_unit_disk (matching Schmeisser 1969, p. 124)."
   - title: "On the zeros of a polynomial and its derivative"
     authors:
       - "Q. I. Rahman"
