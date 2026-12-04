@@ -215,7 +215,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated review)"
-  notes: "Audited via SendovGap/Verify.lean (701/701 public declarations across 18 receipt-tracked source files / 20 total .lean files, 26,815 lines, zero sorry, zero native_decide, standard axioms only) and SendovGap/Sanity.lean (90 public tests); 46 target theorems are specified in Challenge.lean / comparator.json and verified in SendovGap/receipt.json (status PASS, spec_comparator_checked 79, spec_mismatches [], current sources_sha256 ddfb43a8... via docstring-only rebind over full-kernel-build base_sources_sha256 2b03b932..., axioms_stdout_sha256 8115e6e9...; SendovGap/fidelity-packet.json packet_sha256 70cfec6e...; SendovGap/fidelity.json (and the companion audit log at https://mathdiscoveries.org/results/sendov-critical-gap) bind base_sources_sha256 2b03b932...). Palomar submission has not yet occurred. No human mathematician has yet refereed the proof."
+  notes: "Audited via SendovGap/Verify.lean (701/701 public declarations across 18 receipt-tracked source files / 20 total .lean files, 26,815 lines, zero sorry, zero native_decide, standard axioms only) and SendovGap/Sanity.lean (90 public tests); 46 target theorems are specified in Challenge.lean / comparator.json. The pinned shipped reader copies SendovGap/receipt.json (status PASS) and SendovGap/fidelity.json expose sources_sha256 ddfb43a8c3d93bddce97d7bb2e64da6c649ff16ca1280805ca8c2d4f801fbe57 and axioms_stdout_sha256 8115e6e99012fc1ef60e077e1bcedc028adb8ec7a334a5e8e61d7a4669251df0 (reader-copy file hashes pinned in READER_CHECKSUMS.json). Historical pre-rebind / pre-export audit digests — full-kernel-build base_sources_sha256 2b03b932d5e07106b261335e6c5ffe386485585fc925abd2faef6a3152c89a73 (prior to the docstring-only rebind to ddfb43a8...) and historical audit packet_sha256 70cfec6ea723c71dcdd3dd63e3d060953d7d04d3aed6eac45e796de9328b6d6a — are not exposed in the sanitized standalone reader copies and are archived with the original records at https://mathdiscoveries.org/results/sendov-critical-gap. Palomar submission has not yet occurred. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "SendovGap"
@@ -287,11 +287,11 @@ alignment:
     - name: "origin_channel_exact"
       informal: "R-scaled Origin channel exact inequality for all m >= 2 (n = m + 1 >= 3) and 0 < a < R <= 1."
     - name: "origin_channel_tangent_elim"
-      informal: "Exact tangent elimination of yt and |Jt| in the Origin channel bound."
+      informal: "Exact tangent elimination bound P * sqrt((A - B*xt)^2 + (B*yt)^2) + cJ * (1 - P^2) <= (A - B) + A*B*(1 - xt)/(A - B) for real parameters A, B, xt, yt, P, cJ satisfying xt^2 + yt^2 <= 1, 0 <= P <= 1, A >= 0, B >= 0, A - B > 0, cJ >= 0, and the separate hypothesis 2*cJ <= A - B (not implied by the Origin channel parameters alone)."
     - name: "cohn_SC2_general"
       informal: "Universal Cohn first Schur-Cohn step SC2: for any m-tuple z in the closed unit disk, |e_{m-1}(z) - conj(e_1(z)) e_m(z)| <= 1 - |e_m(z)|^2."
     - name: "quartic_golden_identity"
-      informal: "Golden-Quartic inequality ||conj(Pi) * E2P + CE1_bar * Jt|| <= ||Pi||^2 - ||Jt||^2 for quartics with all critical points at distance >= R from a."
+      informal: "Golden-Quartic inequality ||conj(Pi) * E2P + CE1_bar * Jt|| <= ||Pi||^2 - ||Jt||^2 for complex quartics p(z) = (z - a) * prod_{k=1}^3 (z - z_k) with real a, positive radius R > 0, all three roots z_k other than a in the closed unit disk (||z_k|| <= 1), and all critical points w_j at distance >= R from a."
     - name: "quartic_polar_secant_majorant"
       informal: "Degree-4 Polar channel secant majorant in cleared-denominator polynomial form."
     - name: "quartic_two_channel_defeat_witness"

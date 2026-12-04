@@ -404,7 +404,9 @@ theorem origin_channel_exact {p : Polynomial ℂ} {m : ℕ} {a R : ℝ}
           ∫ t in (0 : ℝ)..1, t * (originQuad a R xt t) ^ (((m - 1 : ℕ) : ℝ) / 2) := by
   sorry
 
-/-- Exact tangent elimination of `yt` and `|Jt|` in Lemma 1.2(2). -/
+/-- Exact tangent elimination bound for real parameters `A, B, xt, yt, P, cJ` satisfying
+`xt^2 + yt^2 ≤ 1`, `0 ≤ P ≤ 1`, `0 ≤ A`, `0 ≤ B`, `0 < A - B`, `0 ≤ cJ`, and the separate
+hypothesis `2 * cJ ≤ A - B` (Lemma 1.2(2)). -/
 theorem origin_channel_tangent_elim {A B xt yt P cJ : ℝ}
     (hxy : xt ^ 2 + yt ^ 2 ≤ 1) (hP0 : 0 ≤ P) (hP1 : P ≤ 1)
     (hA : 0 ≤ A) (hB : 0 ≤ B) (hAB : 0 < A - B) (_hcJ0 : 0 ≤ cJ) (h2cJ : 2 * cJ ≤ A - B) :
@@ -421,7 +423,9 @@ theorem cohn_SC2_general {m : ℕ} (z : Fin m → ℂ) (hz : ∀ j, ‖z j‖ �
     1 - ‖∏ j : Fin m, z j‖ ^ 2 := by
   sorry
 
-/-- Exact division-free quartic `Golden-Quartic` identity. -/
+/-- Exact division-free quartic `Golden-Quartic` inequality for complex quartics
+`p(z) = (z - a) * ∏ k, (z - z k)` with real `a`, positive radius `0 < R`, all three other
+roots in the closed unit disk (`∀ k, ‖z k‖ ≤ 1`), and all critical points at distance `≥ R` from `a`. -/
 theorem quartic_golden_identity {p : Polynomial ℂ} {a R : ℝ} {z w : Fin 3 → ℂ}
     (hR : 0 < R)
     (hp : p = (X - C (a : ℂ)) * ∏ k : Fin 3, (X - C (z k)))

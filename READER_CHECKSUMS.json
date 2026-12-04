@@ -3,14 +3,6 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
   "files": [
     {
-      "path": "README.md",
-      "source_sha256": "b082c2cbf405a22d3eae5ff0a7ac38661417c98322e6713f56f386f2c2578389",
-      "source_lines": 19,
-      "reader_sha256": "725e4f5ad792e5eb73bbda3c47caaa92af4d0d83416ea5444c1ff78a68a9ba43",
-      "reader_lines": 42,
-      "summary": "reader checksum note added"
-    },
-    {
       "path": "SendovGap/fidelity-packet.json",
       "source_sha256": "f8f56239fb8f0d8aeac6cc97e555c22e5bda89849daf884ff08c4e04db564324",
       "source_lines": 1147,
