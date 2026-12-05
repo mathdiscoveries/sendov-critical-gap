@@ -8,23 +8,23 @@
       "source_lines": 1147,
       "reader_sha256": "5b83af0332cac36296e5863021c525d943256a268f930223575b8c870d1e97d0",
       "reader_lines": 1147,
-      "summary": "1 internal workflow field removed"
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "SendovGap/fidelity.json",
       "source_sha256": "748c6c423b872342508052dc78aea4b3612c6e4ed2de1c3356544e2a8b0a5eb9",
       "source_lines": 1079,
-      "reader_sha256": "42a4c0b3bb51a037afd73bbc8557fc3b12927110c7e8dd19ef474609c4d296a5",
-      "reader_lines": 1068,
-      "summary": "9 internal workflow fields removed; 1 shipped source digest/count field recomputed"
+      "reader_sha256": "67d3ed8f482fcf340e2fd4360e41aaaeeb26ae42b50d9396f1a311f789f6049a",
+      "reader_lines": 1062,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "SendovGap/receipt.json",
       "source_sha256": "d9afd69590394d5d34b1e9f623f08d8953013bf7d4f303ef7fb417cfdd380a00",
       "source_lines": 6770,
-      "reader_sha256": "227a884ea0a562b90000e002c7d3232021e30574b52598aff33a20c4c2811d75",
-      "reader_lines": 6749,
-      "summary": "13 internal workflow fields removed"
+      "reader_sha256": "b1a35b14b5a8f143401eb36aee5d02cdfe876ae368964757a7a8a8a6ec808a81",
+      "reader_lines": 6748,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "lake-manifest.json",
@@ -32,7 +32,7 @@
       "source_lines": 96,
       "reader_sha256": "66243548c13a4874316a736c9eab8aac63a72d6cf1f23d62fb161e518d9ac681",
       "reader_lines": 117,
-      "summary": "1 internal workflow field removed"
+      "summary": "standalone reader metadata export"
     }
   ]
 }

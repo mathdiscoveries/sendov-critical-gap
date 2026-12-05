@@ -28,7 +28,7 @@ supporting claims of the companion paper (29 of 29 total claims; zero claims out
 - Unconditional refutation of Miller's (2004) conjecture `c_n ≥ 3 / 10` (`refute_miller_2004_three_tenths`)
 - Two-sided quartic sandwich `31 / 100 ≤ c_4 ≤ 3077500 / 8630697` and separation `c_30 < 3 / 10 < 31 / 100 ≤ c_4`
 - All-degree center windows `[0, 1 / n]`, `[0, ⌊log_3(n / 2)⌋ / (2n)]`, and quarter-window bound `1 - 1 / (3 n)`
-- All-degree structural barriers: polar and origin channels, two-channel boundary threshold `< 3 / (2n)` and constructive feasibility, polar dominance over scalar Gauss–Lucas (`xtGL < xt`), universal Cohn `SC2` inequality, single-cluster slope `(3 c - 1) n` and elimination for `c < 1 / 3`, Borcea 2-variance cap `1 / n`, and conditional Borcea 2-variance deduction (`borcea_two_variance_implies_inv_n`)
+- All-degree structural barriers: polar and origin channels, scalar two-channel boundary threshold `< 3 / (2n)` and constructive feasibility of the scalar two-channel relaxation (`|Jt| = |μ| = 1`), polar dominance over scalar Gauss–Lucas (`xtGL < xt`), universal Cohn `SC2` inequality, single-cluster slope `(3 c - 1) n` and elimination for `c < 1 / 3`, Borcea 2-variance cap `1 / n`, and conditional Borcea 2-variance deduction (`borcea_two_variance_implies_inv_n`)
 - Admissible-constant `EReal` characterization, Gauss–Lucas disk bound, and endpoints `a = 0`, `a = 1`.
 
 Generated and checked by AI systems.
@@ -452,9 +452,14 @@ theorem quartic_polar_secant_majorant {a R xt : ℝ}
         3 * (1 - a ^ 2) ^ 3 := by
   sorry
 
-/-- Benchmark comparison and Two-Channel defeat witness at `n = 4`:
-`(a, xt) = (99999/100000, 999999/1000000)` satisfies both raw `n = 4` Two-Channel inequalities
-simultaneously at `c = 3/10` and `c = 31/100`, while `1/4 < 59/228 < 3/10 < 31/100`. -/
+/-- Benchmark comparison and feasibility witness for the degree-4 scalar two-channel relaxation:
+`(a, xt) = (99999/100000, 999999/1000000)` is feasible for the scalar two-channel relaxation at
+`c = 3/10` and `c = 31/100` (using the scalar polar lower bound `pol_lb` and the scalar origin
+relaxation with `‖Jt‖ = 1` and `‖μ‖ = 1` in place of the polynomial- and critical-point-dependent
+quantities `Jt` and `μ` in `origin_channel_exact`), while `1/4 < 59/228 < 3/10 < 31/100`.
+Because the relaxation sets `|Jt| = |μ| = 1` rather than coupling them to a common polynomial,
+feasibility rules out a proof from those scalar channel inequalities alone rather than exhibiting
+a degree-4 polynomial (note `quartic_sendov_gap_31_100` already proves `c_4 ≥ 31/100`). -/
 theorem quartic_two_channel_defeat_witness :
     (1 / 4 : ℚ) < 59 / 228 ∧ (59 / 228 : ℚ) < 3 / 10 ∧ (3 / 10 : ℚ) < 31 / 100 ∧
     (∀ c ∈ ([3 / 10, 31 / 100] : List ℚ),
@@ -518,10 +523,13 @@ theorem quartic_scalar_polar_sharp_one_sixth {c : ℝ} (hc : 1 / 6 < c) :
       1 < quarticScalarPolarJ3 a (1 - c * a * (1 - a)) := by
   sorry
 
-/-- Two-channel boundary feasibility (`C26`): for every `n ≥ 4` and `twoChannelBdryThreshold n < c ≤ 1`,
-setting `ξ = (max 0 (xiOrig n c) + xiPol n c) / 2`, there exists `ε₀ > 0` such that for every
-`ε ∈ (0, ε₀)`, the point `(a, xt) = (1 - ε, 1 - ξ * ε)` with `R = 1 - c * a * ε` satisfies both
-the polar integral inequality and the origin integral inequality. -/
+/-- Boundary feasibility of the scalar two-channel relaxation (`C26`): for every `n ≥ 4` and
+`twoChannelBdryThreshold n < c ≤ 1`, setting `ξ = (max 0 (xiOrig n c) + xiPol n c) / 2`, there
+exists `ε₀ > 0` such that for every `ε ∈ (0, ε₀)`, the point `(a, xt) = (1 - ε, 1 - ξ * ε)` with
+`R = 1 - c * a * ε` is feasible for both the polar integral inequality and the scalar relaxation
+of the origin integral inequality obtained by setting `|Jt| = 1` and `|μ| = 1` (replacing the
+root- and critical-point-dependent quantities `Jt` and `μ` determined by a common polynomial `p`
+and its critical points in `origin_channel_exact`). -/
 theorem two_channel_boundary_feasible {n : ℕ} (hn : 4 ≤ n) {c : ℝ}
     (hc_lo : twoChannelBdryThreshold n < c) (hc_hi : c ≤ 1) :
     let ξ : ℝ := (max 0 (xiOrig n c) + xiPol n c) / 2
