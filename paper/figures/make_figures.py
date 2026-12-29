@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
-"""Generate the four 300 DPI figures of the Sendov critical-gap Draft 8.
+"""Draw the unnumbered banner and Figures 1–3 for the Sendov paper.
 
-Self-contained: the script reads only the JSON receipts under `../data/`
-(relative to this file) and rebuilds every plotted quantity from them.
-Witness polynomials are rebuilt exactly as the antiderivative
-p(z) = integral from a to z of n * prod (w - w_r)^{m_r} dw in Fraction
-arithmetic over Q[i]; numpy finds their roots for plotting only.
+The default input directory, ../data/, holds the certificate data, JSON
+receipts, Lean inventory, comparator configuration and axioms.out transcript.
+We check the transcript against the inventory count and permitted axioms.
+The script supplies the main theorem list and checks each name against
+comparator.json. It supplies the supporting tiers and abstract counts
+separately from the paper's ledger. It does not read the trust manifest.
 
-Every figure is drawn at its printed size (full-width figures at 6.9 in,
-the page-1 hero at 6.51 in), so the font sizes set here are the printed
-sizes. After drawing, `audit_text` checks the font floor, text overlap,
-clipping and box overflow and the script exits non-zero on any finding.
-PNG metadata is stripped so identical inputs give identical bytes.
+We reconstruct the witness polynomials by integrating the factored
+derivatives from a to z in exact arithmetic over Q[i]. NumPy approximates
+the roots for plotting. We compare the witness bounds and the quartic
+piece types and endpoints with the quartic verifier receipt.
+
+At the default 300 dpi the body canvases are 6.9 inches wide and the
+banner canvas is 6.51 inches wide. The layout audit uses canvas coordinates.
+TeX scales each image and its lettering at inclusion. The PNGs retain
+resolution information but omit the Matplotlib software tag.
 """
 
 # Standard Library
@@ -36,9 +41,9 @@ import numpy as np  # noqa: E402
 HERE = pathlib.Path(__file__).resolve().parent
 DATA = HERE.parent / 'data'
 
-FULL_WIDTH_IN = 6.9  # printed width of a two-column figure*
+FULL_WIDTH_IN = 6.9  # body canvas width
 HERO_SIZE_IN = (6.51, 1.75)  # page-1 graphical abstract banner
-HERO_MIN_PT = 8.5  # stays >= 8 pt even if the banner prints at 6.19 in
+HERO_MIN_PT = 8.5  # canvas font floor
 BODY_MIN_PT = 7.0
 NAMES = ('hero_graphic.png', 'discovery_architecture.png',
          'quartic_golden_certificate.png', 'schur_cohn_witnesses.png')
@@ -220,7 +225,7 @@ def build_witness(w):
 
 
 def load_sources(datadir):
-    """Read data/ and cross-check every figure input against the receipts."""
+    """Load the figure data and check witness bounds and quartic pieces."""
     certs = load_json(datadir, 'certificates.json')
     qrec = load_json(datadir, 'quartic_verifier_receipt.json')
     m1 = load_json(datadir, 'm1_receipt.json')
@@ -475,7 +480,7 @@ def quartic_bar(ax, c4_hi, lw, size):
 
 
 # ---------------------------------------------------------------------------
-# Figure 1: page-1 hero banner
+# Unnumbered page-one banner
 # ---------------------------------------------------------------------------
 
 
@@ -579,7 +584,7 @@ def make_hero_graphic(outpath, src, dpi):
 
 
 # ---------------------------------------------------------------------------
-# Figure 2: proof architecture and claim ledger
+# Figure 1: proof architecture and claim ledger
 # ---------------------------------------------------------------------------
 
 BOX_BODY_PT = 7.2
@@ -856,7 +861,7 @@ def make_discovery_architecture(outpath, src, dpi):
 
 
 # ---------------------------------------------------------------------------
-# Figure 3: the 12-piece certificate for c_4 >= 31/100
+# Figure 2: the 12-piece certificate for c_4 >= 31/100
 # ---------------------------------------------------------------------------
 
 KIND_STYLE = {
@@ -1128,7 +1133,7 @@ def make_quartic_certificate(outpath, src, dpi):
 
 
 # ---------------------------------------------------------------------------
-# Figure 4: landscape, two witnesses and the centre windows
+# Figure 3: landscape, two witnesses and the centre windows
 # ---------------------------------------------------------------------------
 
 
@@ -1278,13 +1283,13 @@ def make_schur_cohn_witnesses(outpath, src, dpi):
 
 def build_parser():
     parser = argparse.ArgumentParser(
-        description='Generate the four 300 DPI figures of the Sendov '
-        'critical-gap Draft 8 from ../data/.')
+        description='Draw the four images for the Sendov '
+        'critical-gap paper.')
     parser.add_argument('-o', '--outdir', default=str(HERE),
                         help='directory for the PNGs and figures.out '
                         '(default: this script\'s directory)')
     parser.add_argument('-i', '--datadir', default=str(DATA),
-                        help='input directory of JSON receipts '
+                        help='directory of JSON inputs and axioms.out '
                         '(default: ../data)')
     parser.add_argument('-d', '--dpi', type=int, default=300,
                         help='output resolution (default: 300)')
@@ -1320,7 +1325,7 @@ def main(argv=None):
     import platform
     import PIL
     lines = [
-        'Sendov critical-gap Draft 8 figures (make_figures.py)',
+        'Sendov critical-gap figures (make_figures.py)',
         f'plotting stack: Python {platform.python_version()}, '
         f'Matplotlib {matplotlib.__version__}, NumPy {np.__version__}, '
         f'Pillow {PIL.__version__}',
@@ -1332,7 +1337,7 @@ def main(argv=None):
     lean = src['lean']
     tiers = ', '.join(f'{k} {t}' for t, k in SUPPORT_TIERS)
     lines.append(f'claim ledger: main {lean["main_cmp"]}/{lean["main"]} '
-                 'compared (derived from comparator.json); supporting '
+                 'compared (main list checked against comparator.json); supporting '
                  f'{lean["support"]} = {tiers} (constant in this script: '
                  'data/ holds no per-claim tiers; matches trust-boundary.json,'
                  ' which lies outside data/ and is not read)')

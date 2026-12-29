@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "paper_title": "Quantitative Sendov Critical-Gap Bounds: Complex Quartic Lower Bound $31/100$, Certified Refutation of the $3/10$ Conjecture, and All-Degree Structural Barriers",
+  "paper_title": "Sendov Critical Gap: c_4 >= 31/100 & Refutation of Miller c_n >= 3/10",
   "human_referee_status": "pending",
   "lean": {
     "enabled": true,
@@ -2436,8 +2436,8 @@
       "assumptions_plain": "Natural n >= 2 and hypothesis hBorcea: for every p, a with HasUnitDiskRoots p n a and every root listing z with p = prod (X - z k), some critical point zeta has |zeta - a|^2 <= rootTwoVarianceSq z.",
       "witness_status": "n/a",
       "witness_decl": "",
-      "carrier_status": "unknown_or_empty",
-      "carrier_witness_decl": ""
+      "carrier_status": "pending_replay",
+      "carrier_witness_decl": "SendovGap.Sanity.borcea_two_variance_implies_inv_n_nonvacuous"
     },
     {
       "claim_id": "C29",
@@ -2631,21 +2631,21 @@
       "trap": "nat_sub",
       "operand_key": "- 1",
       "category": "intended_convention",
-      "disposition": "Natural subtraction n - 1; every use applies originB with n = m + 1, so n - 1 = m exactly."
+      "disposition": "In originB the natural difference n - 1 truncates to zero at n = 0 before conversion to real numbers. For n = m + 1 as in origin_channel_exact it equals m."
     },
     {
       "decl": "SendovGap.originB",
       "trap": "real_div",
       "operand_key": "R",
       "category": "intended_convention",
-      "disposition": "Real division by R; every use assumes R > 0."
+      "disposition": "In originB the real quotient of the cast difference by R is zero at R = 0. The definition leaves R unrestricted. The inequalities 0 < a < R in origin_channel_exact exclude zero."
     },
     {
       "decl": "SendovGap.originQuad",
       "trap": "nat_div",
       "operand_key": "/ R",
       "category": "intended_convention",
-      "disposition": "Real or complex division by R; every statement using it assumes R > 0, so the x/0 = 0 convention never applies."
+      "disposition": "Both occurrences of a / R in originQuad are real quotients. At R = 0 both vanish and the quadratic equals 1."
     },
     {
       "decl": "SendovGap.origin_channel_exact",
@@ -2974,14 +2974,14 @@
       "trap": "real_div",
       "operand_key": "(n : ℝ)",
       "category": "intended_convention",
-      "disposition": "Real division by n; every use has n >= 2, so the denominator is nonzero."
+      "disposition": "The centroid casts the real reciprocal 1/n to a complex scalar. It is zero for an empty tuple and one for a singleton. The size bound in rootTwoVarianceSq_le is n >= 1, while Proposition 4.4 assumes n >= 2."
     },
     {
       "decl": "SendovGap.rootTwoVarianceSq",
       "trap": "real_div",
       "operand_key": "(n : ℝ)",
       "category": "intended_convention",
-      "disposition": "Real division by n; every use has n >= 2, so the denominator is nonzero."
+      "disposition": "The mean squared norm has the real factor 1/n, zero at n = 0. At n = 1 the two squared norms cancel. The lemma rootTwoVarianceSq_le includes n = 1, whereas Proposition 4.4 starts at n = 2."
     },
     {
       "decl": "SendovGap.rootTwoVarianceSq",
@@ -3009,140 +3009,140 @@
       "trap": "nat_sub",
       "operand_key": "- |",
       "category": "intended_convention",
-      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+      "disposition": "Defs.lean 145–147 subtracts the real absolute value |Q₁ + E₁ Q₀| from the real number 1 − Q₀². This difference can be negative."
     },
     {
       "decl": "SendovGap.sc2SingleClusterMargin",
       "trap": "nat_sub",
       "operand_key": "- ε",
       "category": "intended_convention",
-      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+      "disposition": "In Defs.lean 145–147 ε is a real argument of Q₀, Q₁ and E₁. Neither subtraction in the margin has ε as its right operand."
     },
     {
       "decl": "SendovGap.sc2SingleClusterMargin",
       "trap": "nat_sub",
       "operand_key": "- c",
       "category": "intended_convention",
-      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+      "disposition": "Defs.lean 145–147 passes the real parameter c to each coefficient function. The margin subtracts a square and an absolute value, never c."
     },
     {
       "decl": "SendovGap.sc2SingleClusterMargin",
       "trap": "nat_sub",
       "operand_key": "- C",
       "category": "intended_convention",
-      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+      "disposition": "No symbol C occurs in the margin at Defs.lean 145–147. Both differences have real operands."
     },
     {
       "decl": "SendovGap.sc2SingleClusterMargin",
       "trap": "nat_sub",
       "operand_key": "- R",
       "category": "intended_convention",
-      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+      "disposition": "The parameters at Defs.lean 145–147 are n, c and ε. There is no R to subtract in this formula."
     },
     {
       "decl": "SendovGap.sc2SingleClusterMargin",
       "trap": "nat_sub",
       "operand_key": "- α",
       "category": "intended_convention",
-      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+      "disposition": "Defs.lean 145–147 writes the margin in terms of Q₀, Q₁ and E₁ with no occurrence of α. Subtraction here is real."
     },
     {
       "decl": "SendovGap.sc2SingleClusterMargin",
       "trap": "real_div",
       "operand_key": "a",
       "category": "intended_convention",
-      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+      "disposition": "The body at Defs.lean 145–147 combines the coefficient functions by squaring, multiplication, addition, subtraction and absolute value. It contains no division by a."
     },
     {
       "decl": "SendovGap.sc2SingleClusterMargin",
       "trap": "real_log_rpow",
       "operand_key": "^ m",
       "category": "intended_convention",
-      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+      "disposition": "The only power in Defs.lean 145–147 is the square of the real Q₀ with natural exponent 2. There is no variable exponent m or real power operation."
     },
     {
       "decl": "SendovGap.sc2SingleClusterMargin",
       "trap": "nat_sub",
       "operand_key": "- (a : ℂ)",
       "category": "intended_convention",
-      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+      "disposition": "No complex cast of a occurs at Defs.lean 145–147. The subtrahends are real Q₀² and |Q₁ + E₁ Q₀|."
     },
     {
       "decl": "SendovGap.sc2SingleClusterMargin",
       "trap": "nat_sub",
       "operand_key": "- ((((m + 1 : ℕ) : ℝ) * α ^ m : ℝ) : ℂ)",
       "category": "intended_convention",
-      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+      "disposition": "Defs.lean 145–147 contains no term (m + 1) α^m or cast into ℂ. The product in the absolute value is E₁ Q₀ over ℝ."
     },
     {
       "decl": "SendovGap.sc2SingleClusterMargin",
       "trap": "nat_sub",
       "operand_key": "- this",
       "category": "intended_convention",
-      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+      "disposition": "There is no local term named this at Defs.lean 145–147. The outer subtraction takes a real absolute value as its second operand."
     },
     {
       "decl": "SendovGap.sc2SingleClusterMargin",
       "trap": "nat_sub",
       "operand_key": "- (ε : ℂ)",
       "category": "intended_convention",
-      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+      "disposition": "At Defs.lean 145–147 ε stays real in the coefficient arguments. No cast of ε to ℂ or subtraction of such a cast appears."
     },
     {
       "decl": "SendovGap.sc2SingleClusterMargin",
       "trap": "nat_sub",
       "operand_key": "- 1",
       "category": "intended_convention",
-      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+      "disposition": "At Defs.lean 145–147 the numeral 1 is the real minuend in 1 − Q₀². The natural index n is passed unchanged, with no n − 1."
     },
     {
       "decl": "SendovGap.sc2SingleClusterMargin",
       "trap": "finset_range",
       "operand_key": "Finset.range",
       "category": "intended_convention",
-      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+      "disposition": "Defs.lean 145–147 forms no finite range. It evaluates the coefficient functions directly at the given natural index n."
     },
     {
       "decl": "SendovGap.sc2SingleClusterMargin",
       "trap": "nat_sub",
       "operand_key": "- k",
       "category": "intended_convention",
-      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+      "disposition": "The margin at Defs.lean 145–147 has no index k. Its two subtractions act on real values, without index arithmetic."
     },
     {
       "decl": "SendovGap.sc2SingleClusterMargin",
       "trap": "nat_sub",
       "operand_key": "- hceq",
       "category": "intended_convention",
-      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+      "disposition": "Defs.lean 145–147 has no equality hypothesis hceq. The second term of the inner difference is the real square Q₀²."
     },
     {
       "decl": "SendovGap.sc2SingleClusterMargin",
       "trap": "nat_sub",
       "operand_key": "- conj",
       "category": "intended_convention",
-      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+      "disposition": "No conjugation occurs at Defs.lean 145–147. The expression inside the real absolute value adds Q₁ to E₁ Q₀."
     },
     {
       "decl": "SendovGap.sc2SingleClusterMargin",
       "trap": "nat_sub",
       "operand_key": "- ↑",
       "category": "intended_convention",
-      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+      "disposition": "The subtractions in Defs.lean 145–147 take real expressions directly. Neither subtracts a coerced natural, and n is an argument of the coefficient functions."
     },
     {
       "decl": "SendovGap.sc2SingleClusterMargin",
       "trap": "nat_sub",
       "operand_key": "- (sc2SingleClusterQ0 (m + 1) c ε)",
       "category": "intended_convention",
-      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+      "disposition": "Defs.lean 145–147 subtracts the square of sc2SingleClusterQ0 n c ε from 1 in ℝ. There is no specialization to m + 1 or subtraction of an unsquared Q₀."
     },
     {
       "decl": "SendovGap.sc2SingleClusterMargin",
       "trap": "nat_sub",
       "operand_key": "- ‖",
       "category": "intended_convention",
-      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+      "disposition": "The last operand in Defs.lean 145–147 is an absolute value of a real sum, written with single bars. No norm with double bars or natural difference occurs."
     },
     {
       "decl": "SendovGap.sc2SingleClusterMargin_tendsto_slope",
@@ -3191,7 +3191,7 @@
       "trap": "nat_div",
       "operand_key": "/ a",
       "category": "intended_convention",
-      "disposition": "Real division by a = 1 - eps; only eps -> 0+ (Theorem 1.10) or small eps > 0 (Corollary 4.3) is used, where a > 0."
+      "disposition": "Q0 divides R^n - alpha^n by the real number a = 1 - eps. At eps = 1 division gives zero. The divisor is positive for |eps| < 1, including the range 0 < eps < 1 of the disk lemma with its root hypothesis. It equals 1 at eps = 0 in hasDerivAt_sc2SingleClusterQ0."
     },
     {
       "decl": "SendovGap.sc2SingleClusterQp0",
@@ -3219,14 +3219,14 @@
       "trap": "nat_sub",
       "operand_key": "- 1",
       "category": "intended_convention",
-      "disposition": "Natural subtraction in the power alpha^(n - 1); every use has n >= 4, so n - 1 is exact."
+      "disposition": "The exponent n - 1 of alpha in Qp0 truncates at n = 0 and is exact for n >= 1. This includes n = 2 in sc2SingleClusterQp0_aff, n >= 3 in sc2SingleClusterMargin_nonneg_of_unit_disk and n >= 4 in the slope and elimination results."
     },
     {
       "decl": "SendovGap.sc2SingleClusterQp0",
       "trap": "nat_div",
       "operand_key": "/ a",
       "category": "intended_convention",
-      "disposition": "Real division by a = 1 - eps; only eps -> 0+ (Theorem 1.10) or small eps > 0 (Corollary 4.3) is used, where a > 0."
+      "disposition": "Qp0 divides Q0 - n alpha^(n - 1) by 1 - eps in the reals, giving zero at eps = 1. At eps = 0 in hasDerivAt_sc2SingleClusterQp0 the divisor is 1. It is positive near zero and for 0 < eps < 1 in sc2SingleClusterMargin_nonneg_of_unit_disk under its root hypothesis."
     },
     {
       "decl": "SendovGap.sc2_single_cluster_eliminates_below_one_third",
@@ -3478,7 +3478,7 @@
       "trap": "real_div",
       "operand_key": "R",
       "category": "intended_convention",
-      "disposition": "Auxiliary definition Defs.lean:56; every theorem applying originQuad supplies 0 < R (and 0 < a < R <= 1)."
+      "disposition": "The definition of originQuad places no bound on R in a / R. The estimates originQuad_ge_sq and originQuad_anti_x assume a >= 0 and R > 0. The stronger 0 < a < R <= 1 belongs to origin_channel_exact."
     },
     {
       "decl": "SendovGap.origin_channel_exact",
@@ -3520,7 +3520,7 @@
       "trap": "real_div",
       "operand_key": "(4 * R ^ 3 * (1 - a ^ 2))",
       "category": "intended_convention",
-      "disposition": "Auxiliary definition Defs.lean:84; all callers restrict to 0 < a < 1 and R > 0, where 4 R^3 (1 - a^2) > 0."
+      "disposition": "The real denominator of quarticScalarPolarJ3 is 4 R^3 (1 - a^2). At (0,1) it equals 4 and the quotient is 1/4, as in the Sanity tests. The range 0 < a < 1 with R > 0 belongs to the near-one argument in quartic_scalar_polar_sharp_one_sixth."
     },
     {
       "decl": "SendovGap.quartic_golden_identity",
@@ -3548,14 +3548,14 @@
       "trap": "real_div",
       "operand_key": "a",
       "category": "intended_convention",
-      "disposition": "Auxiliary definition Defs.lean:123 with a = 1 - eps; Theorem 1.10 and Corollary 4.3 evaluate for eps in (0, 1), so a > 0."
+      "disposition": "The denominator of sc2SingleClusterQ0 equals 1 - eps, nonzero whenever |eps| < 1. At eps = 0 and n >= 2 the numerator and denominator both equal 1."
     },
     {
       "decl": "SendovGap.sc2SingleClusterQp0",
       "trap": "real_div",
       "operand_key": "a",
       "category": "intended_convention",
-      "disposition": "Auxiliary definition Defs.lean:130 with a = 1 - eps; Theorem 1.10 evaluates for eps in (0, 1), so a > 0."
+      "disposition": "For |eps| < 1 the outer division in sc2SingleClusterQp0 has nonzero divisor 1 - eps. At eps = 0 and n >= 2 the alpha power vanishes and Qp0 equals 1."
     },
     {
       "decl": "SendovGap.sendovGapConst",
@@ -3822,18 +3822,6 @@
       "artifact_ids": []
     },
     {
-      "id": "C21",
-      "tex_label": "prop:defeat",
-      "in_main": false,
-      "in_abstract": false,
-      "paper_claim": "1/4 < 59/228 < 3/10 < 31/100, and for c in {3/10, 31/100} the point a = 99999/100000, xt = 999999/1000000 satisfies the polar lower bound and the origin inequality.",
-      "tier": "lean_kernel",
-      "lean_decl": "SendovGap.quartic_two_channel_defeat_witness",
-      "partial_lean_decl": "",
-      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
-      "artifact_ids": []
-    },
-    {
       "id": "C22",
       "tex_label": "prop:j3sharp",
       "in_main": false,
@@ -3841,6 +3829,18 @@
       "paper_claim": "For every c > 1/6 there exists a_0 < 1 such that J_3(a; 1 - c a(1-a)) > 1 for all a in (a_0, 1).",
       "tier": "lean_kernel",
       "lean_decl": "SendovGap.quartic_scalar_polar_sharp_one_sixth",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C21",
+      "tex_label": "prop:defeat",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "1/4 < 59/228 < 3/10 < 31/100, and for c in {3/10, 31/100} the point a = 99999/100000, xt = 999999/1000000 satisfies the polar lower bound and the origin inequality.",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.quartic_two_channel_defeat_witness",
       "partial_lean_decl": "",
       "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
       "artifact_ids": []
