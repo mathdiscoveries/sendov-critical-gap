@@ -1,0 +1,3947 @@
+{
+  "schema_version": 2,
+  "paper_title": "Quantitative Sendov Critical-Gap Bounds: Complex Quartic Lower Bound $31/100$, Certified Refutation of the $3/10$ Conjecture, and All-Degree Structural Barriers",
+  "human_referee_status": "pending",
+  "lean": {
+    "enabled": true,
+    "leandir": "lean",
+    "target": "SendovGap",
+    "root_module": "SendovGap.Verify",
+    "verify_file": "SendovGap/Verify.lean",
+    "axioms_out": "SendovGap/axioms.out",
+    "receipt_json": "SendovGap/receipt.json",
+    "allow_native_decide": false,
+    "allow_partial_in_helpers": false,
+    "require_full_verify_coverage": false,
+    "closure_hashes": {
+      "SendovGap.lean": "319920296978440834bc0dbb8b6d2809bb592df099d9f392e2dce74abc4ccd7d",
+      "SendovGap/Basic.lean": "a9a41ac4b662ddc2d4e46abeafe99edd448acccfd214ae5c07c9b6e798e5b52b",
+      "SendovGap/BoundaryAndWindows.lean": "fd4e58ed566f54311bd143a0e9bbbac6795d72033471b6b8c7d9e9076e955665",
+      "SendovGap/CompanionAnalytic.lean": "b065ebdbfe3f216b9c0448e38d7410e0df819b62f6980fa642b5d5f8f27b35d1",
+      "SendovGap/CompanionCertA.lean": "089f672c69e4901130edd01cfa491922345db1c08b0560950bb3169505b1bc34",
+      "SendovGap/CompanionCertB.lean": "4fb3e395600fe1afa58ee64786e9211b0585b5c8adac7cd76699cff5bc31d734",
+      "SendovGap/CompanionCertC.lean": "24eeb533b9e46bb48c101a3392438f3ced4b2cccdc1372a4ac30d3077d0787cd",
+      "SendovGap/CompanionCertD.lean": "4c0528b69397e5c7a478ac9866bc33d6dfe89c2580ebfbb59a656c633207b98d",
+      "SendovGap/CompanionTwoChannel.lean": "f28c6f5e1edc04c68457a2187a250353e7c4445a29ff334020d4d88ca94e480c",
+      "SendovGap/CubicAndQuartic.lean": "67e05249902089d60d7825a59460e38c55e4450f9801ebb76986db32c800bb25",
+      "SendovGap/Defs.lean": "c61c63868311697034ffe94187d7368ff75ac905717d2332adc9ba142b9dc960",
+      "SendovGap/MillerCert.lean": "6cab3ecc6be58df826f7c1a4d4cc284f4deea0dc2444adfa25c757df52fa06f1",
+      "SendovGap/MillerRefutation.lean": "f9ec46d91fd54ee36170c3df9dd06d881342d151ae473de0de0e33e8b099251a",
+      "SendovGap/PackedHorner.lean": "f019ead975c745a84c2349117b2053c4a67cc03521e5a36326488c6880ba5a4d",
+      "SendovGap/QuarticCert.lean": "25c7dde6845a408c29ed3422c8b95fcef027360c1b3673f76477ea942f408b62",
+      "SendovGap/Supporting.lean": "9d66a30719cf9bc15109f8f31241fd75efa93995ac59bc569c57fdf2f3694591",
+      "SendovGap/Verify.lean": "3cd4faf726a5b08a107d0d6971568b3d314122daf2a15f37659d033663142e1a"
+    },
+    "config_hashes": {
+      "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "lakefile_stanzas": "a83b722212a6afdf23cdd5d55703913530740aed80d794339a070260b788d5b9"
+    },
+    "closure_code_signatures": {
+      "SendovGap.lean": {
+        "code_sha256": "c0c1cbbdc3f936484f6b5e618a7fc63ebead62b51a47abfebc6c937850bc6abc",
+        "code_lines": 16,
+        "doc_slots": [
+          [
+            16,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SendovGap/Basic.lean": {
+        "code_sha256": "c30185d0442e825c7902a95b35341120bbd2974cfafce56796cec111f800a016",
+        "code_lines": 1789,
+        "doc_slots": [
+          [
+            3,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "decl_doc"
+          ],
+          [
+            10,
+            false,
+            "mod_doc"
+          ],
+          [
+            10,
+            false,
+            "decl_doc"
+          ],
+          [
+            17,
+            false,
+            "decl_doc"
+          ],
+          [
+            24,
+            false,
+            "decl_doc"
+          ],
+          [
+            50,
+            false,
+            "decl_doc"
+          ],
+          [
+            73,
+            false,
+            "decl_doc"
+          ],
+          [
+            144,
+            false,
+            "decl_doc"
+          ],
+          [
+            157,
+            false,
+            "decl_doc"
+          ],
+          [
+            182,
+            false,
+            "decl_doc"
+          ],
+          [
+            233,
+            false,
+            "mod_doc"
+          ],
+          [
+            233,
+            false,
+            "decl_doc"
+          ],
+          [
+            244,
+            false,
+            "decl_doc"
+          ],
+          [
+            256,
+            false,
+            "decl_doc"
+          ],
+          [
+            300,
+            false,
+            "mod_doc"
+          ],
+          [
+            300,
+            false,
+            "decl_doc"
+          ],
+          [
+            331,
+            false,
+            "decl_doc"
+          ],
+          [
+            363,
+            false,
+            "mod_doc"
+          ],
+          [
+            388,
+            false,
+            "decl_doc"
+          ],
+          [
+            402,
+            false,
+            "decl_doc"
+          ],
+          [
+            486,
+            false,
+            "decl_doc"
+          ],
+          [
+            610,
+            false,
+            "decl_doc"
+          ],
+          [
+            688,
+            false,
+            "mod_doc"
+          ],
+          [
+            688,
+            false,
+            "decl_doc"
+          ],
+          [
+            824,
+            false,
+            "decl_doc"
+          ],
+          [
+            856,
+            false,
+            "decl_doc"
+          ],
+          [
+            881,
+            false,
+            "decl_doc"
+          ],
+          [
+            1316,
+            false,
+            "mod_doc"
+          ],
+          [
+            1316,
+            false,
+            "decl_doc"
+          ],
+          [
+            1340,
+            false,
+            "decl_doc"
+          ],
+          [
+            1345,
+            false,
+            "decl_doc"
+          ],
+          [
+            1378,
+            false,
+            "mod_doc"
+          ],
+          [
+            1378,
+            false,
+            "decl_doc"
+          ],
+          [
+            1381,
+            false,
+            "decl_doc"
+          ],
+          [
+            1386,
+            false,
+            "decl_doc"
+          ],
+          [
+            1397,
+            false,
+            "decl_doc"
+          ],
+          [
+            1400,
+            false,
+            "decl_doc"
+          ],
+          [
+            1485,
+            false,
+            "decl_doc"
+          ],
+          [
+            1489,
+            false,
+            "decl_doc"
+          ],
+          [
+            1501,
+            false,
+            "decl_doc"
+          ],
+          [
+            1518,
+            false,
+            "decl_doc"
+          ],
+          [
+            1523,
+            false,
+            "decl_doc"
+          ],
+          [
+            1528,
+            false,
+            "decl_doc"
+          ],
+          [
+            1531,
+            false,
+            "decl_doc"
+          ],
+          [
+            1534,
+            false,
+            "decl_doc"
+          ],
+          [
+            1543,
+            false,
+            "decl_doc"
+          ],
+          [
+            1622,
+            false,
+            "decl_doc"
+          ],
+          [
+            1688,
+            false,
+            "decl_doc"
+          ],
+          [
+            1744,
+            false,
+            "decl_doc"
+          ],
+          [
+            1780,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SendovGap/BoundaryAndWindows.lean": {
+        "code_sha256": "d2edaf2a386c8ffe95968d7f2fdee306e8c10fbfefea8e637a1c212bc9c70b7b",
+        "code_lines": 1185,
+        "doc_slots": [
+          [
+            3,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "mod_doc"
+          ],
+          [
+            31,
+            false,
+            "decl_doc"
+          ],
+          [
+            48,
+            false,
+            "decl_doc"
+          ],
+          [
+            91,
+            false,
+            "mod_doc"
+          ],
+          [
+            91,
+            false,
+            "decl_doc"
+          ],
+          [
+            139,
+            false,
+            "decl_doc"
+          ],
+          [
+            145,
+            false,
+            "decl_doc"
+          ],
+          [
+            154,
+            false,
+            "decl_doc"
+          ],
+          [
+            204,
+            false,
+            "decl_doc"
+          ],
+          [
+            220,
+            false,
+            "mod_doc"
+          ],
+          [
+            220,
+            false,
+            "decl_doc"
+          ],
+          [
+            384,
+            false,
+            "decl_doc"
+          ],
+          [
+            410,
+            false,
+            "decl_doc"
+          ],
+          [
+            437,
+            false,
+            "decl_doc"
+          ],
+          [
+            500,
+            false,
+            "decl_doc"
+          ],
+          [
+            524,
+            false,
+            "decl_doc"
+          ],
+          [
+            541,
+            false,
+            "mod_doc"
+          ],
+          [
+            541,
+            false,
+            "decl_doc"
+          ],
+          [
+            563,
+            false,
+            "decl_doc"
+          ],
+          [
+            591,
+            false,
+            "decl_doc"
+          ],
+          [
+            600,
+            false,
+            "decl_doc"
+          ],
+          [
+            610,
+            false,
+            "decl_doc"
+          ],
+          [
+            623,
+            false,
+            "decl_doc"
+          ],
+          [
+            659,
+            false,
+            "decl_doc"
+          ],
+          [
+            707,
+            false,
+            "decl_doc"
+          ],
+          [
+            834,
+            false,
+            "decl_doc"
+          ],
+          [
+            845,
+            false,
+            "decl_doc"
+          ],
+          [
+            925,
+            false,
+            "decl_doc"
+          ],
+          [
+            936,
+            false,
+            "mod_doc"
+          ],
+          [
+            955,
+            false,
+            "decl_doc"
+          ],
+          [
+            1140,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SendovGap/CompanionAnalytic.lean": {
+        "code_sha256": "0e2cca13ed579c6fcb286b61f3f6d6b2bcb1a3e536e61ff2b5feb038846b0623",
+        "code_lines": 2047,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            8,
+            false,
+            "mod_doc"
+          ],
+          [
+            8,
+            false,
+            "decl_doc"
+          ],
+          [
+            20,
+            false,
+            "decl_doc"
+          ],
+          [
+            24,
+            false,
+            "decl_doc"
+          ],
+          [
+            26,
+            false,
+            "decl_doc"
+          ],
+          [
+            31,
+            false,
+            "decl_doc"
+          ],
+          [
+            35,
+            false,
+            "decl_doc"
+          ],
+          [
+            38,
+            false,
+            "decl_doc"
+          ],
+          [
+            41,
+            false,
+            "decl_doc"
+          ],
+          [
+            158,
+            false,
+            "decl_doc"
+          ],
+          [
+            188,
+            false,
+            "mod_doc"
+          ],
+          [
+            188,
+            false,
+            "decl_doc"
+          ],
+          [
+            274,
+            false,
+            "mod_doc"
+          ],
+          [
+            274,
+            false,
+            "decl_doc"
+          ],
+          [
+            284,
+            false,
+            "decl_doc"
+          ],
+          [
+            295,
+            false,
+            "decl_doc"
+          ],
+          [
+            306,
+            false,
+            "decl_doc"
+          ],
+          [
+            353,
+            false,
+            "mod_doc"
+          ],
+          [
+            353,
+            false,
+            "decl_doc"
+          ],
+          [
+            375,
+            false,
+            "decl_doc"
+          ],
+          [
+            396,
+            false,
+            "decl_doc"
+          ],
+          [
+            398,
+            false,
+            "decl_doc"
+          ],
+          [
+            590,
+            false,
+            "decl_doc"
+          ],
+          [
+            629,
+            false,
+            "decl_doc"
+          ],
+          [
+            667,
+            false,
+            "decl_doc"
+          ],
+          [
+            670,
+            false,
+            "decl_doc"
+          ],
+          [
+            1022,
+            false,
+            "mod_doc"
+          ],
+          [
+            1022,
+            false,
+            "decl_doc"
+          ],
+          [
+            1060,
+            false,
+            "decl_doc"
+          ],
+          [
+            1083,
+            false,
+            "decl_doc"
+          ],
+          [
+            1089,
+            false,
+            "decl_doc"
+          ],
+          [
+            1465,
+            false,
+            "decl_doc"
+          ],
+          [
+            1676,
+            false,
+            "mod_doc"
+          ],
+          [
+            1676,
+            false,
+            "decl_doc"
+          ],
+          [
+            1681,
+            false,
+            "decl_doc"
+          ],
+          [
+            1700,
+            false,
+            "decl_doc"
+          ],
+          [
+            1705,
+            false,
+            "decl_doc"
+          ],
+          [
+            1711,
+            false,
+            "decl_doc"
+          ],
+          [
+            1716,
+            false,
+            "decl_doc"
+          ],
+          [
+            1804,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SendovGap/CompanionCertA.lean": {
+        "code_sha256": "f8b315f55e21daac61cde07f376c1658d5536b5821adeb8a0198e8c47bcef9d3",
+        "code_lines": 1784,
+        "doc_slots": [
+          [
+            3,
+            false,
+            "mod_doc"
+          ],
+          [
+            5,
+            false,
+            "mod_doc"
+          ],
+          [
+            39,
+            false,
+            "decl_doc"
+          ],
+          [
+            49,
+            false,
+            "mod_doc"
+          ],
+          [
+            256,
+            false,
+            "decl_doc"
+          ],
+          [
+            273,
+            false,
+            "mod_doc"
+          ],
+          [
+            309,
+            false,
+            "decl_doc"
+          ],
+          [
+            319,
+            false,
+            "mod_doc"
+          ],
+          [
+            529,
+            false,
+            "decl_doc"
+          ],
+          [
+            545,
+            false,
+            "mod_doc"
+          ],
+          [
+            588,
+            false,
+            "decl_doc"
+          ],
+          [
+            598,
+            false,
+            "mod_doc"
+          ],
+          [
+            827,
+            false,
+            "decl_doc"
+          ],
+          [
+            842,
+            false,
+            "mod_doc"
+          ],
+          [
+            1433,
+            false,
+            "decl_doc"
+          ],
+          [
+            1450,
+            false,
+            "mod_doc"
+          ],
+          [
+            1767,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SendovGap/CompanionCertB.lean": {
+        "code_sha256": "92de2aa9f375d8aec20b5737fec16d49caf5bbe817b77bbc7ee36b6402b8afdf",
+        "code_lines": 2603,
+        "doc_slots": [
+          [
+            3,
+            false,
+            "mod_doc"
+          ],
+          [
+            5,
+            false,
+            "mod_doc"
+          ],
+          [
+            566,
+            false,
+            "decl_doc"
+          ],
+          [
+            581,
+            false,
+            "mod_doc"
+          ],
+          [
+            1043,
+            false,
+            "decl_doc"
+          ],
+          [
+            1059,
+            false,
+            "mod_doc"
+          ],
+          [
+            1744,
+            false,
+            "decl_doc"
+          ],
+          [
+            1759,
+            false,
+            "mod_doc"
+          ],
+          [
+            2583,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SendovGap/CompanionCertC.lean": {
+        "code_sha256": "a9351a91688e9e5b95f2dd9982c569832199b246f989f71105bf489ccb2b59b7",
+        "code_lines": 3444,
+        "doc_slots": [
+          [
+            3,
+            false,
+            "mod_doc"
+          ],
+          [
+            5,
+            false,
+            "mod_doc"
+          ],
+          [
+            1096,
+            false,
+            "decl_doc"
+          ],
+          [
+            1113,
+            false,
+            "mod_doc"
+          ],
+          [
+            1983,
+            false,
+            "decl_doc"
+          ],
+          [
+            2001,
+            false,
+            "mod_doc"
+          ],
+          [
+            3425,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SendovGap/CompanionCertD.lean": {
+        "code_sha256": "197d63ec27df7eebf58b62300850a0aea49f923a2821270b75837239a73aba24",
+        "code_lines": 2309,
+        "doc_slots": [
+          [
+            3,
+            false,
+            "mod_doc"
+          ],
+          [
+            5,
+            false,
+            "mod_doc"
+          ],
+          [
+            882,
+            false,
+            "decl_doc"
+          ],
+          [
+            899,
+            false,
+            "mod_doc"
+          ],
+          [
+            2291,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SendovGap/CompanionTwoChannel.lean": {
+        "code_sha256": "32ad41f095f924b507d31b16e037bce5c90ced5565fe332c0c04d5ca8e203f91",
+        "code_lines": 31,
+        "doc_slots": [
+          [
+            6,
+            false,
+            "mod_doc"
+          ],
+          [
+            8,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SendovGap/CubicAndQuartic.lean": {
+        "code_sha256": "5315a5163b1c67484eb18122f028e70f1fdb2d5fea6134c5b73d71183cf4d0b0",
+        "code_lines": 2837,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            8,
+            false,
+            "mod_doc"
+          ],
+          [
+            8,
+            false,
+            "decl_doc"
+          ],
+          [
+            13,
+            false,
+            "decl_doc"
+          ],
+          [
+            17,
+            false,
+            "decl_doc"
+          ],
+          [
+            48,
+            false,
+            "decl_doc"
+          ],
+          [
+            50,
+            false,
+            "decl_doc"
+          ],
+          [
+            71,
+            false,
+            "decl_doc"
+          ],
+          [
+            106,
+            false,
+            "decl_doc"
+          ],
+          [
+            156,
+            false,
+            "decl_doc"
+          ],
+          [
+            169,
+            false,
+            "decl_doc"
+          ],
+          [
+            205,
+            false,
+            "decl_doc"
+          ],
+          [
+            209,
+            false,
+            "mod_doc"
+          ],
+          [
+            209,
+            false,
+            "decl_doc"
+          ],
+          [
+            214,
+            false,
+            "decl_doc"
+          ],
+          [
+            223,
+            false,
+            "decl_doc"
+          ],
+          [
+            255,
+            false,
+            "mod_doc"
+          ],
+          [
+            255,
+            false,
+            "decl_doc"
+          ],
+          [
+            374,
+            false,
+            "decl_doc"
+          ],
+          [
+            398,
+            false,
+            "decl_doc"
+          ],
+          [
+            479,
+            false,
+            "decl_doc"
+          ],
+          [
+            497,
+            false,
+            "decl_doc"
+          ],
+          [
+            619,
+            false,
+            "mod_doc"
+          ],
+          [
+            788,
+            false,
+            "mod_doc"
+          ],
+          [
+            788,
+            false,
+            "decl_doc"
+          ],
+          [
+            857,
+            false,
+            "decl_doc"
+          ],
+          [
+            898,
+            false,
+            "mod_doc"
+          ],
+          [
+            898,
+            false,
+            "decl_doc"
+          ],
+          [
+            1073,
+            false,
+            "decl_doc"
+          ],
+          [
+            1104,
+            false,
+            "decl_doc"
+          ],
+          [
+            1123,
+            false,
+            "decl_doc"
+          ],
+          [
+            1125,
+            false,
+            "decl_doc"
+          ],
+          [
+            1148,
+            false,
+            "decl_doc"
+          ],
+          [
+            1149,
+            false,
+            "decl_doc"
+          ],
+          [
+            2584,
+            false,
+            "decl_doc"
+          ],
+          [
+            2740,
+            false,
+            "mod_doc"
+          ],
+          [
+            2740,
+            false,
+            "decl_doc"
+          ],
+          [
+            2817,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SendovGap/Defs.lean": {
+        "code_sha256": "494bb5556ce3676e4888edab781ef885bd76254e93ab9de84337aa515b2f4019",
+        "code_lines": 90,
+        "doc_slots": [
+          [
+            6,
+            false,
+            "mod_doc"
+          ],
+          [
+            10,
+            false,
+            "mod_doc"
+          ],
+          [
+            10,
+            false,
+            "decl_doc"
+          ],
+          [
+            13,
+            false,
+            "decl_doc"
+          ],
+          [
+            15,
+            false,
+            "decl_doc"
+          ],
+          [
+            18,
+            false,
+            "decl_doc"
+          ],
+          [
+            20,
+            false,
+            "decl_doc"
+          ],
+          [
+            22,
+            false,
+            "decl_doc"
+          ],
+          [
+            24,
+            false,
+            "decl_doc"
+          ],
+          [
+            26,
+            false,
+            "decl_doc"
+          ],
+          [
+            28,
+            false,
+            "decl_doc"
+          ],
+          [
+            30,
+            false,
+            "decl_doc"
+          ],
+          [
+            33,
+            false,
+            "decl_doc"
+          ],
+          [
+            35,
+            false,
+            "decl_doc"
+          ],
+          [
+            37,
+            false,
+            "decl_doc"
+          ],
+          [
+            39,
+            false,
+            "decl_doc"
+          ],
+          [
+            41,
+            false,
+            "decl_doc"
+          ],
+          [
+            44,
+            false,
+            "decl_doc"
+          ],
+          [
+            46,
+            false,
+            "decl_doc"
+          ],
+          [
+            49,
+            false,
+            "decl_doc"
+          ],
+          [
+            51,
+            false,
+            "decl_doc"
+          ],
+          [
+            53,
+            false,
+            "decl_doc"
+          ],
+          [
+            58,
+            false,
+            "decl_doc"
+          ],
+          [
+            63,
+            false,
+            "decl_doc"
+          ],
+          [
+            68,
+            false,
+            "decl_doc"
+          ],
+          [
+            71,
+            false,
+            "decl_doc"
+          ],
+          [
+            73,
+            false,
+            "decl_doc"
+          ],
+          [
+            75,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SendovGap/MillerCert.lean": {
+        "code_sha256": "1d26556b708bbc29326c19a10e90862ca7f9826c342963b6ea79a11661941293",
+        "code_lines": 401,
+        "doc_slots": [
+          [
+            3,
+            false,
+            "mod_doc"
+          ],
+          [
+            5,
+            false,
+            "mod_doc"
+          ],
+          [
+            5,
+            false,
+            "decl_doc"
+          ],
+          [
+            8,
+            false,
+            "decl_doc"
+          ],
+          [
+            11,
+            false,
+            "decl_doc"
+          ],
+          [
+            15,
+            false,
+            "decl_doc"
+          ],
+          [
+            17,
+            false,
+            "decl_doc"
+          ],
+          [
+            19,
+            false,
+            "decl_doc"
+          ],
+          [
+            22,
+            false,
+            "decl_doc"
+          ],
+          [
+            37,
+            false,
+            "decl_doc"
+          ],
+          [
+            48,
+            false,
+            "decl_doc"
+          ],
+          [
+            50,
+            false,
+            "decl_doc"
+          ],
+          [
+            68,
+            false,
+            "mod_doc"
+          ],
+          [
+            104,
+            false,
+            "decl_doc"
+          ],
+          [
+            120,
+            false,
+            "decl_doc"
+          ],
+          [
+            132,
+            false,
+            "decl_doc"
+          ],
+          [
+            134,
+            false,
+            "decl_doc"
+          ],
+          [
+            151,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SendovGap/MillerRefutation.lean": {
+        "code_sha256": "572653ffefabab41528ceee6a7c81918780265b6c1686e2073e0ab2d27f7dc4e",
+        "code_lines": 1292,
+        "doc_slots": [
+          [
+            8,
+            false,
+            "mod_doc"
+          ],
+          [
+            12,
+            false,
+            "mod_doc"
+          ],
+          [
+            12,
+            false,
+            "decl_doc"
+          ],
+          [
+            69,
+            false,
+            "decl_doc"
+          ],
+          [
+            96,
+            false,
+            "decl_doc"
+          ],
+          [
+            129,
+            false,
+            "decl_doc"
+          ],
+          [
+            436,
+            false,
+            "mod_doc"
+          ],
+          [
+            436,
+            false,
+            "decl_doc"
+          ],
+          [
+            726,
+            false,
+            "decl_doc"
+          ],
+          [
+            839,
+            false,
+            "mod_doc"
+          ],
+          [
+            839,
+            false,
+            "decl_doc"
+          ],
+          [
+            840,
+            false,
+            "decl_doc"
+          ],
+          [
+            1107,
+            false,
+            "decl_doc"
+          ],
+          [
+            1217,
+            false,
+            "mod_doc"
+          ],
+          [
+            1217,
+            false,
+            "decl_doc"
+          ],
+          [
+            1221,
+            false,
+            "decl_doc"
+          ],
+          [
+            1225,
+            false,
+            "decl_doc"
+          ],
+          [
+            1229,
+            false,
+            "decl_doc"
+          ],
+          [
+            1233,
+            false,
+            "decl_doc"
+          ],
+          [
+            1237,
+            false,
+            "decl_doc"
+          ],
+          [
+            1241,
+            false,
+            "decl_doc"
+          ],
+          [
+            1245,
+            false,
+            "decl_doc"
+          ],
+          [
+            1249,
+            false,
+            "decl_doc"
+          ],
+          [
+            1253,
+            false,
+            "decl_doc"
+          ],
+          [
+            1257,
+            false,
+            "decl_doc"
+          ],
+          [
+            1270,
+            false,
+            "mod_doc"
+          ],
+          [
+            1270,
+            false,
+            "decl_doc"
+          ],
+          [
+            1274,
+            false,
+            "decl_doc"
+          ],
+          [
+            1278,
+            false,
+            "decl_doc"
+          ],
+          [
+            1282,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SendovGap/PackedHorner.lean": {
+        "code_sha256": "11a0e5903e2e7378fa33205f53ad33f3049cc0e6125860734a82a8ec8c7c3e53",
+        "code_lines": 707,
+        "doc_slots": [
+          [
+            3,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "decl_doc"
+          ],
+          [
+            10,
+            false,
+            "decl_doc"
+          ],
+          [
+            13,
+            false,
+            "decl_doc"
+          ],
+          [
+            15,
+            false,
+            "decl_doc"
+          ],
+          [
+            18,
+            false,
+            "decl_doc"
+          ],
+          [
+            20,
+            false,
+            "decl_doc"
+          ],
+          [
+            23,
+            false,
+            "decl_doc"
+          ],
+          [
+            45,
+            false,
+            "mod_doc"
+          ],
+          [
+            45,
+            false,
+            "decl_doc"
+          ],
+          [
+            204,
+            false,
+            "decl_doc"
+          ],
+          [
+            249,
+            false,
+            "decl_doc"
+          ],
+          [
+            258,
+            false,
+            "mod_doc"
+          ],
+          [
+            258,
+            false,
+            "decl_doc"
+          ],
+          [
+            261,
+            false,
+            "decl_doc"
+          ],
+          [
+            265,
+            false,
+            "decl_doc"
+          ],
+          [
+            270,
+            false,
+            "decl_doc"
+          ],
+          [
+            282,
+            false,
+            "decl_doc"
+          ],
+          [
+            285,
+            false,
+            "decl_doc"
+          ],
+          [
+            289,
+            false,
+            "decl_doc"
+          ],
+          [
+            422,
+            false,
+            "decl_doc"
+          ],
+          [
+            487,
+            false,
+            "decl_doc"
+          ],
+          [
+            641,
+            false,
+            "mod_doc"
+          ],
+          [
+            641,
+            false,
+            "decl_doc"
+          ],
+          [
+            646,
+            false,
+            "decl_doc"
+          ],
+          [
+            653,
+            false,
+            "decl_doc"
+          ],
+          [
+            691,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SendovGap/QuarticCert.lean": {
+        "code_sha256": "9ca9659d2b86c5065e1b3227b9670cc9299f9e0ff2080d9194862affc000441e",
+        "code_lines": 362,
+        "doc_slots": [
+          [
+            3,
+            false,
+            "mod_doc"
+          ],
+          [
+            5,
+            false,
+            "mod_doc"
+          ],
+          [
+            5,
+            false,
+            "decl_doc"
+          ],
+          [
+            9,
+            false,
+            "decl_doc"
+          ],
+          [
+            35,
+            false,
+            "decl_doc"
+          ],
+          [
+            37,
+            false,
+            "decl_doc"
+          ],
+          [
+            39,
+            false,
+            "decl_doc"
+          ],
+          [
+            43,
+            false,
+            "mod_doc"
+          ],
+          [
+            144,
+            false,
+            "mod_doc"
+          ],
+          [
+            148,
+            false,
+            "decl_doc"
+          ],
+          [
+            153,
+            false,
+            "decl_doc"
+          ],
+          [
+            163,
+            false,
+            "decl_doc"
+          ],
+          [
+            165,
+            false,
+            "decl_doc"
+          ],
+          [
+            176,
+            false,
+            "decl_doc"
+          ],
+          [
+            182,
+            false,
+            "decl_doc"
+          ],
+          [
+            195,
+            false,
+            "decl_doc"
+          ],
+          [
+            201,
+            false,
+            "mod_doc"
+          ],
+          [
+            209,
+            false,
+            "decl_doc"
+          ],
+          [
+            238,
+            false,
+            "decl_doc"
+          ],
+          [
+            248,
+            false,
+            "decl_doc"
+          ],
+          [
+            256,
+            false,
+            "decl_doc"
+          ],
+          [
+            301,
+            false,
+            "decl_doc"
+          ],
+          [
+            349,
+            false,
+            "mod_doc"
+          ],
+          [
+            349,
+            false,
+            "decl_doc"
+          ],
+          [
+            350,
+            false,
+            "decl_doc"
+          ],
+          [
+            351,
+            false,
+            "decl_doc"
+          ],
+          [
+            352,
+            false,
+            "decl_doc"
+          ],
+          [
+            353,
+            false,
+            "decl_doc"
+          ],
+          [
+            354,
+            false,
+            "decl_doc"
+          ],
+          [
+            355,
+            false,
+            "decl_doc"
+          ],
+          [
+            356,
+            false,
+            "decl_doc"
+          ],
+          [
+            357,
+            false,
+            "decl_doc"
+          ],
+          [
+            358,
+            false,
+            "decl_doc"
+          ],
+          [
+            359,
+            false,
+            "decl_doc"
+          ],
+          [
+            360,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SendovGap/Supporting.lean": {
+        "code_sha256": "6351afd18f70be4c4e13f47a7171353009d1e6fd33b0ba58951e2f50c8ef9ce0",
+        "code_lines": 1348,
+        "doc_slots": [
+          [
+            6,
+            false,
+            "mod_doc"
+          ],
+          [
+            10,
+            false,
+            "mod_doc"
+          ],
+          [
+            10,
+            false,
+            "decl_doc"
+          ],
+          [
+            43,
+            false,
+            "decl_doc"
+          ],
+          [
+            59,
+            false,
+            "decl_doc"
+          ],
+          [
+            90,
+            false,
+            "decl_doc"
+          ],
+          [
+            146,
+            false,
+            "mod_doc"
+          ],
+          [
+            146,
+            false,
+            "decl_doc"
+          ],
+          [
+            214,
+            false,
+            "mod_doc"
+          ],
+          [
+            227,
+            false,
+            "decl_doc"
+          ],
+          [
+            359,
+            false,
+            "mod_doc"
+          ],
+          [
+            1079,
+            false,
+            "decl_doc"
+          ],
+          [
+            1122,
+            false,
+            "mod_doc"
+          ],
+          [
+            1213,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "SendovGap/Verify.lean": {
+        "code_sha256": "cc599573d6ee5a602042d78beb78adb83c46eb27cd201111e91cb75460a2638d",
+        "code_lines": 1404,
+        "doc_slots": [
+          [
+            2,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      }
+    }
+  },
+  "core_definitions": [
+    {
+      "name": "SendovGap.HasUnitDiskRoots",
+      "role": "core",
+      "prose_ref": "Section 1, the class S_n(a)",
+      "note": "Monic, natDegree n >= 2, root a in [0,1], every root in the closed unit disk."
+    },
+    {
+      "name": "SendovGap.SatisfiesSendovGap",
+      "role": "core",
+      "prose_ref": "Section 1, d(p,a) <= R",
+      "note": "Some critical point lies within distance R of a."
+    },
+    {
+      "name": "SendovGap.IsValidSendovGapConst",
+      "role": "core",
+      "prose_ref": "Section 1, admissible constants",
+      "note": "For all p and a with HasUnitDiskRoots p n a, a critical point lies within 1 - c a (1 - a) of a."
+    },
+    {
+      "name": "SendovGap.polarQuad",
+      "role": "core",
+      "prose_ref": "Section 2, polar quadratic P_R(t,x)",
+      "note": "P_R(t,x) = a^2 + 2 a s_1 x t + s_1^2 t^2 with s_1 = (1-a^2)/R."
+    },
+    {
+      "name": "SendovGap.originQuad",
+      "role": "core",
+      "prose_ref": "Section 2, origin quadratic Q(t,x)",
+      "note": "Q(t,x) = 1 - 2 (a/R) x t + (a/R)^2 t^2."
+    },
+    {
+      "name": "SendovGap.originA",
+      "role": "core",
+      "prose_ref": "Lemma 2.3, coefficient A",
+      "note": "A = (n-1) a^2 + 1 with natural n - 1; applied with n = m + 1."
+    },
+    {
+      "name": "SendovGap.originB",
+      "role": "core",
+      "prose_ref": "Lemma 2.3, coefficient B",
+      "note": "B = a (n R - (n-1)/R) with natural n - 1; applied with n = m + 1."
+    },
+    {
+      "name": "SendovGap.xtGL",
+      "role": "core",
+      "prose_ref": "Theorem 1.9, Gauss-Lucas abscissa",
+      "note": "xtGL(a,R) = (R^2 + a^2 - 1)/(2 a R)."
+    },
+    {
+      "name": "SendovGap.twoChannelBdryThreshold",
+      "role": "core",
+      "prose_ref": "Theorem 1.8, two-channel threshold",
+      "note": "(n-2)(9n^2-28n+27)/(6n(n^3-4n^2+6n-5)) over the reals."
+    },
+    {
+      "name": "SendovGap.xiPol",
+      "role": "core",
+      "prose_ref": "Section 4, polar boundary slope",
+      "note": "xi_pol(n,c) = c + (n-5)/6."
+    },
+    {
+      "name": "SendovGap.xiOrig",
+      "role": "core",
+      "prose_ref": "Section 4, origin boundary slope",
+      "note": "xi_orig(n,c) = (2n-3-n^2 c)(n-1)(n-3)/(n(3n-5))."
+    },
+    {
+      "name": "SendovGap.singleClusterPoly",
+      "role": "core",
+      "prose_ref": "Section 4, single-cluster polynomial",
+      "note": "(X + (R - a))^n - R^n over the complex numbers."
+    },
+    {
+      "name": "SendovGap.sc2SingleClusterQ0",
+      "role": "core",
+      "prose_ref": "Theorem 1.10, Q_0",
+      "note": "Q_0 = (R^n - alpha^n)/a with a = 1 - eps, R = 1 - c a eps, alpha = R - a."
+    },
+    {
+      "name": "SendovGap.sc2SingleClusterQp0",
+      "role": "core",
+      "prose_ref": "Theorem 1.10, Q_1",
+      "note": "Q_1 = (Q_0 - n alpha^(n-1))/a."
+    },
+    {
+      "name": "SendovGap.sc2SingleClusterE1",
+      "role": "core",
+      "prose_ref": "Theorem 1.10, E_1",
+      "note": "E_1 = -a - n alpha."
+    },
+    {
+      "name": "SendovGap.sc2SingleClusterMargin",
+      "role": "core",
+      "prose_ref": "Theorem 1.10, margin M_n(c,eps)",
+      "note": "M = (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+    },
+    {
+      "name": "SendovGap.borceaOddOmega",
+      "role": "core",
+      "prose_ref": "Theorem 1.11, odd-degree cap root",
+      "note": "omega = -a/2 + i sqrt(4 - a^2)/2, a zero of z^2 + a z + 1."
+    },
+    {
+      "name": "SendovGap.borceaEvenOmega",
+      "role": "core",
+      "prose_ref": "Theorem 1.11, even-degree cap root",
+      "note": "omega = (1-a)/2 + i sqrt(4 - (1-a)^2)/2, a zero of z^2 - (1-a) z + 1."
+    },
+    {
+      "name": "SendovGap.borceaCapRoots",
+      "role": "core",
+      "prose_ref": "Theorem 1.11, zeros of P_{n,a}",
+      "note": "The listed zeros a, the omega pair, (-1 for even n) and alternating +1/-1."
+    },
+    {
+      "name": "SendovGap.rootCentroid",
+      "role": "core",
+      "prose_ref": "Section 1, centroid of the zeros",
+      "note": "(1/n) sum of the listed zeros."
+    },
+    {
+      "name": "SendovGap.rootTwoVarianceSq",
+      "role": "core",
+      "prose_ref": "Section 1, sigma_2(p)^2",
+      "note": "(1/n) sum |z_k|^2 - |centroid|^2, which equals (1/n) sum |z_k - centroid|^2."
+    },
+    {
+      "name": "SendovGap.polyRev",
+      "role": "core",
+      "prose_ref": "Proposition 3.1, conjugate reciprocal",
+      "note": "polyRev d p = sum over k <= d of conj(p_{d-k}) X^k."
+    },
+    {
+      "name": "SendovGap.SPoly",
+      "role": "supporting_index",
+      "prose_ref": "Not used in any displayed statement",
+      "note": "Certificate polynomial record of the quartic proof; reached only because the closure scanner matches the Mathlib identifier eval."
+    },
+    {
+      "name": "SendovGap.SPoly.eval",
+      "role": "supporting_index",
+      "prose_ref": "Not used in any displayed statement",
+      "note": "Evaluation of a certificate polynomial; reached only through a textual match on the Mathlib identifier eval."
+    },
+    {
+      "name": "SendovGap.zPolyEval",
+      "role": "supporting_index",
+      "prose_ref": "Not used in any displayed statement",
+      "note": "Integer-list polynomial evaluation used by certificates; reached only through SPoly.eval."
+    },
+    {
+      "name": "SendovGap.nearestCritDist",
+      "role": "core",
+      "prose_ref": "Section 1, d(p, a) = inf |w - a|",
+      "note": "Infimum distance from a to the critical points of p."
+    },
+    {
+      "name": "SendovGap.sendovRadius",
+      "role": "core",
+      "prose_ref": "Section 1, extremal radius r_n(a)",
+      "note": "Supremum of nearestCritDist p a over p in S_n(a)."
+    },
+    {
+      "name": "SendovGap.sendovGapConst",
+      "role": "core",
+      "prose_ref": "Section 1, quadratic constant c_n",
+      "note": "Infimum over a in (0, 1) of (1 - sendovRadius n a)/(a(1 - a)) in EReal."
+    },
+    {
+      "name": "SendovGap.quarticScalarPolarJ3",
+      "role": "core",
+      "prose_ref": "Section 2, quartic scalar polar integral J_3(a; R)",
+      "note": "Exact closed-form scalar polar integral in degree 4."
+    }
+  ],
+  "sanity_witnesses": [],
+  "theorem_signatures": [
+    {
+      "claim_id": "C01",
+      "decl": "SendovGap.cubic_sendov_gap_exact",
+      "applicability": "unconditional",
+      "assumptions_plain": "None: closed statement about IsValidSendovGapConst 3.",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C02",
+      "decl": "SendovGap.quartic_sendov_gap_one_sixth",
+      "applicability": "unconditional",
+      "assumptions_plain": "None: closed statement IsValidSendovGapConst 4 (1/6).",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C03",
+      "decl": "SendovGap.quartic_two_sided_sandwich",
+      "applicability": "unconditional",
+      "assumptions_plain": "None: closed statement; the second conjunct quantifies over every real c.",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C04",
+      "decl": "SendovGap.refute_universal_one_third",
+      "applicability": "unconditional",
+      "assumptions_plain": "None: closed negation; refuted at n = 5.",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C05",
+      "decl": "SendovGap.refute_miller_2004_three_tenths",
+      "applicability": "unconditional",
+      "assumptions_plain": "None: closed negation; refuted at n = 30.",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C06",
+      "decl": "SendovGap.unconditional_separation_c30_lt_3_10_lt_31_100_le_c4",
+      "applicability": "unconditional",
+      "assumptions_plain": "None: closed conjunction of two upper bounds, three rational inequalities and IsValidSendovGapConst 4 (31/100).",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C07",
+      "decl": "SendovGap.miller_nonconj_qi_n12",
+      "applicability": "unconditional",
+      "assumptions_plain": "None: closed existential; HasUnitDiskRoots uses the closed disk.",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C08",
+      "decl": "SendovGap.twoChannelBdryThreshold_lt_three_over_two_n",
+      "applicability": "instantiable",
+      "assumptions_plain": "Natural number n with 3 <= n.",
+      "witness_status": "pending_replay",
+      "witness_decl": "SendovGap.Sanity.twoChannelBdryThreshold_lt_three_over_two_n_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C09",
+      "decl": "SendovGap.polar_strictly_implies_gt_xtGL",
+      "applicability": "instantiable",
+      "assumptions_plain": "Natural m >= 1; reals 0 < a < 1, R > 0, xt; -1 <= xtGL a R; -1 <= xt; 1 <= integral over [0,1] of polarQuad a R xt t ^ (m/2).",
+      "witness_status": "pending_replay",
+      "witness_decl": "SendovGap.Sanity.polar_strictly_implies_gt_xtGL_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C10",
+      "decl": "SendovGap.sc2SingleClusterMargin_tendsto_slope",
+      "applicability": "instantiable",
+      "assumptions_plain": "Natural n >= 4 and real c < 1/2; the limit is taken as eps -> 0 from the right.",
+      "witness_status": "pending_replay",
+      "witness_decl": "SendovGap.Sanity.sc2SingleClusterMargin_tendsto_slope_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C11",
+      "decl": "SendovGap.borcea_two_variance_cannot_exceed_inv_n",
+      "applicability": "instantiable",
+      "assumptions_plain": "Natural n >= 3 and real c with 1/n < c.",
+      "witness_status": "pending_replay",
+      "witness_decl": "SendovGap.Sanity.borcea_two_variance_cannot_exceed_inv_n_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C12",
+      "decl": "SendovGap.center_window_inv_n",
+      "applicability": "instantiable",
+      "assumptions_plain": "Natural n >= 2; HasUnitDiskRoots p n a; a <= 1/n.",
+      "witness_status": "pending_replay",
+      "witness_decl": "SendovGap.Sanity.center_window_inv_n_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C13",
+      "decl": "SendovGap.center_window_nat_log",
+      "applicability": "instantiable",
+      "assumptions_plain": "Natural n >= 6; HasUnitDiskRoots p n a; a <= Nat.log 3 (n / 2) / (2 n) with natural-number division n / 2.",
+      "witness_status": "pending_replay",
+      "witness_decl": "SendovGap.Sanity.center_window_nat_log_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C14",
+      "decl": "SendovGap.isValidSendovGapConst_iff_le_sendovGapConst",
+      "applicability": "instantiable",
+      "assumptions_plain": "Natural n >= 2.",
+      "witness_status": "pending_replay",
+      "witness_decl": "SendovGap.Sanity.isValidSendovGapConst_iff_le_sendovGapConst_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C15",
+      "decl": "SendovGap.polar_channel_P_R",
+      "applicability": "instantiable",
+      "assumptions_plain": "Natural m >= 1; reals 0 < a < 1 and R > 0; z, w : Fin m -> C; p = (X - a) prod (X - z k); derivative p = (m+1) prod (X - w j); |z k| <= 1; R <= |w j - a|.",
+      "witness_status": "pending_replay",
+      "witness_decl": "SendovGap.Sanity.polar_channel_P_R_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C16",
+      "decl": "SendovGap.origin_channel_exact",
+      "applicability": "instantiable",
+      "assumptions_plain": "Natural m >= 2; reals 0 < a < R <= 1; z, w : Fin m -> C; p = (X - a) prod (X - z k); derivative p = (m+1) prod (X - w j); |z k| <= 1; R <= |w j - a|.",
+      "witness_status": "pending_replay",
+      "witness_decl": "SendovGap.Sanity.origin_channel_exact_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C17",
+      "decl": "SendovGap.origin_channel_tangent_elim",
+      "applicability": "instantiable",
+      "assumptions_plain": "Reals A, B, xt, yt, P, cJ with xt^2 + yt^2 <= 1, 0 <= P <= 1, 0 <= A, 0 <= B, 0 < A - B, 0 <= cJ and 2 cJ <= A - B.",
+      "witness_status": "pending_replay",
+      "witness_decl": "SendovGap.Sanity.origin_channel_tangent_elim_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C18",
+      "decl": "SendovGap.cohn_SC2_general",
+      "applicability": "instantiable",
+      "assumptions_plain": "Natural m and z : Fin m -> C with |z j| <= 1 for every j.",
+      "witness_status": "pending_replay",
+      "witness_decl": "SendovGap.Sanity.cohn_SC2_general_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C19",
+      "decl": "SendovGap.quartic_golden_identity",
+      "applicability": "instantiable",
+      "assumptions_plain": "Real a and R > 0; z, w : Fin 3 -> C; p = (X - a) prod (X - z k); derivative p = 4 prod (X - w j); |z k| <= 1; R <= |w j - a|.",
+      "witness_status": "pending_replay",
+      "witness_decl": "SendovGap.Sanity.quartic_golden_identity_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C20",
+      "decl": "SendovGap.quartic_polar_secant_majorant",
+      "applicability": "instantiable",
+      "assumptions_plain": "Reals 0 < a < 1, R > 0, -1 <= xt <= 1; 1 <= integral over [0,1] of polarQuad a R xt t ^ (3/2).",
+      "witness_status": "pending_replay",
+      "witness_decl": "SendovGap.Sanity.quartic_polar_secant_majorant_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C21",
+      "decl": "SendovGap.quartic_two_channel_defeat_witness",
+      "applicability": "unconditional",
+      "assumptions_plain": "None: closed statement over the rationals; c ranges over the two-element list [3/10, 31/100].",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C22",
+      "decl": "SendovGap.quartic_scalar_polar_sharp_one_sixth",
+      "applicability": "instantiable",
+      "assumptions_plain": "Real c with 1/6 < c.",
+      "witness_status": "pending_replay",
+      "witness_decl": "SendovGap.Sanity.quartic_scalar_polar_sharp_one_sixth_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C23",
+      "decl": "SendovGap.schurCohn_step_open_disk",
+      "applicability": "instantiable",
+      "assumptions_plain": "Natural d >= 1; complex polynomials p, q with natDegree p <= d, |coeff 0| < |coeff d| and X q = conj(p_d) p - p_0 polyRev d p; every root of q has norm < 1.",
+      "witness_status": "pending_replay",
+      "witness_decl": "SendovGap.Sanity.schurCohn_step_open_disk_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C24",
+      "decl": "SendovGap.companion_two_channel_bounds_4_to_20",
+      "applicability": "unconditional",
+      "assumptions_plain": "Closed conjunction for degree 4 (11/50) and universally quantified natural n with 5 <= n <= 20 (1/n).",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C25",
+      "decl": "SendovGap.xiOrig_lt_xiPol_iff",
+      "applicability": "instantiable",
+      "assumptions_plain": "Natural n >= 3 and real c.",
+      "witness_status": "pending_replay",
+      "witness_decl": "SendovGap.Sanity.xiOrig_lt_xiPol_iff_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C26",
+      "decl": "SendovGap.two_channel_boundary_feasible",
+      "applicability": "instantiable",
+      "assumptions_plain": "Natural n >= 4 and real c with twoChannelBdryThreshold n < c <= 1.",
+      "witness_status": "pending_replay",
+      "witness_decl": "SendovGap.Sanity.two_channel_boundary_feasible_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C27",
+      "decl": "SendovGap.sc2_single_cluster_eliminates_below_one_third",
+      "applicability": "instantiable",
+      "assumptions_plain": "Natural n >= 4 and real c < 1/3.",
+      "witness_status": "pending_replay",
+      "witness_decl": "SendovGap.Sanity.sc2_single_cluster_eliminates_below_one_third_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C28",
+      "decl": "SendovGap.borcea_two_variance_implies_inv_n",
+      "applicability": "constraint_on_hypothetical",
+      "assumptions_plain": "Natural n >= 2 and hypothesis hBorcea: for every p, a with HasUnitDiskRoots p n a and every root listing z with p = prod (X - z k), some critical point zeta has |zeta - a|^2 <= rootTwoVarianceSq z.",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "unknown_or_empty",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "C29",
+      "decl": "SendovGap.quarter_window_third_inv_n",
+      "applicability": "instantiable",
+      "assumptions_plain": "Natural n >= 3 and real a with 0 <= a <= 1/(2n).",
+      "witness_status": "pending_replay",
+      "witness_decl": "SendovGap.Sanity.quarter_window_third_inv_n_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    }
+  ],
+  "type_trap_audit": [
+    {
+      "decl": "SendovGap.IsValidSendovGapConst",
+      "trap": "nat_sub",
+      "operand_key": "- c",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.IsValidSendovGapConst",
+      "trap": "nat_sub",
+      "operand_key": "- a",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.SPoly.eval",
+      "trap": "real_div",
+      "operand_key": "(p.den : ℝ)",
+      "category": "intended_convention",
+      "disposition": "Not used by any displayed statement: SPoly is reached only because the closure scanner matches the Mathlib identifier eval."
+    },
+    {
+      "decl": "SendovGap.borceaCapRoots",
+      "trap": "nat_mod",
+      "operand_key": "% 2",
+      "category": "intended_convention",
+      "disposition": "Parity test n % 2 and j % 2 selecting the odd or even root listing; intended natural-number remainder."
+    },
+    {
+      "decl": "SendovGap.borceaCapRoots",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the only minus signs are the complex constants -1; the root listing has no natural-number subtraction."
+    },
+    {
+      "decl": "SendovGap.borceaEvenOmega",
+      "trap": "nat_div",
+      "operand_key": "/ 2",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the fraction is elaborated over the reals or complexes, so / 2 is exact field division, not natural-number division."
+    },
+    {
+      "decl": "SendovGap.borceaEvenOmega",
+      "trap": "real_log_rpow",
+      "operand_key": "Real.sqrt",
+      "category": "intended_convention",
+      "disposition": "Square root of 4 - a^2 or 4 - (1-a)^2, which is at least 3 for a in [0,1]."
+    },
+    {
+      "decl": "SendovGap.borceaOddOmega",
+      "trap": "nat_div",
+      "operand_key": "/ 2",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the fraction is elaborated over the reals or complexes, so / 2 is exact field division, not natural-number division."
+    },
+    {
+      "decl": "SendovGap.borceaOddOmega",
+      "trap": "real_log_rpow",
+      "operand_key": "Real.sqrt",
+      "category": "intended_convention",
+      "disposition": "Square root of 4 - a^2 or 4 - (1-a)^2, which is at least 3 for a in [0,1]."
+    },
+    {
+      "decl": "SendovGap.borcea_two_variance_cannot_exceed_inv_n",
+      "trap": "real_div",
+      "operand_key": "(n : ℝ)",
+      "category": "intended_convention",
+      "disposition": "Real division by n; every use has n >= 2, so the denominator is nonzero."
+    },
+    {
+      "decl": "SendovGap.borcea_two_variance_cannot_exceed_inv_n",
+      "trap": "real_log_rpow",
+      "operand_key": "Real.sqrt",
+      "category": "intended_convention",
+      "disposition": "Square root of the variance (1/n) sum |z_k|^2 - |centroid|^2 = (1/n) sum |z_k - centroid|^2 >= 0."
+    },
+    {
+      "decl": "SendovGap.borcea_two_variance_implies_inv_n",
+      "trap": "nat_sub",
+      "operand_key": "- C",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.borcea_two_variance_implies_inv_n",
+      "trap": "nat_sub",
+      "operand_key": "- (a : ℂ)",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.borcea_two_variance_implies_inv_n",
+      "trap": "real_div",
+      "operand_key": "(n : ℝ)",
+      "category": "intended_convention",
+      "disposition": "Real division by n; every use has n >= 2, so the denominator is nonzero."
+    },
+    {
+      "decl": "SendovGap.center_window_inv_n",
+      "trap": "real_div",
+      "operand_key": "(n : ℝ)",
+      "category": "intended_convention",
+      "disposition": "Real division by n; every use has n >= 2, so the denominator is nonzero."
+    },
+    {
+      "decl": "SendovGap.center_window_inv_n",
+      "trap": "nat_sub",
+      "operand_key": "- (1 / 2 : ℝ)",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.center_window_inv_n",
+      "trap": "nat_sub",
+      "operand_key": "- a",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.center_window_nat_log",
+      "trap": "real_div",
+      "operand_key": "(2 * (n : ℝ))",
+      "category": "intended_convention",
+      "disposition": "Real division by 2n with n >= 3 or n >= 6; nonzero."
+    },
+    {
+      "decl": "SendovGap.center_window_nat_log",
+      "trap": "nat_sub",
+      "operand_key": "- (1 / 2 : ℝ)",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.center_window_nat_log",
+      "trap": "nat_sub",
+      "operand_key": "- a",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.cohn_SC2_general",
+      "trap": "nat_sub",
+      "operand_key": "- conj",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.cohn_SC2_general",
+      "trap": "nat_sub",
+      "operand_key": "- ‖",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.cubic_sendov_gap_exact",
+      "trap": "nat_div",
+      "operand_key": "/ 3",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the fraction is elaborated over the reals or complexes, so / 3 is exact field division, not natural-number division."
+    },
+    {
+      "decl": "SendovGap.miller_nonconj_qi_n12",
+      "trap": "nat_div",
+      "operand_key": "/ 800",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the fraction is elaborated over the reals or complexes, so / 800 is exact field division, not natural-number division."
+    },
+    {
+      "decl": "SendovGap.miller_nonconj_qi_n12",
+      "trap": "nat_div",
+      "operand_key": "/ 43395",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the fraction is elaborated over the reals or complexes, so / 43395 is exact field division, not natural-number division."
+    },
+    {
+      "decl": "SendovGap.originB",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "category": "intended_convention",
+      "disposition": "Natural subtraction n - 1; every use applies originB with n = m + 1, so n - 1 = m exactly."
+    },
+    {
+      "decl": "SendovGap.originB",
+      "trap": "real_div",
+      "operand_key": "R",
+      "category": "intended_convention",
+      "disposition": "Real division by R; every use assumes R > 0."
+    },
+    {
+      "decl": "SendovGap.originQuad",
+      "trap": "nat_div",
+      "operand_key": "/ R",
+      "category": "intended_convention",
+      "disposition": "Real or complex division by R; every statement using it assumes R > 0, so the x/0 = 0 convention never applies."
+    },
+    {
+      "decl": "SendovGap.origin_channel_exact",
+      "trap": "nat_sub",
+      "operand_key": "- C",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.origin_channel_exact",
+      "trap": "nat_sub",
+      "operand_key": "- (a : ℂ)",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.origin_channel_exact",
+      "trap": "nat_div",
+      "operand_key": "/ ((a : ℂ) - w j)",
+      "category": "intended_convention",
+      "disposition": "Complex division by a - w_j; the hypotheses R > 0 and R <= |w_j - a| make the denominator nonzero."
+    },
+    {
+      "decl": "SendovGap.origin_channel_exact",
+      "trap": "nat_sub",
+      "operand_key": "- w",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.origin_channel_exact",
+      "trap": "real_div",
+      "operand_key": "(m : ℝ)",
+      "category": "intended_convention",
+      "disposition": "Real division by m in the mean of the q_j; the hypotheses give m >= 1."
+    },
+    {
+      "decl": "SendovGap.origin_channel_exact",
+      "trap": "real_log_rpow",
+      "operand_key": "^ m",
+      "category": "intended_convention",
+      "disposition": "Static false positive: a natural-number power (Monoid.npow), not Real.rpow."
+    },
+    {
+      "decl": "SendovGap.origin_channel_exact",
+      "trap": "nat_div",
+      "operand_key": "/ R",
+      "category": "intended_convention",
+      "disposition": "Real or complex division by R; every statement using it assumes R > 0, so the x/0 = 0 convention never applies."
+    },
+    {
+      "decl": "SendovGap.origin_channel_exact",
+      "trap": "real_log_rpow",
+      "operand_key": "^ (((m - 1 : ℕ) : ℝ) / 2)",
+      "category": "intended_convention",
+      "disposition": "Real.rpow of the origin quadratic (1 - (a/R) t)^2 + 2 (a/R)(1 - xt) t >= 0, since xt <= 1."
+    },
+    {
+      "decl": "SendovGap.origin_channel_exact",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "category": "intended_convention",
+      "disposition": "Natural subtraction m - 1 in the exponent; the hypothesis 2 <= m makes it exact."
+    },
+    {
+      "decl": "SendovGap.origin_channel_tangent_elim",
+      "trap": "real_log_rpow",
+      "operand_key": "Real.sqrt",
+      "category": "intended_convention",
+      "disposition": "Square root of a sum of squares, which is nonnegative."
+    },
+    {
+      "decl": "SendovGap.origin_channel_tangent_elim",
+      "trap": "nat_div",
+      "operand_key": "/ (A - B)",
+      "category": "intended_convention",
+      "disposition": "Real division; the hypothesis 0 < A - B guards it."
+    },
+    {
+      "decl": "SendovGap.polarQuad",
+      "trap": "nat_div",
+      "operand_key": "/ R",
+      "category": "intended_convention",
+      "disposition": "Real or complex division by R; every statement using it assumes R > 0, so the x/0 = 0 convention never applies."
+    },
+    {
+      "decl": "SendovGap.polar_channel_P_R",
+      "trap": "nat_sub",
+      "operand_key": "- C",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.polar_channel_P_R",
+      "trap": "nat_sub",
+      "operand_key": "- (a : ℂ)",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.polar_channel_P_R",
+      "trap": "nat_div",
+      "operand_key": "/ ((a : ℂ) - w j)",
+      "category": "intended_convention",
+      "disposition": "Complex division by a - w_j; the hypotheses R > 0 and R <= |w_j - a| make the denominator nonzero."
+    },
+    {
+      "decl": "SendovGap.polar_channel_P_R",
+      "trap": "nat_sub",
+      "operand_key": "- w",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.polar_channel_P_R",
+      "trap": "real_div",
+      "operand_key": "(m : ℝ)",
+      "category": "intended_convention",
+      "disposition": "Real division by m in the mean of the q_j; the hypotheses give m >= 1."
+    },
+    {
+      "decl": "SendovGap.polar_channel_P_R",
+      "trap": "real_log_rpow",
+      "operand_key": "^ ((m : ℝ) / 2)",
+      "category": "intended_convention",
+      "disposition": "Real.rpow of P_R(t, xt) >= (a - s_1 t)^2 >= 0, since xt >= -1 (hypothesis, or |q_j| <= 1); nonnegative base."
+    },
+    {
+      "decl": "SendovGap.polar_strictly_implies_gt_xtGL",
+      "trap": "real_log_rpow",
+      "operand_key": "^ ((m : ℝ) / 2)",
+      "category": "intended_convention",
+      "disposition": "Real.rpow of P_R(t, xt) >= (a - s_1 t)^2 >= 0, since xt >= -1 (hypothesis, or |q_j| <= 1); nonnegative base."
+    },
+    {
+      "decl": "SendovGap.polyRev",
+      "trap": "finset_range",
+      "operand_key": "Finset.range",
+      "category": "intended_convention",
+      "disposition": "Finset.range (d + 1) is the index set 0, ..., d of the degree-d conjugate reciprocal; intended."
+    },
+    {
+      "decl": "SendovGap.polyRev",
+      "trap": "nat_sub",
+      "operand_key": "- k",
+      "category": "intended_convention",
+      "disposition": "Natural subtraction d - k with k in Finset.range (d + 1), so k <= d and d - k is exact."
+    },
+    {
+      "decl": "SendovGap.quartic_golden_identity",
+      "trap": "nat_sub",
+      "operand_key": "- C",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.quartic_golden_identity",
+      "trap": "nat_sub",
+      "operand_key": "- (a : ℂ)",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.quartic_golden_identity",
+      "trap": "nat_div",
+      "operand_key": "/ ((a : ℂ) - w j)",
+      "category": "intended_convention",
+      "disposition": "Complex division by a - w_j; the hypotheses R > 0 and R <= |w_j - a| make the denominator nonzero."
+    },
+    {
+      "decl": "SendovGap.quartic_golden_identity",
+      "trap": "nat_sub",
+      "operand_key": "- w",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.quartic_golden_identity",
+      "trap": "nat_div",
+      "operand_key": "/ 3",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the fraction is elaborated over the reals or complexes, so / 3 is exact field division, not natural-number division."
+    },
+    {
+      "decl": "SendovGap.quartic_golden_identity",
+      "trap": "nat_sub",
+      "operand_key": "- 6",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.quartic_golden_identity",
+      "trap": "nat_sub",
+      "operand_key": "- 8",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.quartic_golden_identity",
+      "trap": "nat_sub",
+      "operand_key": "- 4",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.quartic_golden_identity",
+      "trap": "nat_sub",
+      "operand_key": "- ‖",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.quartic_polar_secant_majorant",
+      "trap": "real_log_rpow",
+      "operand_key": "^ ((3 : ℝ) / 2)",
+      "category": "intended_convention",
+      "disposition": "Real.rpow of P_R(t, xt) with the hypothesis -1 <= xt, so the base is nonnegative."
+    },
+    {
+      "decl": "SendovGap.quartic_sendov_gap_one_sixth",
+      "trap": "nat_div",
+      "operand_key": "/ 6",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the fraction is elaborated over the reals or complexes, so / 6 is exact field division, not natural-number division."
+    },
+    {
+      "decl": "SendovGap.quartic_two_channel_defeat_witness",
+      "trap": "nat_div",
+      "operand_key": "/ 4",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the fraction is elaborated over the rationals, so / 4 is exact field division, not natural-number division."
+    },
+    {
+      "decl": "SendovGap.quartic_two_channel_defeat_witness",
+      "trap": "nat_div",
+      "operand_key": "/ 228",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the fraction is elaborated over the rationals, so / 228 is exact field division, not natural-number division."
+    },
+    {
+      "decl": "SendovGap.quartic_two_channel_defeat_witness",
+      "trap": "nat_div",
+      "operand_key": "/ 10",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the fraction is elaborated over the rationals, so / 10 is exact field division, not natural-number division."
+    },
+    {
+      "decl": "SendovGap.quartic_two_channel_defeat_witness",
+      "trap": "nat_div",
+      "operand_key": "/ 100",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the fraction is elaborated over the rationals, so / 100 is exact field division, not natural-number division."
+    },
+    {
+      "decl": "SendovGap.quartic_two_channel_defeat_witness",
+      "trap": "nat_div",
+      "operand_key": "/ 100000",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the fraction is elaborated over the rationals, so / 100000 is exact field division, not natural-number division."
+    },
+    {
+      "decl": "SendovGap.quartic_two_channel_defeat_witness",
+      "trap": "nat_div",
+      "operand_key": "/ 1000000",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the fraction is elaborated over the rationals, so / 1000000 is exact field division, not natural-number division."
+    },
+    {
+      "decl": "SendovGap.quartic_two_channel_defeat_witness",
+      "trap": "nat_div",
+      "operand_key": "/ R",
+      "category": "intended_convention",
+      "disposition": "Rational division by R or 4 s1 xt, both positive rationals at the concrete point; checked by evaluation."
+    },
+    {
+      "decl": "SendovGap.quartic_two_channel_defeat_witness",
+      "trap": "nat_div",
+      "operand_key": "/ (4 * s1 * xt)",
+      "category": "intended_convention",
+      "disposition": "Rational division by R or 4 s1 xt, both positive rationals at the concrete point; checked by evaluation."
+    },
+    {
+      "decl": "SendovGap.quartic_two_channel_defeat_witness",
+      "trap": "nat_div",
+      "operand_key": "/ 2",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the fraction is elaborated over the rationals, so / 2 is exact field division, not natural-number division."
+    },
+    {
+      "decl": "SendovGap.quartic_two_channel_defeat_witness",
+      "trap": "nat_div",
+      "operand_key": "/ 3",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the fraction is elaborated over the rationals, so / 3 is exact field division, not natural-number division."
+    },
+    {
+      "decl": "SendovGap.quartic_two_sided_sandwich",
+      "trap": "nat_div",
+      "operand_key": "/ 100",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the fraction is elaborated over the reals or complexes, so / 100 is exact field division, not natural-number division."
+    },
+    {
+      "decl": "SendovGap.quartic_two_sided_sandwich",
+      "trap": "nat_div",
+      "operand_key": "/ 8630697",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the fraction is elaborated over the reals or complexes, so / 8630697 is exact field division, not natural-number division."
+    },
+    {
+      "decl": "SendovGap.refute_miller_2004_three_tenths",
+      "trap": "nat_div",
+      "operand_key": "/ 10",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the fraction is elaborated over the reals or complexes, so / 10 is exact field division, not natural-number division."
+    },
+    {
+      "decl": "SendovGap.refute_universal_one_third",
+      "trap": "nat_div",
+      "operand_key": "/ 3",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the fraction is elaborated over the reals or complexes, so / 3 is exact field division, not natural-number division."
+    },
+    {
+      "decl": "SendovGap.rootCentroid",
+      "trap": "real_div",
+      "operand_key": "(n : ℝ)",
+      "category": "intended_convention",
+      "disposition": "Real division by n; every use has n >= 2, so the denominator is nonzero."
+    },
+    {
+      "decl": "SendovGap.rootTwoVarianceSq",
+      "trap": "real_div",
+      "operand_key": "(n : ℝ)",
+      "category": "intended_convention",
+      "disposition": "Real division by n; every use has n >= 2, so the denominator is nonzero."
+    },
+    {
+      "decl": "SendovGap.rootTwoVarianceSq",
+      "trap": "nat_sub",
+      "operand_key": "- ‖",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterE1",
+      "trap": "nat_sub",
+      "operand_key": "- c",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterE1",
+      "trap": "nat_sub",
+      "operand_key": "- a",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterMargin",
+      "trap": "nat_sub",
+      "operand_key": "- |",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterMargin",
+      "trap": "nat_sub",
+      "operand_key": "- ε",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterMargin",
+      "trap": "nat_sub",
+      "operand_key": "- c",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterMargin",
+      "trap": "nat_sub",
+      "operand_key": "- C",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterMargin",
+      "trap": "nat_sub",
+      "operand_key": "- R",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterMargin",
+      "trap": "nat_sub",
+      "operand_key": "- α",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterMargin",
+      "trap": "real_div",
+      "operand_key": "a",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterMargin",
+      "trap": "real_log_rpow",
+      "operand_key": "^ m",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterMargin",
+      "trap": "nat_sub",
+      "operand_key": "- (a : ℂ)",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterMargin",
+      "trap": "nat_sub",
+      "operand_key": "- ((((m + 1 : ℕ) : ℝ) * α ^ m : ℝ) : ℂ)",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterMargin",
+      "trap": "nat_sub",
+      "operand_key": "- this",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterMargin",
+      "trap": "nat_sub",
+      "operand_key": "- (ε : ℂ)",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterMargin",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterMargin",
+      "trap": "finset_range",
+      "operand_key": "Finset.range",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterMargin",
+      "trap": "nat_sub",
+      "operand_key": "- k",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterMargin",
+      "trap": "nat_sub",
+      "operand_key": "- hceq",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterMargin",
+      "trap": "nat_sub",
+      "operand_key": "- conj",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterMargin",
+      "trap": "nat_sub",
+      "operand_key": "- ↑",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterMargin",
+      "trap": "nat_sub",
+      "operand_key": "- (sc2SingleClusterQ0 (m + 1) c ε)",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterMargin",
+      "trap": "nat_sub",
+      "operand_key": "- ‖",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the indexer attaches lines 334-497 (the proof of the following lemma) to this definition; the definition itself is the real expression (1 - Q_0^2) - |Q_1 + E_1 Q_0|."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterMargin_tendsto_slope",
+      "trap": "nat_div",
+      "operand_key": "/ 2",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the fraction is elaborated over the reals or complexes, so / 2 is exact field division, not natural-number division."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterMargin_tendsto_slope",
+      "trap": "real_div",
+      "operand_key": "ε",
+      "category": "intended_convention",
+      "disposition": "Real division by eps in the limit eps -> 0+, taken within eps > 0."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterMargin_tendsto_slope",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterQ0",
+      "trap": "nat_sub",
+      "operand_key": "- c",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterQ0",
+      "trap": "nat_sub",
+      "operand_key": "- a",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterQ0",
+      "trap": "nat_sub",
+      "operand_key": "- α",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterQ0",
+      "trap": "nat_div",
+      "operand_key": "/ a",
+      "category": "intended_convention",
+      "disposition": "Real division by a = 1 - eps; only eps -> 0+ (Theorem 1.10) or small eps > 0 (Corollary 4.3) is used, where a > 0."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterQp0",
+      "trap": "nat_sub",
+      "operand_key": "- c",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterQp0",
+      "trap": "nat_sub",
+      "operand_key": "- a",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterQp0",
+      "trap": "real_log_rpow",
+      "operand_key": "^ (n - 1)",
+      "category": "intended_convention",
+      "disposition": "Static false positive: a natural-number power (Monoid.npow), not Real.rpow."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterQp0",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "category": "intended_convention",
+      "disposition": "Natural subtraction in the power alpha^(n - 1); every use has n >= 4, so n - 1 is exact."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterQp0",
+      "trap": "nat_div",
+      "operand_key": "/ a",
+      "category": "intended_convention",
+      "disposition": "Real division by a = 1 - eps; only eps -> 0+ (Theorem 1.10) or small eps > 0 (Corollary 4.3) is used, where a > 0."
+    },
+    {
+      "decl": "SendovGap.sc2_single_cluster_eliminates_below_one_third",
+      "trap": "nat_div",
+      "operand_key": "/ 3",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the fraction is elaborated over the reals or complexes, so / 3 is exact field division, not natural-number division."
+    },
+    {
+      "decl": "SendovGap.sc2_single_cluster_eliminates_below_one_third",
+      "trap": "nat_sub",
+      "operand_key": "- ε",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.sc2_single_cluster_eliminates_below_one_third",
+      "trap": "nat_sub",
+      "operand_key": "- c",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.schurCohn_step_open_disk",
+      "trap": "nat_sub",
+      "operand_key": "- C",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.singleClusterPoly",
+      "trap": "nat_sub",
+      "operand_key": "- C",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the operands are real or complex, so this is field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.twoChannelBdryThreshold",
+      "trap": "real_div",
+      "operand_key": "(6 * (n : ℝ) * ((n : ℝ) ^ 3 - 4 * (n : ℝ) ^ 2 + 6 * (n : ℝ) - 5))",
+      "category": "intended_convention",
+      "disposition": "Real division; 6n(n^3 - 4n^2 + 6n - 5) is nonzero for every n >= 3, the range of Theorem 1.8 and Proposition 4.1."
+    },
+    {
+      "decl": "SendovGap.twoChannelBdryThreshold_lt_three_over_two_n",
+      "trap": "real_div",
+      "operand_key": "(2 * (n : ℝ))",
+      "category": "intended_convention",
+      "disposition": "Real division by 2n with n >= 3 or n >= 6; nonzero."
+    },
+    {
+      "decl": "SendovGap.unconditional_separation_c30_lt_3_10_lt_31_100_le_c4",
+      "trap": "nat_div",
+      "operand_key": "/ 26477",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the fraction is elaborated over the reals or complexes, so / 26477 is exact field division, not natural-number division."
+    },
+    {
+      "decl": "SendovGap.unconditional_separation_c30_lt_3_10_lt_31_100_le_c4",
+      "trap": "nat_div",
+      "operand_key": "/ 92391",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the fraction is elaborated over the reals or complexes, so / 92391 is exact field division, not natural-number division."
+    },
+    {
+      "decl": "SendovGap.unconditional_separation_c30_lt_3_10_lt_31_100_le_c4",
+      "trap": "nat_div",
+      "operand_key": "/ 100",
+      "category": "intended_convention",
+      "disposition": "Static false positive: the fraction is elaborated over the reals or complexes, so / 100 is exact field division, not natural-number division."
+    },
+    {
+      "decl": "SendovGap.xiOrig",
+      "trap": "real_div",
+      "operand_key": "((n : ℝ) * (3 * (n : ℝ) - 5))",
+      "category": "intended_convention",
+      "disposition": "Real division by n(3n - 5), nonzero for every n >= 2."
+    },
+    {
+      "decl": "SendovGap.xtGL",
+      "trap": "nat_div",
+      "operand_key": "/ (2 * a * R)",
+      "category": "intended_convention",
+      "disposition": "Real division; Theorem 1.9 assumes 0 < a and R > 0, so 2 a R > 0."
+    },
+    {
+      "decl": "SendovGap.center_window_nat_log",
+      "trap": "nat_div",
+      "operand_key": "n / 2",
+      "category": "intended_convention",
+      "disposition": "Natural division: Nat.log 3 (n / 2) is floor(log_3 floor(n/2)), which is the k_n stated in Theorem 1.13."
+    },
+    {
+      "decl": "SendovGap.quartic_two_channel_defeat_witness",
+      "trap": "list_quantifier",
+      "operand_key": "[3 / 10, 31 / 100]",
+      "category": "scope_limitation",
+      "disposition": "c ranges over a two-element list, not an interval; Proposition 2.9 states exactly these two values."
+    },
+    {
+      "decl": "SendovGap.miller_nonconj_qi_n12",
+      "trap": "disk_scope",
+      "operand_key": "HasUnitDiskRoots",
+      "category": "scope_limitation",
+      "disposition": "The statement records zeros in the closed disk; the certificate also gives the open disk, which Theorem 1.7 does not claim."
+    },
+    {
+      "decl": "SendovGap.borcea_two_variance_implies_inv_n",
+      "trap": "explicit_hypothesis",
+      "operand_key": "hBorcea",
+      "category": "scope_limitation",
+      "disposition": "The Borcea 2-variance theorem is an explicit hypothesis, not an axiom; Proposition 4.4 is conditional on it."
+    },
+    {
+      "decl": "SendovGap.borceaEvenOmega",
+      "trap": "nat_sub",
+      "operand_key": "- a",
+      "category": "intended_convention",
+      "disposition": "Static false positive: 1 - a and 4 - (1 - a)^2 are elaborated over the reals (a : R), not natural subtraction."
+    },
+    {
+      "decl": "SendovGap.twoChannelBdryThreshold",
+      "trap": "real_div",
+      "operand_key": "(((6 : ℕ) : ℝ) * (n : ℝ) * ((n : ℝ) ^ 3 - ((4 : ℕ) : ℝ) * (n : ℝ) ^ 2 + ((6 : ℕ) : ℝ) * (n : ℝ) - ((5 : ℕ) : ℝ)))",
+      "category": "intended_convention",
+      "disposition": "Real division; 6n(n^3 - 4n^2 + 6n - 5) is nonzero for every n >= 3, the range of Theorem 1.8 and Proposition 4.1."
+    },
+    {
+      "decl": "SendovGap.xtGL",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "category": "intended_convention",
+      "disposition": "Static false positive: R^2 + a^2 - 1 is elaborated over the reals (a R : R), not natural subtraction."
+    },
+    {
+      "decl": "SendovGap.xtGL",
+      "trap": "real_div",
+      "operand_key": "(((2 : ℕ) : ℝ) * a * R)",
+      "category": "intended_convention",
+      "disposition": "Real division; Theorem 1.9 assumes 0 < a and R > 0, so 2 a R > 0."
+    },
+    {
+      "decl": "SendovGap.quarter_window_third_inv_n",
+      "trap": "real_div",
+      "operand_key": "(2 * (n : ℝ))",
+      "category": "intended_convention",
+      "disposition": "Real division by 2n with n >= 3; nonzero."
+    },
+    {
+      "decl": "SendovGap.quarter_window_third_inv_n",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "category": "intended_convention",
+      "disposition": "Static false positive: 1 - 1/(3n) and 1 - 1/(4n) use real subtraction, not natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.quarter_window_third_inv_n",
+      "trap": "real_div",
+      "operand_key": "(3 * (n : ℝ))",
+      "category": "intended_convention",
+      "disposition": "Real division by 3n with n >= 3; nonzero."
+    },
+    {
+      "decl": "SendovGap.quarter_window_third_inv_n",
+      "trap": "real_div",
+      "operand_key": "(4 * (n : ℝ))",
+      "category": "intended_convention",
+      "disposition": "Real division by 4n with n >= 3; nonzero."
+    },
+    {
+      "decl": "SendovGap.two_channel_boundary_feasible",
+      "trap": "nat_div",
+      "operand_key": "/ 2",
+      "category": "intended_convention",
+      "disposition": "Static false positive: division by 2 in xi and (m : ℝ)/2 uses real field division, not natural-number division."
+    },
+    {
+      "decl": "SendovGap.two_channel_boundary_feasible",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "category": "intended_convention",
+      "disposition": "Natural subtraction m = n - 1 and m - 1 = n - 2 with hn : 4 <= n (so n >= 4, m >= 3, zero truncation); remaining - 1 terms are real subtraction."
+    },
+    {
+      "decl": "SendovGap.two_channel_boundary_feasible",
+      "trap": "real_log_rpow",
+      "operand_key": "^ ((m : ℝ) / 2)",
+      "category": "intended_convention",
+      "disposition": "Base polarQuad a R xt t >= (a - s_1 t)^2 >= 0 everywhere on [0, 1]."
+    },
+    {
+      "decl": "SendovGap.two_channel_boundary_feasible",
+      "trap": "real_log_rpow",
+      "operand_key": "^ m",
+      "category": "intended_convention",
+      "disposition": "Static match on integer power R ^ m, not Real.rpow; moreover R > 0 on (0, eps_0)."
+    },
+    {
+      "decl": "SendovGap.two_channel_boundary_feasible",
+      "trap": "real_log_rpow",
+      "operand_key": "Real.sqrt",
+      "category": "intended_convention",
+      "disposition": "Square root of (originA - originB * xt)^2 + originB^2 * (1 - xt^2), nonnegative on (0, eps_0) where xt = 1 - xi * eps lies in (-1, 1)."
+    },
+    {
+      "decl": "SendovGap.two_channel_boundary_feasible",
+      "trap": "nat_sub",
+      "operand_key": "- xt",
+      "category": "intended_convention",
+      "disposition": "Static false positive: 1 - xt^2 uses real field subtraction with no natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.two_channel_boundary_feasible",
+      "trap": "nat_div",
+      "operand_key": "/ R",
+      "category": "intended_convention",
+      "disposition": "Real division a / R; R = 1 - c a eps > 0 for every eps in (0, eps_0)."
+    },
+    {
+      "decl": "SendovGap.two_channel_boundary_feasible",
+      "trap": "real_log_rpow",
+      "operand_key": "^ (((m - 1 : ℕ) : ℝ) / 2)",
+      "category": "intended_convention",
+      "disposition": "Base originQuad a R xt t >= (1 - (a/R) t)^2 >= 0 everywhere on [0, 1]."
+    },
+    {
+      "decl": "SendovGap.quarticScalarPolarJ3",
+      "trap": "nat_div",
+      "operand_key": "/ (4 * R ^ 3 * (1 - a ^ 2))",
+      "category": "intended_convention",
+      "disposition": "Static false positive: real division by 4 R^3 (1 - a^2), which is positive for 0 < a < 1 and R > 0."
+    },
+    {
+      "decl": "SendovGap.sendovGapConst",
+      "trap": "nat_sub",
+      "operand_key": "- sendovRadius",
+      "category": "intended_convention",
+      "disposition": "Static false positive: 1 - sendovRadius n a is real field subtraction, not natural-number truncation."
+    },
+    {
+      "decl": "SendovGap.sendovGapConst",
+      "trap": "nat_div",
+      "operand_key": "/ (a * (1 - a))",
+      "category": "intended_convention",
+      "disposition": "Static false positive: real division over 0 < a < 1, where a(1 - a) > 0."
+    },
+    {
+      "decl": "SendovGap.originQuad",
+      "trap": "real_div",
+      "operand_key": "R",
+      "category": "intended_convention",
+      "disposition": "Auxiliary definition Defs.lean:56; every theorem applying originQuad supplies 0 < R (and 0 < a < R <= 1)."
+    },
+    {
+      "decl": "SendovGap.origin_channel_exact",
+      "trap": "real_div",
+      "operand_key": "((a : ℂ) - w j)",
+      "category": "intended_convention",
+      "disposition": "Complex division by (a : C) - w j; hypotheses ha0 : 0 < a, haR : a < R, and hd : forall j, R <= norm(w j - a) guarantee (a : C) - w j != 0."
+    },
+    {
+      "decl": "SendovGap.origin_channel_exact",
+      "trap": "real_div",
+      "operand_key": "R",
+      "category": "intended_convention",
+      "disposition": "Real division a / R; hypotheses 0 < a and a < R guarantee R > 0."
+    },
+    {
+      "decl": "SendovGap.origin_channel_tangent_elim",
+      "trap": "real_div",
+      "operand_key": "(A - B)",
+      "category": "intended_convention",
+      "disposition": "Real division by (A - B); explicit hypothesis hAB : 0 < A - B guarantees A - B > 0."
+    },
+    {
+      "decl": "SendovGap.polarQuad",
+      "trap": "real_div",
+      "operand_key": "R",
+      "category": "intended_convention",
+      "disposition": "Auxiliary definition Defs.lean:52; every theorem applying polarQuad supplies 0 < R."
+    },
+    {
+      "decl": "SendovGap.polar_channel_P_R",
+      "trap": "real_div",
+      "operand_key": "((a : ℂ) - w j)",
+      "category": "intended_convention",
+      "disposition": "Complex division by (a : C) - w j; hypotheses hR : 0 < R and hd : forall j, R <= norm(w j - a) guarantee (a : C) - w j != 0."
+    },
+    {
+      "decl": "SendovGap.quarticScalarPolarJ3",
+      "trap": "real_div",
+      "operand_key": "(4 * R ^ 3 * (1 - a ^ 2))",
+      "category": "intended_convention",
+      "disposition": "Auxiliary definition Defs.lean:84; all callers restrict to 0 < a < 1 and R > 0, where 4 R^3 (1 - a^2) > 0."
+    },
+    {
+      "decl": "SendovGap.quartic_golden_identity",
+      "trap": "real_div",
+      "operand_key": "((a : ℂ) - w j)",
+      "category": "intended_convention",
+      "disposition": "Complex division by (a : C) - w j; hypotheses hR : 0 < R and hd : forall j, R <= norm(w j - a) guarantee (a : C) - w j != 0."
+    },
+    {
+      "decl": "SendovGap.quartic_two_channel_defeat_witness",
+      "trap": "real_div",
+      "operand_key": "R",
+      "category": "intended_convention",
+      "disposition": "Rational division by R at concrete c in [3/10, 31/100] and a = 99999/100000, where R = 1 - c a (1 - a) > 0."
+    },
+    {
+      "decl": "SendovGap.quartic_two_channel_defeat_witness",
+      "trap": "real_div",
+      "operand_key": "(4 * s1 * xt)",
+      "category": "intended_convention",
+      "disposition": "Rational division by 4 s1 xt at concrete a = 99999/100000, xt = 999999/1000000, and c in [3/10, 31/100], where s1 > 0 and xt > 0."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterQ0",
+      "trap": "real_div",
+      "operand_key": "a",
+      "category": "intended_convention",
+      "disposition": "Auxiliary definition Defs.lean:123 with a = 1 - eps; Theorem 1.10 and Corollary 4.3 evaluate for eps in (0, 1), so a > 0."
+    },
+    {
+      "decl": "SendovGap.sc2SingleClusterQp0",
+      "trap": "real_div",
+      "operand_key": "a",
+      "category": "intended_convention",
+      "disposition": "Auxiliary definition Defs.lean:130 with a = 1 - eps; Theorem 1.10 evaluates for eps in (0, 1), so a > 0."
+    },
+    {
+      "decl": "SendovGap.sendovGapConst",
+      "trap": "real_div",
+      "operand_key": "(a * (1 - a))",
+      "category": "intended_convention",
+      "disposition": "Real field division over 0 < a < 1 in Defs.lean:80, where a(1 - a) > 0."
+    },
+    {
+      "decl": "SendovGap.two_channel_boundary_feasible",
+      "trap": "real_div",
+      "operand_key": "R",
+      "category": "intended_convention",
+      "disposition": "Real division a / R; for small eps in (0, eps_0), R = 1 - c (1 - eps) eps > 0."
+    },
+    {
+      "decl": "SendovGap.companion_two_channel_bounds_4_to_20",
+      "trap": "real_div",
+      "operand_key": "(n : ℝ)",
+      "category": "intended_convention",
+      "disposition": "Real division 1 / (n : R) under explicit hypothesis 5 <= n <= 20, so (n : R) >= 5 > 0."
+    }
+  ],
+  "external_artifacts": [],
+  "claims": [
+    {
+      "id": "C01",
+      "tex_label": "thm:cubic",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "The supremum of the constants admissible for degree 3 equals 1/3.",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.cubic_sendov_gap_exact",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C02",
+      "tex_label": "thm:sos",
+      "in_main": true,
+      "in_abstract": false,
+      "paper_claim": "The constant 1/6 is admissible for degree 4.",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.quartic_sendov_gap_one_sixth",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C03",
+      "tex_label": "thm:quartic",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "31/100 is admissible for degree 4, and every constant admissible for degree 4 is at most 3077500/8630697.",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.quartic_two_sided_sandwich",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C04",
+      "tex_label": "thm:onethird",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "It is not true that 1/3 is admissible for every degree n >= 3.",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.refute_universal_one_third",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C05",
+      "tex_label": "thm:miller2004",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "It is not true that 3/10 is admissible for every degree n >= 2.",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.refute_miller_2004_three_tenths",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C06",
+      "tex_label": "thm:separation",
+      "in_main": false,
+      "in_abstract": true,
+      "paper_claim": "Constants admissible for degree 30 are at most 7600/26477 and for degree 25 at most 27086/92391; 7600/26477 < 27086/92391 < 3/10 < 31/100; and 31/100 is admissible for degree 4.",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.unconditional_separation_c30_lt_3_10_lt_31_100_le_c4",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C07",
+      "tex_label": "thm:nonreal",
+      "in_main": true,
+      "in_abstract": false,
+      "paper_claim": "Some monic degree-12 polynomial with zeros in the closed unit disk, a zero at a = 789/800 and a coefficient with nonzero imaginary part has every critical point at distance >= 198969/200000 from a; constants admissible for degree 12 are at most 16496/43395.",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.miller_nonconj_qi_n12",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C08",
+      "tex_label": "thm:twoch",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "For every n >= 3 the two-channel threshold (n-2)(9n^2-28n+27)/(6n(n^3-4n^2+6n-5)) is less than 3/(2n).",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.twoChannelBdryThreshold_lt_three_over_two_n",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C09",
+      "tex_label": "thm:gl",
+      "in_main": true,
+      "in_abstract": false,
+      "paper_claim": "For m >= 1, 0 < a < 1, R > 0, xtGL(a,R) >= -1 and xt >= -1, the polar inequality 1 <= int_0^1 P_R(t,xt)^(m/2) dt forces xt > xtGL(a,R) = (R^2+a^2-1)/(2aR).",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.polar_strictly_implies_gt_xtGL",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C10",
+      "tex_label": "thm:sc2",
+      "in_main": true,
+      "in_abstract": false,
+      "paper_claim": "For n >= 4 and c < 1/2 the single-cluster Cohn margin M_n(c,eps), defined for eps in (0,1), divided by eps tends to (3c-1)n as eps -> 0+.",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.sc2SingleClusterMargin_tendsto_slope",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C11",
+      "tex_label": "thm:borceacap",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "For n >= 3 and c > 1/n some a in (0,1) gives 1 - c a(1-a) < sigma_2(P_{n,a}) for the explicit cap polynomial P_{n,a}.",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.borcea_two_variance_cannot_exceed_inv_n",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C12",
+      "tex_label": "thm:window",
+      "in_main": true,
+      "in_abstract": false,
+      "paper_claim": "For n >= 2, a <= 1/n and p in S_n(a), some critical point of p lies within 1 - a(1-a)/2 of a.",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.center_window_inv_n",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C13",
+      "tex_label": "thm:logwindow",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "For n >= 6, a <= floor(log_3 floor(n/2))/(2n) and p in S_n(a), some critical point of p lies within 1 - a(1-a)/2 of a.",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.center_window_nat_log",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C14",
+      "tex_label": "lem:admissible",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For n >= 2 (allowing c_n = -inf), c is admissible for degree n iff c <= c_n, any upper bound on admissible constants bounds c_n, and if nonempty their supremum equals c_n.",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.isValidSendovGapConst_iff_le_sendovGapConst",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C15",
+      "tex_label": "lem:polar",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "If every critical point is at distance >= R from a, then 1 <= int_0^1 P_R(t,xt)^(m/2) dt.",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.polar_channel_P_R",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C16",
+      "tex_label": "lem:origin",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For m >= 2 and 0 < a < R <= 1, if every critical point is at distance >= R from a, the origin-channel inequality holds at radius R.",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.origin_channel_exact",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C17",
+      "tex_label": "lem:tangent",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Tangent elimination; under the stated sign conditions, P sqrt((A-Bx)^2+(By)^2) + gamma(1-P^2) <= (A-B) + AB(1-x)/(A-B).",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.origin_channel_tangent_elim",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C18",
+      "tex_label": "lem:sc2",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "|e_{m-1} - conj(e_1) e_m| <= 1 - |e_m|^2 for points of the closed unit disk (Cohn).",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.cohn_SC2_general",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C19",
+      "tex_label": "lem:golden",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "|conj(Pi) E + C J| <= |Pi|^2 - |J|^2 for quartics with critical points at distance >= R from a.",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.quartic_golden_identity",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C20",
+      "tex_label": "lem:secant",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For 0 < a < 1, R > 0 and -1 <= xt <= 1, the degree-4 polar inequality implies the polynomial secant bound on 12R^3(1-a^3).",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.quartic_polar_secant_majorant",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C21",
+      "tex_label": "prop:defeat",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "1/4 < 59/228 < 3/10 < 31/100, and for c in {3/10, 31/100} the point a = 99999/100000, xt = 999999/1000000 satisfies the polar lower bound and the origin inequality.",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.quartic_two_channel_defeat_witness",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C22",
+      "tex_label": "prop:j3sharp",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For every c > 1/6 there exists a_0 < 1 such that J_3(a; 1 - c a(1-a)) > 1 for all a in (a_0, 1).",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.quartic_scalar_polar_sharp_one_sixth",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C23",
+      "tex_label": "prop:sc-step",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "One Schur-Cohn step transfers the open-disk zero property from q to p when |p_0| < |p_d|.",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.schurCohn_step_open_disk",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C24",
+      "tex_label": "prop:companion",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "11/50 is admissible for degree 4, and 1/n is admissible for every degree 5 <= n <= 20 (proved unconditionally via the Two-Channel relaxation without Borcea's 2-variance theorem).",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.companion_two_channel_bounds_4_to_20",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C30",
+      "tex_label": "prop:miller-c4",
+      "in_main": false,
+      "in_abstract": true,
+      "paper_claim": "Every constant admissible for degree 4 is at most 1/3 (Miller 2005, Theorem 1).",
+      "tier": "written",
+      "lean_decl": "",
+      "partial_lean_decl": "",
+      "evidence_summary": "M. J. Miller, A quadratic approximation to the Sendov radius near the unit circle, Trans. Amer. Math. Soc. 357 (2005), Theorem 1 with the table of its Section 2: r_4(a) = 1 - (1/3)(1 - a) + O((1 - a)^2) as a -> 1-.",
+      "assumptions": "Cited from M. J. Miller (2005), Theorem 1 and the table of Section 2; not proved in this paper and not formalized in Lean 4.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C25",
+      "tex_label": "prop:slopes",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For n >= 3, xi_orig(n,c) < xi_pol(n,c) exactly when c exceeds the two-channel threshold.",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.xiOrig_lt_xiPol_iff",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C26",
+      "tex_label": "prop:feasible",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For n >= 4 and threshold < c <= 1, the clamped midpoint slope gives points near a = 1 satisfying both channel inequalities.",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.two_channel_boundary_feasible",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C27",
+      "tex_label": "cor:sc2",
+      "in_main": false,
+      "in_abstract": true,
+      "paper_claim": "For n >= 4 and c < 1/3, the single-cluster polynomial (z+R-a)^n - R^n with a = 1 - eps, R = 1 - c(1-eps)eps is not in S_n(1 - eps) for all small eps > 0.",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.sc2_single_cluster_eliminates_below_one_third",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
+      "artifact_ids": []
+    },
+    {
+      "id": "C28",
+      "tex_label": "prop:borcea",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "If the Borcea 2-variance bound holds in degree n >= 2, then 1/n is admissible for degree n.",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.borcea_two_variance_implies_inv_n",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only. The Borcea 2-variance theorem enters as an explicit hypothesis parameter, not an axiom.",
+      "artifact_ids": [],
+      "external_hypothesis": "Borcea 2-variance bound (Bouthat-Fallat; Zhang)"
+    },
+    {
+      "id": "C29",
+      "tex_label": "prop:quarter",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For n >= 3 and 0 <= a <= 1/(2n), r_n(a) <= 1 - 1/(3n), so r_n(a) < 1 - 1/(4n).",
+      "tier": "lean_kernel",
+      "lean_decl": "SendovGap.quarter_window_third_inv_n",
+      "partial_lean_decl": "",
+      "assumptions": "Pure-kernel Lean 4 proof; axioms limited to propext, Classical.choice and Quot.sound; Box 1 definitions only.",
+      "artifact_ids": []
+    }
+  ]
+}

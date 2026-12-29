@@ -1,0 +1,2769 @@
+{
+  "checks": [
+    {
+      "detail": "Concept-in-Action box executes",
+      "name": "snippet_runs",
+      "ok": true
+    },
+    {
+      "detail": "12(3R^2(1-a^2) - ((aR+1-a^2)^3-(aR)^3)) factorization",
+      "name": "cubic_polar_identity",
+      "ok": true
+    },
+    {
+      "detail": "[Fraction(24, 1), Fraction(18, 1), Fraction(16, 1)]",
+      "name": "cubic_core_bernstein",
+      "ok": true
+    },
+    {
+      "detail": "|u(a)| < 1 on [0, 1]",
+      "name": "cubic_family_unit_circle",
+      "ok": true
+    },
+    {
+      "detail": "quarter discriminant -(1-a)^2(3-a^2)/4",
+      "name": "cubic_family_discriminant",
+      "ok": true
+    },
+    {
+      "detail": "d(p_a, a)^2 = (2 + 3a + 2a^2 - a^3)/6",
+      "name": "cubic_family_distance",
+      "ok": true
+    },
+    {
+      "detail": "1 - d^2 = (1-a)(4+a-a^2)/6",
+      "name": "cubic_family_distance_factor",
+      "ok": true
+    },
+    {
+      "detail": "2779/8325",
+      "name": "cubic_sharpness_upper",
+      "ok": true
+    },
+    {
+      "detail": "1/3",
+      "name": "cubic_family_limit",
+      "ok": true
+    },
+    {
+      "detail": "[Fraction(162, 1), Fraction(162, 1), Fraction(0, 1), Fraction(-73, 1), Fraction(45, 1), Fraction(-9, 1), Fraction(1, 1)]",
+      "name": "p6_integer_coefficients",
+      "ok": true
+    },
+    {
+      "detail": "[Fraction(162, 1), Fraction(162, 1), Fraction(0, 1), Fraction(-73, 1), Fraction(45, 1), Fraction(-9, 1), Fraction(1, 1)]",
+      "name": "p6_leading",
+      "ok": true
+    },
+    {
+      "detail": "remainder [Fraction(89, 1)]",
+      "name": "p6_rewrite",
+      "ok": true
+    },
+    {
+      "detail": "162",
+      "name": "p6_positive",
+      "ok": true
+    },
+    {
+      "detail": "[Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]",
+      "name": "j3_expansion_1_6",
+      "ok": true
+    },
+    {
+      "detail": "[Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(-4, 5)]",
+      "name": "j3_expansion_1_5",
+      "ok": true
+    },
+    {
+      "detail": "[Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(-86, 25)]",
+      "name": "j3_expansion_31_100",
+      "ok": true
+    },
+    {
+      "detail": "48761/50000",
+      "name": "wit_n4_basepoint",
+      "ok": true
+    },
+    {
+      "detail": "critical multiplicities sum to n - 1",
+      "name": "wit_n4_multiplicities",
+      "ok": true
+    },
+    {
+      "detail": "steps 4",
+      "name": "wit_n4_open_disk",
+      "ok": true
+    },
+    {
+      "detail": "991383/1000000^2 vs 1228551757/1250000000",
+      "name": "wit_n4_radius",
+      "ok": true
+    },
+    {
+      "detail": "no critical point in |z - a| < R_lower",
+      "name": "wit_n4_critical_exclusion",
+      "ok": true
+    },
+    {
+      "detail": "9899/10000",
+      "name": "wit_n5_basepoint",
+      "ok": true
+    },
+    {
+      "detail": "critical multiplicities sum to n - 1",
+      "name": "wit_n5_multiplicities",
+      "ok": true
+    },
+    {
+      "detail": "steps 5",
+      "name": "wit_n5_open_disk",
+      "ok": true
+    },
+    {
+      "detail": "49841/50000^2 vs 2484125281/2500000000",
+      "name": "wit_n5_radius",
+      "ok": true
+    },
+    {
+      "detail": "983/1250",
+      "name": "wit_n6_basepoint",
+      "ok": true
+    },
+    {
+      "detail": "critical multiplicities sum to n - 1",
+      "name": "wit_n6_multiplicities",
+      "ok": true
+    },
+    {
+      "detail": "steps 6",
+      "name": "wit_n6_open_disk",
+      "ok": true
+    },
+    {
+      "detail": "1173/1250^2 vs 1375929/1562500",
+      "name": "wit_n6_radius",
+      "ok": true
+    },
+    {
+      "detail": "454/625",
+      "name": "wit_n8_basepoint",
+      "ok": true
+    },
+    {
+      "detail": "critical multiplicities sum to n - 1",
+      "name": "wit_n8_multiplicities",
+      "ok": true
+    },
+    {
+      "detail": "steps 8",
+      "name": "wit_n8_open_disk",
+      "ok": true
+    },
+    {
+      "detail": "4659/5000^2 vs 21706281/25000000",
+      "name": "wit_n8_radius",
+      "ok": true
+    },
+    {
+      "detail": "4231/5000",
+      "name": "wit_n11_basepoint",
+      "ok": true
+    },
+    {
+      "detail": "critical multiplicities sum to n - 1",
+      "name": "wit_n11_multiplicities",
+      "ok": true
+    },
+    {
+      "detail": "steps 11",
+      "name": "wit_n11_open_disk",
+      "ok": true
+    },
+    {
+      "detail": "957721/1000000^2 vs 573269/625000",
+      "name": "wit_n11_radius",
+      "ok": true
+    },
+    {
+      "detail": "no critical point in |z - a| < R_lower",
+      "name": "wit_n11_critical_exclusion",
+      "ok": true
+    },
+    {
+      "detail": "4539/5000",
+      "name": "wit_n12_basepoint",
+      "ok": true
+    },
+    {
+      "detail": "critical multiplicities sum to n - 1",
+      "name": "wit_n12_multiplicities",
+      "ok": true
+    },
+    {
+      "detail": "steps 12",
+      "name": "wit_n12_open_disk",
+      "ok": true
+    },
+    {
+      "detail": "972383/1000000^2 vs 2954781/3125000",
+      "name": "wit_n12_radius",
+      "ok": true
+    },
+    {
+      "detail": "no critical point in |z - a| < R_lower",
+      "name": "wit_n12_critical_exclusion",
+      "ok": true
+    },
+    {
+      "detail": "449/500",
+      "name": "wit_n15_basepoint",
+      "ok": true
+    },
+    {
+      "detail": "critical multiplicities sum to n - 1",
+      "name": "wit_n15_multiplicities",
+      "ok": true
+    },
+    {
+      "detail": "steps 15",
+      "name": "wit_n15_open_disk",
+      "ok": true
+    },
+    {
+      "detail": "4857/5000^2 vs 23590449/25000000",
+      "name": "wit_n15_radius",
+      "ok": true
+    },
+    {
+      "detail": "4371/5000",
+      "name": "wit_n20_basepoint",
+      "ok": true
+    },
+    {
+      "detail": "critical multiplicities sum to n - 1",
+      "name": "wit_n20_multiplicities",
+      "ok": true
+    },
+    {
+      "detail": "steps 20",
+      "name": "wit_n20_open_disk",
+      "ok": true
+    },
+    {
+      "detail": "4833/5000^2 vs 23357889/25000000",
+      "name": "wit_n20_radius",
+      "ok": true
+    },
+    {
+      "detail": "897/1000",
+      "name": "wit_n25_basepoint",
+      "ok": true
+    },
+    {
+      "detail": "critical multiplicities sum to n - 1",
+      "name": "wit_n25_multiplicities",
+      "ok": true
+    },
+    {
+      "detail": "steps 25",
+      "name": "wit_n25_open_disk",
+      "ok": true
+    },
+    {
+      "detail": "486457/500000^2 vs 23664049/25000000",
+      "name": "wit_n25_radius",
+      "ok": true
+    },
+    {
+      "detail": "no critical point in |z - a| < R_lower",
+      "name": "wit_n25_critical_exclusion",
+      "ok": true
+    },
+    {
+      "detail": "913/1000",
+      "name": "wit_n30_basepoint",
+      "ok": true
+    },
+    {
+      "detail": "critical multiplicities sum to n - 1",
+      "name": "wit_n30_multiplicities",
+      "ok": true
+    },
+    {
+      "detail": "steps 30",
+      "name": "wit_n30_open_disk",
+      "ok": true
+    },
+    {
+      "detail": "2443/2500^2 vs 5968249/6250000",
+      "name": "wit_n30_radius",
+      "ok": true
+    },
+    {
+      "detail": "789/800",
+      "name": "wit_qi_basepoint",
+      "ok": true
+    },
+    {
+      "detail": "critical multiplicities sum to n - 1",
+      "name": "wit_qi_multiplicities",
+      "ok": true
+    },
+    {
+      "detail": "steps 12",
+      "name": "wit_qi_open_disk",
+      "ok": true
+    },
+    {
+      "detail": "198969/200000^2 vs 395887189/400000000",
+      "name": "wit_qi_radius",
+      "ok": true
+    },
+    {
+      "detail": "no critical point in |z - a| < R_lower",
+      "name": "wit_qi_critical_exclusion",
+      "ok": true
+    },
+    {
+      "detail": "conjugate-closed witnesses have real coefficients",
+      "name": "wit_real_coefficients",
+      "ok": true
+    },
+    {
+      "detail": "n = 12 witness is nonreal",
+      "name": "wit_qi_nonreal",
+      "ok": true
+    },
+    {
+      "detail": "7600/26477 < 27086/92391 < 3/10 < 31/100",
+      "name": "separation_chain",
+      "ok": true
+    },
+    {
+      "detail": "16496/43395",
+      "name": "nc_bound_not_below_third",
+      "ok": true
+    },
+    {
+      "detail": "first critical point simple",
+      "name": "n12qi_mults",
+      "ok": true
+    },
+    {
+      "detail": "5crit conjugate layout",
+      "name": "n30_crit_shape",
+      "ok": true
+    },
+    {
+      "detail": "1603937/4648000",
+      "name": "n11_companion_bound",
+      "ok": true
+    },
+    {
+      "detail": "gapless partition",
+      "name": "q4_partition_covers",
+      "ok": true
+    },
+    {
+      "detail": "1460005284425953897539009/128000000000000000000000000",
+      "name": "q4_piece1_polar",
+      "ok": true
+    },
+    {
+      "detail": "cut xt = 1",
+      "name": "q4_polar_only_cut",
+      "ok": true
+    },
+    {
+      "detail": "13745413277822078619189/6250000000000000000000000",
+      "name": "q4_piece2_polar",
+      "ok": true
+    },
+    {
+      "detail": "305525847304506222567057031540911/762939453125000000000000000000000",
+      "name": "q4_piece2_origin",
+      "ok": true
+    },
+    {
+      "detail": "363411974250889864931/205078125000000000000000",
+      "name": "q4_piece3_polar",
+      "ok": true
+    },
+    {
+      "detail": "164151560224952742347716882358949/762939453125000000000000000000000",
+      "name": "q4_piece3_origin",
+      "ok": true
+    },
+    {
+      "detail": "20318700999838430206967/12817382812500000000000000",
+      "name": "q4_piece4_polar",
+      "ok": true
+    },
+    {
+      "detail": "43974256068063442632260457761067/762939453125000000000000000000000",
+      "name": "q4_piece4_origin",
+      "ok": true
+    },
+    {
+      "detail": "20332164770743223654505927/54687500000000000000000000000",
+      "name": "q4_piece5_polar",
+      "ok": true
+    },
+    {
+      "detail": "9261123081281357718717/30517578125000000000000000",
+      "name": "q4_piece6_polar",
+      "ok": true
+    },
+    {
+      "detail": "466497954979946860346213561/1968750000000000000000000000000",
+      "name": "q4_piece7_polar",
+      "ok": true
+    },
+    {
+      "detail": "4752826670957198171735004427/28000000000000000000000000000000",
+      "name": "q4_piece8_polar",
+      "ok": true
+    },
+    {
+      "detail": "3503835073840953994042445505909/30517578125000000000000000000000000",
+      "name": "q4_piece9_polar",
+      "ok": true
+    },
+    {
+      "detail": "2431577218157526146169468986127/30517578125000000000000000000000000",
+      "name": "q4_piece10_polar",
+      "ok": true
+    },
+    {
+      "detail": "4121601813721592295617652123995043/125000000000000000000000000000000000000",
+      "name": "q4_piece11_polar",
+      "ok": true
+    },
+    {
+      "detail": "6/25",
+      "name": "q4_piece12_polar",
+      "ok": true
+    },
+    {
+      "detail": "{'polar_only': {1}, 'polar_origin': {5}, 'polar_golden': {46}}",
+      "name": "q4_uniform_checks",
+      "ok": true
+    },
+    {
+      "detail": "384",
+      "name": "q4_check_total",
+      "ok": true
+    },
+    {
+      "detail": "384",
+      "name": "q4_every_check_listed",
+      "ok": true
+    },
+    {
+      "detail": "no negative Bernstein minimum",
+      "name": "q4_minima_nonnegative",
+      "ok": true
+    },
+    {
+      "detail": "every zero minimum is a nonnegOn check",
+      "name": "q4_zero_minima_nonstrict",
+      "ok": true
+    },
+    {
+      "detail": "[(12, False), (12, False)]",
+      "name": "q4_zero_minima_last_piece",
+      "ok": true
+    },
+    {
+      "detail": "(a, xt) = (99999/100000, 999999/1000000)",
+      "name": "q4_defeat_3",
+      "ok": true
+    },
+    {
+      "detail": "(a, xt) = (99999/100000, 999999/1000000)",
+      "name": "q4_defeat_31",
+      "ok": true
+    },
+    {
+      "detail": "box values = defeat witness",
+      "name": "snippet_matches_witness",
+      "ok": true
+    },
+    {
+      "detail": "xi between the boundary slopes",
+      "name": "defeat_xi_in_window",
+      "ok": true
+    },
+    {
+      "detail": "sandwich chain",
+      "name": "quartic_sandwich",
+      "ok": true
+    },
+    {
+      "detail": "thr(n) < 3/(2n), 3 <= n <= 100",
+      "name": "twoch_ceiling_n3_100",
+      "ok": true
+    },
+    {
+      "detail": "[Fraction(12, 1), Fraction(31, 1), Fraction(10, 1)]",
+      "name": "twoch_gap_positive",
+      "ok": true
+    },
+    {
+      "detail": "1.6666684999988333",
+      "name": "twoch_second_order",
+      "ok": true
+    },
+    {
+      "detail": "c = thr + 1/(100 n^2) at n = 4",
+      "name": "twoch_feasible_n4",
+      "ok": true
+    },
+    {
+      "detail": "n = 4",
+      "name": "sc2_flip_n4",
+      "ok": true
+    },
+    {
+      "detail": "c = thr + 1/(100 n^2) at n = 5",
+      "name": "twoch_feasible_n5",
+      "ok": true
+    },
+    {
+      "detail": "n = 5",
+      "name": "sc2_flip_n5",
+      "ok": true
+    },
+    {
+      "detail": "c = thr + 1/(100 n^2) at n = 6",
+      "name": "twoch_feasible_n6",
+      "ok": true
+    },
+    {
+      "detail": "n = 6",
+      "name": "sc2_flip_n6",
+      "ok": true
+    },
+    {
+      "detail": "c = thr + 1/(100 n^2) at n = 8",
+      "name": "twoch_feasible_n8",
+      "ok": true
+    },
+    {
+      "detail": "n = 8",
+      "name": "sc2_flip_n8",
+      "ok": true
+    },
+    {
+      "detail": "c = thr + 1/(100 n^2) at n = 9",
+      "name": "twoch_feasible_n9",
+      "ok": true
+    },
+    {
+      "detail": "n = 9",
+      "name": "sc2_flip_n9",
+      "ok": true
+    },
+    {
+      "detail": "c = thr + 1/(100 n^2) at n = 10",
+      "name": "twoch_feasible_n10",
+      "ok": true
+    },
+    {
+      "detail": "n = 10",
+      "name": "sc2_flip_n10",
+      "ok": true
+    },
+    {
+      "detail": "c = thr + 1/(100 n^2) at n = 20",
+      "name": "twoch_feasible_n20",
+      "ok": true
+    },
+    {
+      "detail": "n = 20",
+      "name": "sc2_flip_n20",
+      "ok": true
+    },
+    {
+      "detail": "c = thr + 1/(100 n^2) at n = 50",
+      "name": "twoch_feasible_n50",
+      "ok": true
+    },
+    {
+      "detail": "n = 50",
+      "name": "sc2_flip_n50",
+      "ok": true
+    },
+    {
+      "detail": "c = thr + 1/(100 n^2) at n = 100",
+      "name": "twoch_feasible_n100",
+      "ok": true
+    },
+    {
+      "detail": "n = 100",
+      "name": "sc2_flip_n100",
+      "ok": true
+    },
+    {
+      "detail": "-0.40000006400001115",
+      "name": "sc2_slope_n4_1_5",
+      "ok": true
+    },
+    {
+      "detail": "-0.10000007900000413",
+      "name": "sc2_slope_n4_3_10",
+      "ok": true
+    },
+    {
+      "detail": "0.0799999014400016",
+      "name": "sc2_slope_n4_9_25",
+      "ok": true
+    },
+    {
+      "detail": "-0.40000002400000545",
+      "name": "sc2_slope_n9_1_5",
+      "ok": true
+    },
+    {
+      "detail": "-0.1000000639999899",
+      "name": "sc2_slope_n9_3_10",
+      "ok": true
+    },
+    {
+      "detail": "0.07999988704002807",
+      "name": "sc2_slope_n9_9_25",
+      "ok": true
+    },
+    {
+      "detail": "-0.39999985600003235",
+      "name": "sc2_slope_n30_1_5",
+      "ok": true
+    },
+    {
+      "detail": "-0.10000000099991997",
+      "name": "sc2_slope_n30_3_10",
+      "ok": true
+    },
+    {
+      "detail": "0.07999982656024145",
+      "name": "sc2_slope_n30_9_25",
+      "ok": true
+    },
+    {
+      "detail": "B = -105/52",
+      "name": "origin_collapse_B_lt_a",
+      "ok": true
+    },
+    {
+      "detail": "R = 39/40",
+      "name": "origin_collapse",
+      "ok": true
+    },
+    {
+      "detail": "2.938e+08",
+      "name": "polar_collapse",
+      "ok": true
+    },
+    {
+      "detail": "2 a xt_GL = R - s1",
+      "name": "gl_identity_9",
+      "ok": true
+    },
+    {
+      "detail": "P_R(t, xt_GL) = 1 - (1-a^2)(1-t) - s1^2 t(1-t)",
+      "name": "gl_polar_9",
+      "ok": true
+    },
+    {
+      "detail": "2 a xt_GL = R - s1",
+      "name": "gl_identity_3",
+      "ok": true
+    },
+    {
+      "detail": "P_R(t, xt_GL) = 1 - (1-a^2)(1-t) - s1^2 t(1-t)",
+      "name": "gl_polar_3",
+      "ok": true
+    },
+    {
+      "detail": "2 a xt_GL = R - s1",
+      "name": "gl_identity_4",
+      "ok": true
+    },
+    {
+      "detail": "P_R(t, xt_GL) = 1 - (1-a^2)(1-t) - s1^2 t(1-t)",
+      "name": "gl_polar_4",
+      "ok": true
+    },
+    {
+      "detail": "2 a xt_GL = R - s1",
+      "name": "gl_identity_23",
+      "ok": true
+    },
+    {
+      "detail": "P_R(t, xt_GL) = 1 - (1-a^2)(1-t) - s1^2 t(1-t)",
+      "name": "gl_polar_23",
+      "ok": true
+    },
+    {
+      "detail": "2 <= n <= 50",
+      "name": "borcea_identity",
+      "ok": true
+    },
+    {
+      "detail": "unit-circle pair and zero centroid",
+      "name": "borcea_cap_n3",
+      "ok": true
+    },
+    {
+      "detail": "199977777/599800000",
+      "name": "borcea_cap_value_n3",
+      "ok": true
+    },
+    {
+      "detail": "unit-circle pair and zero centroid",
+      "name": "borcea_cap_n4",
+      "ok": true
+    },
+    {
+      "detail": "62494141/249937500",
+      "name": "borcea_cap_value_n4",
+      "ok": true
+    },
+    {
+      "detail": "unit-circle pair and zero centroid",
+      "name": "borcea_cap_n5",
+      "ok": true
+    },
+    {
+      "detail": "24998/124975",
+      "name": "borcea_cap_value_n5",
+      "ok": true
+    },
+    {
+      "detail": "unit-circle pair and zero centroid",
+      "name": "borcea_cap_n8",
+      "ok": true
+    },
+    {
+      "detail": "15624146/124984375",
+      "name": "borcea_cap_value_n8",
+      "ok": true
+    },
+    {
+      "detail": "unit-circle pair and zero centroid",
+      "name": "borcea_cap_n10",
+      "ok": true
+    },
+    {
+      "detail": "18181/181800",
+      "name": "borcea_cap_value_n10",
+      "ok": true
+    },
+    {
+      "detail": "unit-circle pair and zero centroid",
+      "name": "borcea_cap_n20",
+      "ok": true
+    },
+    {
+      "detail": "2499941/49997500",
+      "name": "borcea_cap_value_n20",
+      "ok": true
+    },
+    {
+      "detail": "unit-circle pair and zero centroid",
+      "name": "borcea_cap_n50",
+      "ok": true
+    },
+    {
+      "detail": "399997/19999600",
+      "name": "borcea_cap_value_n50",
+      "ok": true
+    },
+    {
+      "detail": "1024/2187",
+      "name": "window_n3",
+      "ok": true
+    },
+    {
+      "detail": "8032905/8388608",
+      "name": "window_n4",
+      "ok": true
+    },
+    {
+      "detail": "1024/243 < 24/5",
+      "name": "window_n5",
+      "ok": true
+    },
+    {
+      "detail": "6881/1296 < 35/6",
+      "name": "window_n6",
+      "ok": true
+    },
+    {
+      "detail": "6 <= n <= 2000",
+      "name": "window_ratio_bound",
+      "ok": true
+    },
+    {
+      "detail": "k_n = 1",
+      "name": "log_window_k_n6",
+      "ok": true
+    },
+    {
+      "detail": "0.311557",
+      "name": "log_window_J_n6",
+      "ok": true
+    },
+    {
+      "detail": "k_n = 2",
+      "name": "log_window_k_n18",
+      "ok": true
+    },
+    {
+      "detail": "0.214429",
+      "name": "log_window_J_n18",
+      "ok": true
+    },
+    {
+      "detail": "k_n = 3",
+      "name": "log_window_k_n54",
+      "ok": true
+    },
+    {
+      "detail": "0.157488",
+      "name": "log_window_J_n54",
+      "ok": true
+    },
+    {
+      "detail": "k_n = 4",
+      "name": "log_window_k_n162",
+      "ok": true
+    },
+    {
+      "detail": "0.116302",
+      "name": "log_window_J_n162",
+      "ok": true
+    },
+    {
+      "detail": "k_n = 5",
+      "name": "log_window_k_n486",
+      "ok": true
+    },
+    {
+      "detail": "0.084657",
+      "name": "log_window_J_n486",
+      "ok": true
+    },
+    {
+      "detail": "1 <= k < 40",
+      "name": "log_window_k_le_pow",
+      "ok": true
+    },
+    {
+      "detail": "both exceed 3",
+      "name": "quarter_bounds",
+      "ok": true
+    },
+    {
+      "detail": "J_{n-1}(1/(2n); 1 - 1/(3n)) < 1, 3 <= n <= 100",
+      "name": "quarter_r1_rows",
+      "ok": true
+    },
+    {
+      "detail": "(3n)^(n-1) < n (3n-1)^(n-1), so n^(-1/(n-1)) < 1 - 1/(3n), 3 <= n <= 100",
+      "name": "quarter_endpoint",
+      "ok": true
+    },
+    {
+      "detail": "n = 3",
+      "name": "quarter_row_n3",
+      "ok": true
+    },
+    {
+      "detail": "n = 4",
+      "name": "quarter_row_n4",
+      "ok": true
+    },
+    {
+      "detail": "n = 5",
+      "name": "quarter_row_n5",
+      "ok": true
+    },
+    {
+      "detail": "n = 9",
+      "name": "quarter_row_n9",
+      "ok": true
+    },
+    {
+      "detail": "n = 10",
+      "name": "quarter_row_n10",
+      "ok": true
+    },
+    {
+      "detail": "n = 20",
+      "name": "quarter_row_n20",
+      "ok": true
+    },
+    {
+      "detail": "n = 100",
+      "name": "quarter_row_n100",
+      "ok": true
+    },
+    {
+      "detail": "degrees 4..20",
+      "name": "m1_degrees",
+      "ok": true
+    },
+    {
+      "detail": "c_n >= 1/n for 5..20",
+      "name": "m1_inv_n",
+      "ok": true
+    },
+    {
+      "detail": "140 cuts across 4 <= n <= 20",
+      "name": "m1_cert_rows_match",
+      "ok": true
+    },
+    {
+      "detail": "286755263/749300000 (Schur-Cohn + antiderivative)",
+      "name": "aux_n6",
+      "ok": true
+    },
+    {
+      "detail": "428054827/1106700000 (Schur-Cohn + antiderivative)",
+      "name": "aux_n7",
+      "ok": true
+    },
+    {
+      "detail": "250740441/649000000 (Schur-Cohn + antiderivative)",
+      "name": "aux_n9",
+      "ok": true
+    },
+    {
+      "detail": "38006613/97242500 (Schur-Cohn + antiderivative)",
+      "name": "aux_n10",
+      "ok": true
+    },
+    {
+      "detail": "1603937/4648000 (Schur-Cohn + antiderivative)",
+      "name": "aux_n11",
+      "ok": true
+    },
+    {
+      "detail": "|u|=1",
+      "name": "pyth_n9_unit_11/18",
+      "ok": true
+    },
+    {
+      "detail": "|u|=1",
+      "name": "pyth_n9_unit_26/29",
+      "ok": true
+    },
+    {
+      "detail": "|u|=1",
+      "name": "pyth_n9_unit_231/128",
+      "ok": true
+    },
+    {
+      "detail": "|u|=1",
+      "name": "pyth_n9_unit_71/12",
+      "ok": true
+    },
+    {
+      "detail": "exact degree, root a, real",
+      "name": "pyth_n9_deg_root",
+      "ok": true
+    },
+    {
+      "detail": "4300/9323 (Pythagorean unit-circle + Schur-Cohn)",
+      "name": "pyth_n9",
+      "ok": true
+    },
+    {
+      "detail": "|u|=1",
+      "name": "pyth_n10_unit_108/181",
+      "ok": true
+    },
+    {
+      "detail": "|u|=1",
+      "name": "pyth_n10_unit_157/194",
+      "ok": true
+    },
+    {
+      "detail": "|u|=1",
+      "name": "pyth_n10_unit_266/185",
+      "ok": true
+    },
+    {
+      "detail": "|u|=1",
+      "name": "pyth_n10_unit_498/155",
+      "ok": true
+    },
+    {
+      "detail": "exact degree, root a, real",
+      "name": "pyth_n10_deg_root",
+      "ok": true
+    },
+    {
+      "detail": "3246809/6669096 (Pythagorean unit-circle + Schur-Cohn)",
+      "name": "pyth_n10",
+      "ok": true
+    },
+    {
+      "detail": "|u|=1",
+      "name": "pyth_n11_unit_101/174",
+      "ok": true
+    },
+    {
+      "detail": "|u|=1",
+      "name": "pyth_n11_unit_249/109",
+      "ok": true
+    },
+    {
+      "detail": "|u|=1",
+      "name": "pyth_n11_unit_223/188",
+      "ok": true
+    },
+    {
+      "detail": "|u|=1",
+      "name": "pyth_n11_unit_1381/194",
+      "ok": true
+    },
+    {
+      "detail": "|u|=1",
+      "name": "pyth_n11_unit_109/161",
+      "ok": true
+    },
+    {
+      "detail": "exact degree, root a, real",
+      "name": "pyth_n11_deg_root",
+      "ok": true
+    },
+    {
+      "detail": "6008831/13368060 (Pythagorean unit-circle + Schur-Cohn)",
+      "name": "pyth_n11",
+      "ok": true
+    },
+    {
+      "detail": "60297847939/60000000000",
+      "name": "j5_breakdown",
+      "ok": true
+    },
+    {
+      "detail": "lune relaxation fails at n = 9",
+      "name": "lune_checks",
+      "ok": true
+    },
+    {
+      "detail": "receipt PASS",
+      "name": "lean_receipt_pass",
+      "ok": true
+    },
+    {
+      "detail": "axioms.out digest",
+      "name": "axioms_sha",
+      "ok": true
+    },
+    {
+      "detail": "701",
+      "name": "lean_decl_count",
+      "ok": true
+    },
+    {
+      "detail": "18",
+      "name": "lean_file_count",
+      "ok": true
+    },
+    {
+      "detail": "10 main claims",
+      "name": "claim_nonempty",
+      "ok": true
+    },
+    {
+      "detail": "every main claim is lean_kernel",
+      "name": "claim_main_all_lean",
+      "ok": true
+    },
+    {
+      "detail": "7/7 proved abstract claims compared",
+      "name": "claim_abs_all_cmp",
+      "ok": true
+    },
+    {
+      "detail": "cited abstract claims ['C30']",
+      "name": "claim_abs_cited",
+      "ok": true
+    },
+    {
+      "detail": "certificate/m1_receipt.json equals data/m1_receipt.json",
+      "name": "certificate_receipt_copy",
+      "ok": true
+    },
+    {
+      "detail": "578081/1500000 <= 0.385388",
+      "name": "quartic_receipt_cubic_dec6_0",
+      "ok": true
+    },
+    {
+      "detail": "3381/10000 <= 0.338100",
+      "name": "quartic_receipt_cubic_dec6_1",
+      "ok": true
+    },
+    {
+      "detail": "2779/8325 <= 0.333814",
+      "name": "quartic_receipt_cubic_dec6_2",
+      "ok": true
+    },
+    {
+      "detail": "quartic check total matches the archived receipt",
+      "name": "quartic_receipt_checks",
+      "ok": true
+    },
+    {
+      "detail": "0.310000",
+      "name": "quartic_receipt_c4_dec6",
+      "ok": true
+    },
+    {
+      "detail": "7600/26477 <= 0.287042",
+      "name": "quartic_receipt_min_dec6",
+      "ok": true
+    },
+    {
+      "detail": "16496/43395 <= 0.380136",
+      "name": "quartic_receipt_nc_n12_dec6",
+      "ok": true
+    },
+    {
+      "detail": "3077500/8630697",
+      "name": "quartic_receipt_n4",
+      "ok": true
+    },
+    {
+      "detail": "3077500/8630697 <= 0.356577",
+      "name": "quartic_receipt_n4_dec6",
+      "ok": true
+    },
+    {
+      "detail": "318000/999799",
+      "name": "quartic_receipt_n5",
+      "ok": true
+    },
+    {
+      "detail": "318000/999799 <= 0.318064",
+      "name": "quartic_receipt_n5_dec6",
+      "ok": true
+    },
+    {
+      "detail": "96250/262461",
+      "name": "quartic_receipt_n6",
+      "ok": true
+    },
+    {
+      "detail": "96250/262461 <= 0.366722",
+      "name": "quartic_receipt_n6_dec6",
+      "ok": true
+    },
+    {
+      "detail": "213125/621072",
+      "name": "quartic_receipt_n8",
+      "ok": true
+    },
+    {
+      "detail": "213125/621072 <= 0.343157",
+      "name": "quartic_receipt_n8_dec6",
+      "ok": true
+    },
+    {
+      "detail": "1056975/3253639",
+      "name": "quartic_receipt_n11",
+      "ok": true
+    },
+    {
+      "detail": "1056975/3253639 <= 0.324860",
+      "name": "quartic_receipt_n11_dec6",
+      "ok": true
+    },
+    {
+      "detail": "690425/2092479",
+      "name": "quartic_receipt_n12",
+      "ok": true
+    },
+    {
+      "detail": "690425/2092479 <= 0.329956",
+      "name": "quartic_receipt_n12_dec6",
+      "ok": true
+    },
+    {
+      "detail": "7150/22899",
+      "name": "quartic_receipt_n15",
+      "ok": true
+    },
+    {
+      "detail": "7150/22899 <= 0.312241",
+      "name": "quartic_receipt_n15_dec6",
+      "ok": true
+    },
+    {
+      "detail": "835000/2749359",
+      "name": "quartic_receipt_n20",
+      "ok": true
+    },
+    {
+      "detail": "835000/2749359 <= 0.303708",
+      "name": "quartic_receipt_n20_dec6",
+      "ok": true
+    },
+    {
+      "detail": "27086/92391",
+      "name": "quartic_receipt_n25",
+      "ok": true
+    },
+    {
+      "detail": "27086/92391 <= 0.293168",
+      "name": "quartic_receipt_n25_dec6",
+      "ok": true
+    },
+    {
+      "detail": "7600/26477",
+      "name": "quartic_receipt_n30",
+      "ok": true
+    },
+    {
+      "detail": "7600/26477 <= 0.287042",
+      "name": "quartic_receipt_n30_dec6",
+      "ok": true
+    },
+    {
+      "detail": "0.311557",
+      "name": "quartic_receipt_logwin_n6_dec6",
+      "ok": true
+    },
+    {
+      "detail": "0.214429",
+      "name": "quartic_receipt_logwin_n18_dec6",
+      "ok": true
+    },
+    {
+      "detail": "0.157488",
+      "name": "quartic_receipt_logwin_n54_dec6",
+      "ok": true
+    },
+    {
+      "detail": "0.116302",
+      "name": "quartic_receipt_logwin_n162_dec6",
+      "ok": true
+    },
+    {
+      "detail": "0.084657",
+      "name": "quartic_receipt_logwin_n486_dec6",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "barriers": "$4$ & $59/228$ & $0.258772$ & $0.375000$ & $<0$ & $>0$ \\\\\n$5$ & $28/125$ & $0.224000$ & $0.300000$ & $<0$ & $>0$ \\\\\n$6$ & $61/309$ & $0.197412$ & $0.250000$ & $<0$ & $>0$ \\\\\n$8$ & $379/2392$ & $0.158445$ & $0.187500$ & $<0$ & $>0$ \\\\\n$9$ & $98/681$ & $0.143907$ & $0.166667$ & $<0$ & $>0$ \\\\\n$10$ & $1294/9825$ & $0.131705$ & $0.150000$ & $<0$ & $>0$ \\\\\n$20$ & $9201/130300$ & $0.070614$ & $0.075000$ & $<0$ & $>0$ \\\\\n$50$ & $84508/2882375$ & $0.029319$ & $0.030000$ & $<0$ & $>0$ \\\\\n$100$ & $4274123/288178500$ & $0.014832$ & $0.015000$ & $<0$ & $>0$ \\\\",
+    "lean_files": "\\texttt{SendovGap.lean} & $82$ & --- \\\\\n\\texttt{Defs.lean} & $174$ & $26$ \\\\\n\\texttt{Basic.lean} & $1969$ & $64$ \\\\\n\\texttt{QuarticCert.lean} & $490$ & $84$ \\\\\n\\texttt{CubicAndQuartic.lean} & $3014$ & $72$ \\\\\n\\texttt{MillerCert.lean} & $509$ & $75$ \\\\\n\\texttt{MillerRefutation.lean} & $1455$ & $60$ \\\\\n\\texttt{BoundaryAndWindows.lean} & $1346$ & $40$ \\\\\n\\texttt{Supporting.lean} & $1436$ & $8$ \\\\\n\\texttt{PackedHorner.lean} & $827$ & $44$ \\\\\n\\texttt{CompanionAnalytic.lean} & $2228$ & $66$ \\\\\n\\texttt{CompanionCertA.lean} & $1938$ & $63$ \\\\\n\\texttt{CompanionCertB.lean} & $2709$ & $41$ \\\\\n\\texttt{CompanionCertC.lean} & $3537$ & $35$ \\\\\n\\texttt{CompanionCertD.lean} & $2375$ & $22$ \\\\\n\\texttt{CompanionTwoChannel.lean} & $61$ & $1$ \\\\\n\\texttt{Sanity.lean} & $684$ & --- \\\\\n\\texttt{Verify.lean} & $1450$ & --- \\\\",
+    "log_windows": "$6$ & $1$ & $1/12$ & $0.311557$ \\\\\n$18$ & $2$ & $1/18$ & $0.214429$ \\\\\n$54$ & $3$ & $1/36$ & $0.157488$ \\\\\n$162$ & $4$ & $1/81$ & $0.116302$ \\\\\n$486$ & $5$ & $5/972$ & $0.084657$ \\\\",
+    "quartic_pieces": "$1$ & $[0,\\,147/200]$ & \\texttt{polar\\_only} & $1$ & --- & $1.140\\times 10^{-2}$ & --- & --- \\\\\n$2$ & $[147/200,\\,39/50]$ & \\texttt{polar\\_origin} & $110829/100000-(221/1500)a$ & --- & $2.199\\times 10^{-3}$ & $4.004\\times 10^{-1}$ & --- \\\\\n$3$ & $[39/50,\\,41/50]$ & \\texttt{polar\\_origin} & $106681/100000-(189/2000)a$ & --- & $1.772\\times 10^{-3}$ & $2.151\\times 10^{-1}$ & --- \\\\\n$4$ & $[41/50,\\,43/50]$ & \\texttt{polar\\_origin} & $12657/12500-(283/10000)a$ & --- & $1.585\\times 10^{-3}$ & $5.763\\times 10^{-2}$ & --- \\\\\n$5$ & $[43/50,\\,89/100]$ & \\texttt{polar\\_golden} & $485593/500000+(2031/100000)a$ & $(131/500,\\,19/125)$ & $3.717\\times 10^{-4}$ & $3.405\\times 10^{-2}$ & $3.010\\times 10^{-2}$ \\\\\n$6$ & $[89/100,\\,23/25]$ & \\texttt{polar\\_golden} & $469597/500000+(5627/100000)a$ & $(51/200,\\,37/250)$ & $3.034\\times 10^{-4}$ & $1.678\\times 10^{-2}$ & $1.067\\times 10^{-2}$ \\\\\n$7$ & $[23/25,\\,189/200]$ & \\texttt{polar\\_golden} & $456293/500000+(2131/25000)a$ & $(117/500,\\,17/125)$ & $2.369\\times 10^{-4}$ & $9.829\\times 10^{-3}$ & $2.669\\times 10^{-3}$ \\\\\n$8$ & $[189/200,\\,193/200]$ & \\texttt{polar\\_golden} & $13946/15625+(1331/12500)a$ & $(51/250,\\,59/500)$ & $1.697\\times 10^{-4}$ & $7.037\\times 10^{-3}$ & $4.206\\times 10^{-4}$ \\\\\n$9$ & $[193/200,\\,487/500]$ & \\texttt{polar\\_golden} & $880383/1000000+(1489/12500)a$ & $(169/1000,\\,49/500)$ & $1.148\\times 10^{-4}$ & $7.125\\times 10^{-3}$ & $1.009\\times 10^{-3}$ \\\\\n$10$ & $[487/500,\\,491/500]$ & \\texttt{polar\\_golden} & $218377/250000+(6309/50000)a$ & $(37/250,\\,43/500)$ & $7.967\\times 10^{-5}$ & $5.609\\times 10^{-3}$ & $7.608\\times 10^{-4}$ \\\\\n$11$ & $[491/500,\\,993/1000]$ & \\texttt{polar\\_golden} & $866049/1000000+(13377/100000)a$ & $(63/500,\\,73/1000)$ & $3.297\\times 10^{-5}$ & $2.321\\times 10^{-3}$ & $1.649\\times 10^{-4}$ \\\\\n$12$ & $[993/1000,\\,1]$ & \\texttt{polar\\_golden} & $17/20+(3/20)a$ & $(81/1000,\\,47/1000)$ & $2.400\\times 10^{-1}$ & $1.739\\times 10^{-1}$ & $1.108\\times 10^{-1}$ \\\\",
+    "witnesses": "$4$ & \\texttt{3crit} ($3$ pts; $1,1,1$) & $48761/50000$ & $991383/1000000$ & $3077500/8630697$ & $0.356577$ & no & no \\\\\n$\\mathbf{5}$ & \\texttt{3crit-bdry} ($3$ pts; $1,1,2$) & $9899/10000$ & $49841/50000$ & $\\mathbf{318000/999799}$ & $\\mathbf{0.318064}$ & \\textbf{yes} & no \\\\\n$6$ & \\texttt{3crit} ($3$ pts; $1,1,3$) & $983/1250$ & $1173/1250$ & $96250/262461$ & $0.366722$ & no & no \\\\\n$8$ & \\texttt{5crit} ($5$ pts; $1,1,1,1,3$) & $454/625$ & $4659/5000$ & $213125/621072$ & $0.343157$ & no & no \\\\\n$\\mathbf{11}$ & \\texttt{3crit} ($3$ pts; $1,1,8$) & $4231/5000$ & $957721/1000000$ & $\\mathbf{1056975/3253639}$ & $\\mathbf{0.324860}$ & \\textbf{yes} & no \\\\\n$\\mathbf{12}$ & \\texttt{3crit} ($3$ pts; $1,1,9$) & $4539/5000$ & $972383/1000000$ & $\\mathbf{690425/2092479}$ & $\\mathbf{0.329956}$ & \\textbf{yes} & no \\\\\n$12_{\\mathbb{Q}[i]}$ & \\texttt{2crit-nonreal-qi} ($2$ pts; $1,10$) & $789/800$ & $198969/200000$ & $16496/43395$ & $0.380136$ & no & no \\\\\n$\\mathbf{15}$ & \\texttt{3crit} ($3$ pts; $1,1,12$) & $449/500$ & $4857/5000$ & $\\mathbf{7150/22899}$ & $\\mathbf{0.312241}$ & \\textbf{yes} & no \\\\\n$\\mathbf{20}$ & \\texttt{5crit} ($5$ pts; $1,1,8,8,1$) & $4371/5000$ & $4833/5000$ & $\\mathbf{835000/2749359}$ & $\\mathbf{0.303708}$ & \\textbf{yes} & no \\\\\n$\\mathbf{25}$ & \\texttt{4crit} ($4$ pts; $1,1,11,11$) & $897/1000$ & $486457/500000$ & $\\mathbf{27086/92391}$ & $\\mathbf{0.293168}$ & \\textbf{yes} & \\textbf{yes} \\\\\n$\\mathbf{30}$ & \\texttt{5crit} ($5$ pts; $1,1,13,13,1$) & $913/1000$ & $2443/2500$ & $\\mathbf{7600/26477}$ & $\\mathbf{0.287042}$ & \\textbf{yes} & \\textbf{yes} \\\\"
+  },
+  "values": {
+    "aux_c10": {
+      "auxiliary": false,
+      "key": "aux_c10",
+      "note": "",
+      "ratio": null,
+      "raw": "38006613/97242500",
+      "tex": "38{,}006{,}613/97{,}242{,}500",
+      "word": null
+    },
+    "aux_c7": {
+      "auxiliary": false,
+      "key": "aux_c7",
+      "note": "",
+      "ratio": null,
+      "raw": "428054827/1106700000",
+      "tex": "428{,}054{,}827/1{,}106{,}700{,}000",
+      "word": null
+    },
+    "aux_c9": {
+      "auxiliary": false,
+      "key": "aux_c9",
+      "note": "",
+      "ratio": null,
+      "raw": "250740441/649000000",
+      "tex": "250{,}740{,}441/649{,}000{,}000",
+      "word": null
+    },
+    "aux_count": {
+      "auxiliary": false,
+      "key": "aux_count",
+      "note": "",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "c11_old": {
+      "auxiliary": false,
+      "key": "c11_old",
+      "note": "",
+      "ratio": null,
+      "raw": "1603937/4648000",
+      "tex": "1{,}603{,}937/4{,}648{,}000",
+      "word": null
+    },
+    "c11_old_dec": {
+      "auxiliary": false,
+      "key": "c11_old_dec",
+      "note": "",
+      "ratio": null,
+      "raw": "0.345082",
+      "tex": "0.345082",
+      "word": null
+    },
+    "c11_up": {
+      "auxiliary": false,
+      "key": "c11_up",
+      "note": "",
+      "ratio": null,
+      "raw": "1056975/3253639",
+      "tex": "1{,}056{,}975/3{,}253{,}639",
+      "word": null
+    },
+    "c11_up_dec": {
+      "auxiliary": false,
+      "key": "c11_up_dec",
+      "note": "",
+      "ratio": null,
+      "raw": "0.324860",
+      "tex": "0.324860",
+      "word": null
+    },
+    "c12_up": {
+      "auxiliary": false,
+      "key": "c12_up",
+      "note": "",
+      "ratio": null,
+      "raw": "690425/2092479",
+      "tex": "690{,}425/2{,}092{,}479",
+      "word": null
+    },
+    "c12_up_dec": {
+      "auxiliary": false,
+      "key": "c12_up_dec",
+      "note": "",
+      "ratio": null,
+      "raw": "0.329956",
+      "tex": "0.329956",
+      "word": null
+    },
+    "c12qi_up": {
+      "auxiliary": false,
+      "key": "c12qi_up",
+      "note": "",
+      "ratio": null,
+      "raw": "16496/43395",
+      "tex": "16{,}496/43{,}395",
+      "word": null
+    },
+    "c12qi_up_dec": {
+      "auxiliary": false,
+      "key": "c12qi_up_dec",
+      "note": "",
+      "ratio": null,
+      "raw": "0.380136",
+      "tex": "0.380136",
+      "word": null
+    },
+    "c15_up": {
+      "auxiliary": false,
+      "key": "c15_up",
+      "note": "",
+      "ratio": null,
+      "raw": "7150/22899",
+      "tex": "7150/22{,}899",
+      "word": null
+    },
+    "c15_up_dec": {
+      "auxiliary": false,
+      "key": "c15_up_dec",
+      "note": "",
+      "ratio": null,
+      "raw": "0.312241",
+      "tex": "0.312241",
+      "word": null
+    },
+    "c20_up": {
+      "auxiliary": false,
+      "key": "c20_up",
+      "note": "",
+      "ratio": null,
+      "raw": "835000/2749359",
+      "tex": "835{,}000/2{,}749{,}359",
+      "word": null
+    },
+    "c20_up_dec": {
+      "auxiliary": false,
+      "key": "c20_up_dec",
+      "note": "",
+      "ratio": null,
+      "raw": "0.303708",
+      "tex": "0.303708",
+      "word": null
+    },
+    "c25_up": {
+      "auxiliary": false,
+      "key": "c25_up",
+      "note": "",
+      "ratio": null,
+      "raw": "27086/92391",
+      "tex": "27{,}086/92{,}391",
+      "word": null
+    },
+    "c25_up_dec": {
+      "auxiliary": false,
+      "key": "c25_up_dec",
+      "note": "",
+      "ratio": null,
+      "raw": "0.293168",
+      "tex": "0.293168",
+      "word": null
+    },
+    "c30_up": {
+      "auxiliary": false,
+      "key": "c30_up",
+      "note": "",
+      "ratio": null,
+      "raw": "7600/26477",
+      "tex": "7600/26{,}477",
+      "word": null
+    },
+    "c30_up_dec": {
+      "auxiliary": false,
+      "key": "c30_up_dec",
+      "note": "",
+      "ratio": null,
+      "raw": "0.287042",
+      "tex": "0.287042",
+      "word": null
+    },
+    "c4_borcea": {
+      "auxiliary": false,
+      "key": "c4_borcea",
+      "note": "",
+      "ratio": null,
+      "raw": "1/4",
+      "tex": "1/4",
+      "word": null
+    },
+    "c4_gap_to_third": {
+      "auxiliary": false,
+      "key": "c4_gap_to_third",
+      "note": "",
+      "ratio": null,
+      "raw": "0.0233",
+      "tex": "0.0233",
+      "word": null
+    },
+    "c4_lo": {
+      "auxiliary": false,
+      "key": "c4_lo",
+      "note": "",
+      "ratio": null,
+      "raw": "31/100",
+      "tex": "31/100",
+      "word": null
+    },
+    "c4_twoch": {
+      "auxiliary": false,
+      "key": "c4_twoch",
+      "note": "",
+      "ratio": null,
+      "raw": "59/228",
+      "tex": "59/228",
+      "word": null
+    },
+    "c4_twoch_dec": {
+      "auxiliary": false,
+      "key": "c4_twoch_dec",
+      "note": "",
+      "ratio": null,
+      "raw": "0.258772",
+      "tex": "0.258772",
+      "word": null
+    },
+    "c4_up": {
+      "auxiliary": false,
+      "key": "c4_up",
+      "note": "",
+      "ratio": null,
+      "raw": "3077500/8630697",
+      "tex": "3{,}077{,}500/8{,}630{,}697",
+      "word": null
+    },
+    "c4_up_dec": {
+      "auxiliary": false,
+      "key": "c4_up_dec",
+      "note": "",
+      "ratio": null,
+      "raw": "0.356577",
+      "tex": "0.356577",
+      "word": null
+    },
+    "c5_up": {
+      "auxiliary": false,
+      "key": "c5_up",
+      "note": "",
+      "ratio": null,
+      "raw": "318000/999799",
+      "tex": "318{,}000/999{,}799",
+      "word": null
+    },
+    "c5_up_dec": {
+      "auxiliary": false,
+      "key": "c5_up_dec",
+      "note": "",
+      "ratio": null,
+      "raw": "0.318064",
+      "tex": "0.318064",
+      "word": null
+    },
+    "c6_up": {
+      "auxiliary": false,
+      "key": "c6_up",
+      "note": "",
+      "ratio": null,
+      "raw": "96250/262461",
+      "tex": "96{,}250/262{,}461",
+      "word": null
+    },
+    "c6_up_dec": {
+      "auxiliary": false,
+      "key": "c6_up_dec",
+      "note": "",
+      "ratio": null,
+      "raw": "0.366722",
+      "tex": "0.366722",
+      "word": null
+    },
+    "c8_up": {
+      "auxiliary": false,
+      "key": "c8_up",
+      "note": "",
+      "ratio": null,
+      "raw": "213125/621072",
+      "tex": "213{,}125/621{,}072",
+      "word": null
+    },
+    "c8_up_dec": {
+      "auxiliary": false,
+      "key": "c8_up_dec",
+      "note": "",
+      "ratio": null,
+      "raw": "0.343157",
+      "tex": "0.343157",
+      "word": null
+    },
+    "claim_abs_cmp": {
+      "auxiliary": false,
+      "key": "claim_abs_cmp",
+      "note": "",
+      "ratio": "7 of 7",
+      "raw": "7/7",
+      "tex": "7 of 7",
+      "word": null
+    },
+    "claim_full": {
+      "auxiliary": false,
+      "key": "claim_full",
+      "note": "",
+      "ratio": null,
+      "raw": "28",
+      "tex": "28",
+      "word": "twenty-eight"
+    },
+    "claim_main": {
+      "auxiliary": false,
+      "key": "claim_main",
+      "note": "",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "claim_main_cmp": {
+      "auxiliary": false,
+      "key": "claim_main_cmp",
+      "note": "",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "claim_main_cmp_ratio": {
+      "auxiliary": false,
+      "key": "claim_main_cmp_ratio",
+      "note": "",
+      "ratio": "10 of 10",
+      "raw": "10/10",
+      "tex": "10 of 10",
+      "word": null
+    },
+    "claim_main_lean": {
+      "auxiliary": false,
+      "key": "claim_main_lean",
+      "note": "",
+      "ratio": "10 of 10",
+      "raw": "10/10",
+      "tex": "10 of 10",
+      "word": null
+    },
+    "claim_main_uncmp": {
+      "auxiliary": false,
+      "key": "claim_main_uncmp",
+      "note": "",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "claim_support": {
+      "auxiliary": false,
+      "key": "claim_support",
+      "note": "",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    },
+    "claim_support_cert": {
+      "auxiliary": false,
+      "key": "claim_support_cert",
+      "note": "",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "claim_support_full": {
+      "auxiliary": false,
+      "key": "claim_support_full",
+      "note": "",
+      "ratio": "18 of 20",
+      "raw": "18/20",
+      "tex": "18 of 20",
+      "word": null
+    },
+    "claim_support_lean": {
+      "auxiliary": false,
+      "key": "claim_support_lean",
+      "note": "",
+      "ratio": "19 of 20",
+      "raw": "19/20",
+      "tex": "19 of 20",
+      "word": null
+    },
+    "claim_support_written": {
+      "auxiliary": false,
+      "key": "claim_support_written",
+      "note": "",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "claim_total": {
+      "auxiliary": false,
+      "key": "claim_total",
+      "note": "",
+      "ratio": null,
+      "raw": "30",
+      "tex": "30",
+      "word": "thirty"
+    },
+    "cmp_axioms": {
+      "auxiliary": false,
+      "key": "cmp_axioms",
+      "note": "",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "cmp_theorems": {
+      "auxiliary": false,
+      "key": "cmp_theorems",
+      "note": "",
+      "ratio": null,
+      "raw": "46",
+      "tex": "46",
+      "word": "forty-six"
+    },
+    "collapse_R": {
+      "auxiliary": false,
+      "key": "collapse_R",
+      "note": "",
+      "ratio": null,
+      "raw": "39/40",
+      "tex": "39/40",
+      "word": null
+    },
+    "collapse_c": {
+      "auxiliary": false,
+      "key": "collapse_c",
+      "note": "",
+      "ratio": null,
+      "raw": "1/10",
+      "tex": "1/10",
+      "word": null
+    },
+    "collapse_polar_lb": {
+      "auxiliary": false,
+      "key": "collapse_polar_lb",
+      "note": "",
+      "ratio": null,
+      "raw": "100000000",
+      "tex": "100{,}000{,}000",
+      "word": null
+    },
+    "collapse_rhs": {
+      "auxiliary": false,
+      "key": "collapse_rhs",
+      "note": "",
+      "ratio": null,
+      "raw": "101/4",
+      "tex": "101/4",
+      "word": null
+    },
+    "cubic_a": {
+      "auxiliary": false,
+      "key": "cubic_a",
+      "note": "",
+      "ratio": null,
+      "raw": "999/1000",
+      "tex": "999/1000",
+      "word": null
+    },
+    "cubic_bern": {
+      "auxiliary": false,
+      "key": "cubic_bern",
+      "note": "Bernstein polygon of (2a-3)^2+15 on [0,1]",
+      "ratio": null,
+      "raw": "polygon",
+      "tex": "[24,18,16]",
+      "word": null
+    },
+    "cubic_bern_min": {
+      "auxiliary": false,
+      "key": "cubic_bern_min",
+      "note": "",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": null
+    },
+    "cubic_cup": {
+      "auxiliary": false,
+      "key": "cubic_cup",
+      "note": "",
+      "ratio": null,
+      "raw": "2779/8325",
+      "tex": "2779/8325",
+      "word": null
+    },
+    "cubic_cup_dec": {
+      "auxiliary": false,
+      "key": "cubic_cup_dec",
+      "note": "",
+      "ratio": null,
+      "raw": "0.333814",
+      "tex": "0.333814",
+      "word": null
+    },
+    "cubic_d2": {
+      "auxiliary": false,
+      "key": "cubic_d2",
+      "note": "",
+      "ratio": null,
+      "raw": "5995999001/6000000000",
+      "tex": "5{,}995{,}999{,}001/6{,}000{,}000{,}000",
+      "word": null
+    },
+    "cubic_rlo": {
+      "auxiliary": false,
+      "key": "cubic_rlo",
+      "note": "",
+      "ratio": null,
+      "raw": "24991663/25000000",
+      "tex": "24{,}991{,}663/25{,}000{,}000",
+      "word": null
+    },
+    "defeat_a": {
+      "auxiliary": false,
+      "key": "defeat_a",
+      "note": "",
+      "ratio": null,
+      "raw": "99999/100000",
+      "tex": "99{,}999/100{,}000",
+      "word": null
+    },
+    "defeat_eps": {
+      "auxiliary": false,
+      "key": "defeat_eps",
+      "note": "",
+      "ratio": null,
+      "raw": "1/100000",
+      "tex": "1/100{,}000",
+      "word": null
+    },
+    "defeat_xi": {
+      "auxiliary": false,
+      "key": "defeat_xi",
+      "note": "",
+      "ratio": null,
+      "raw": "1/10",
+      "tex": "1/10",
+      "word": null
+    },
+    "defeat_xt": {
+      "auxiliary": false,
+      "key": "defeat_xt",
+      "note": "",
+      "ratio": null,
+      "raw": "999999/1000000",
+      "tex": "999{,}999/1{,}000{,}000",
+      "word": null
+    },
+    "j5_value": {
+      "auxiliary": false,
+      "key": "j5_value",
+      "note": "",
+      "ratio": null,
+      "raw": "60297847939/60000000000",
+      "tex": "60{,}297{,}847{,}939/60{,}000{,}000{,}000",
+      "word": null
+    },
+    "lean_axfree": {
+      "auxiliary": false,
+      "key": "lean_axfree",
+      "note": "",
+      "ratio": null,
+      "raw": "240",
+      "tex": "240",
+      "word": "two hundred forty"
+    },
+    "lean_decls": {
+      "auxiliary": false,
+      "key": "lean_decls",
+      "note": "",
+      "ratio": null,
+      "raw": "701",
+      "tex": "701",
+      "word": "seven hundred one"
+    },
+    "lean_decls_ratio": {
+      "auxiliary": false,
+      "key": "lean_decls_ratio",
+      "note": "",
+      "ratio": "701/701",
+      "raw": "701/701",
+      "tex": "701/701",
+      "word": null
+    },
+    "lean_files": {
+      "auxiliary": false,
+      "key": "lean_files",
+      "note": "",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "lean_lines": {
+      "auxiliary": false,
+      "key": "lean_lines",
+      "note": "",
+      "ratio": null,
+      "raw": "26284",
+      "tex": "26{,}284",
+      "word": "twenty-six thousand two hundred eighty-four"
+    },
+    "lean_std": {
+      "auxiliary": false,
+      "key": "lean_std",
+      "note": "",
+      "ratio": null,
+      "raw": "461",
+      "tex": "461",
+      "word": "four hundred sixty-one"
+    },
+    "lean_verify_files": {
+      "auxiliary": false,
+      "key": "lean_verify_files",
+      "note": "",
+      "ratio": null,
+      "raw": "17",
+      "tex": "17",
+      "word": "seventeen"
+    },
+    "lune_a": {
+      "auxiliary": false,
+      "key": "lune_a",
+      "note": "",
+      "ratio": null,
+      "raw": "1/3",
+      "tex": "1/3",
+      "word": null
+    },
+    "lune_lhs": {
+      "auxiliary": false,
+      "key": "lune_lhs",
+      "note": "",
+      "ratio": null,
+      "raw": "32/27",
+      "tex": "32/27",
+      "word": null
+    },
+    "lune_rhs": {
+      "auxiliary": false,
+      "key": "lune_rhs",
+      "note": "",
+      "ratio": null,
+      "raw": "107/72",
+      "tex": "107/72",
+      "word": null
+    },
+    "lune_sigma": {
+      "auxiliary": false,
+      "key": "lune_sigma",
+      "note": "",
+      "ratio": null,
+      "raw": "-179/192",
+      "tex": "-179/192",
+      "word": null
+    },
+    "m1_boxes": {
+      "auxiliary": false,
+      "key": "m1_boxes",
+      "note": "",
+      "ratio": null,
+      "raw": "290",
+      "tex": "290",
+      "word": "two hundred ninety"
+    },
+    "m1_c4": {
+      "auxiliary": false,
+      "key": "m1_c4",
+      "note": "",
+      "ratio": null,
+      "raw": "11/50",
+      "tex": "11/50",
+      "word": null
+    },
+    "m1_c4_boxes": {
+      "auxiliary": false,
+      "key": "m1_c4_boxes",
+      "note": "",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "m1_deg5_boxes": {
+      "auxiliary": false,
+      "key": "m1_deg5_boxes",
+      "note": "",
+      "ratio": null,
+      "raw": "288",
+      "tex": "288",
+      "word": "two hundred eighty-eight"
+    },
+    "m1_deg5_pieces": {
+      "auxiliary": false,
+      "key": "m1_deg5_pieces",
+      "note": "",
+      "ratio": null,
+      "raw": "139",
+      "tex": "139",
+      "word": "one hundred thirty-nine"
+    },
+    "m1_degrees": {
+      "auxiliary": false,
+      "key": "m1_degrees",
+      "note": "",
+      "ratio": null,
+      "raw": "17",
+      "tex": "17",
+      "word": "seventeen"
+    },
+    "m1_max_orig_deg": {
+      "auxiliary": false,
+      "key": "m1_max_orig_deg",
+      "note": "",
+      "ratio": null,
+      "raw": "45",
+      "tex": "45",
+      "word": "forty-five"
+    },
+    "m1_max_pol_deg": {
+      "auxiliary": false,
+      "key": "m1_max_pol_deg",
+      "note": "",
+      "ratio": null,
+      "raw": "114",
+      "tex": "114",
+      "word": "one hundred fourteen"
+    },
+    "m1_max_pol_strip_deg": {
+      "auxiliary": false,
+      "key": "m1_max_pol_strip_deg",
+      "note": "",
+      "ratio": null,
+      "raw": "112",
+      "tex": "112",
+      "word": "one hundred twelve"
+    },
+    "m1_pieces": {
+      "auxiliary": false,
+      "key": "m1_pieces",
+      "note": "",
+      "ratio": null,
+      "raw": "140",
+      "tex": "140",
+      "word": "one hundred forty"
+    },
+    "miller_c": {
+      "auxiliary": false,
+      "key": "miller_c",
+      "note": "",
+      "ratio": null,
+      "raw": "3/10",
+      "tex": "3/10",
+      "word": null
+    },
+    "n11_a": {
+      "auxiliary": false,
+      "key": "n11_a",
+      "note": "",
+      "ratio": null,
+      "raw": "4231/5000",
+      "tex": "4231/5000",
+      "word": null
+    },
+    "n11_rlo": {
+      "auxiliary": false,
+      "key": "n11_rlo",
+      "note": "",
+      "ratio": null,
+      "raw": "957721/1000000",
+      "tex": "957{,}721/1{,}000{,}000",
+      "word": null
+    },
+    "n12_a": {
+      "auxiliary": false,
+      "key": "n12_a",
+      "note": "",
+      "ratio": null,
+      "raw": "4539/5000",
+      "tex": "4539/5000",
+      "word": null
+    },
+    "n12_rlo": {
+      "auxiliary": false,
+      "key": "n12_rlo",
+      "note": "",
+      "ratio": null,
+      "raw": "972383/1000000",
+      "tex": "972{,}383/1{,}000{,}000",
+      "word": null
+    },
+    "n12qi_a": {
+      "auxiliary": false,
+      "key": "n12qi_a",
+      "note": "",
+      "ratio": null,
+      "raw": "789/800",
+      "tex": "789/800",
+      "word": null
+    },
+    "n12qi_m2": {
+      "auxiliary": false,
+      "key": "n12qi_m2",
+      "note": "",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "n12qi_rlo": {
+      "auxiliary": false,
+      "key": "n12qi_rlo",
+      "note": "",
+      "ratio": null,
+      "raw": "198969/200000",
+      "tex": "198{,}969/200{,}000",
+      "word": null
+    },
+    "n12qi_w1": {
+      "auxiliary": false,
+      "key": "n12qi_w1",
+      "note": "",
+      "ratio": null,
+      "raw": "critical point",
+      "tex": "3/160+(4633/20000)i",
+      "word": null
+    },
+    "n12qi_w2": {
+      "auxiliary": false,
+      "key": "n12qi_w2",
+      "note": "",
+      "ratio": null,
+      "raw": "critical point",
+      "tex": "-167/20000-(14/625)i",
+      "word": null
+    },
+    "n15_a": {
+      "auxiliary": false,
+      "key": "n15_a",
+      "note": "",
+      "ratio": null,
+      "raw": "449/500",
+      "tex": "449/500",
+      "word": null
+    },
+    "n15_rlo": {
+      "auxiliary": false,
+      "key": "n15_rlo",
+      "note": "",
+      "ratio": null,
+      "raw": "4857/5000",
+      "tex": "4857/5000",
+      "word": null
+    },
+    "n20_a": {
+      "auxiliary": false,
+      "key": "n20_a",
+      "note": "",
+      "ratio": null,
+      "raw": "4371/5000",
+      "tex": "4371/5000",
+      "word": null
+    },
+    "n20_rlo": {
+      "auxiliary": false,
+      "key": "n20_rlo",
+      "note": "",
+      "ratio": null,
+      "raw": "4833/5000",
+      "tex": "4833/5000",
+      "word": null
+    },
+    "n25_a": {
+      "auxiliary": false,
+      "key": "n25_a",
+      "note": "",
+      "ratio": null,
+      "raw": "897/1000",
+      "tex": "897/1000",
+      "word": null
+    },
+    "n25_rlo": {
+      "auxiliary": false,
+      "key": "n25_rlo",
+      "note": "",
+      "ratio": null,
+      "raw": "486457/500000",
+      "tex": "486{,}457/500{,}000",
+      "word": null
+    },
+    "n30_a": {
+      "auxiliary": false,
+      "key": "n30_a",
+      "note": "",
+      "ratio": null,
+      "raw": "913/1000",
+      "tex": "913/1000",
+      "word": null
+    },
+    "n30_rlo": {
+      "auxiliary": false,
+      "key": "n30_rlo",
+      "note": "",
+      "ratio": null,
+      "raw": "2443/2500",
+      "tex": "2443/2500",
+      "word": null
+    },
+    "n30_w1_im": {
+      "auxiliary": false,
+      "key": "n30_w1_im",
+      "note": "",
+      "ratio": null,
+      "raw": "709/1000",
+      "tex": "709/1000",
+      "word": null
+    },
+    "n30_w1_re": {
+      "auxiliary": false,
+      "key": "n30_w1_re",
+      "note": "",
+      "ratio": null,
+      "raw": "601/2500",
+      "tex": "601/2500",
+      "word": null
+    },
+    "n30_w2_im": {
+      "auxiliary": false,
+      "key": "n30_w2_im",
+      "note": "",
+      "ratio": null,
+      "raw": "1/8",
+      "tex": "1/8",
+      "word": null
+    },
+    "n30_w2_mult": {
+      "auxiliary": false,
+      "key": "n30_w2_mult",
+      "note": "",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "n30_w2_re": {
+      "auxiliary": false,
+      "key": "n30_w2_re",
+      "note": "",
+      "ratio": null,
+      "raw": "-281/5000",
+      "tex": "-281/5000",
+      "word": null
+    },
+    "n30_w3": {
+      "auxiliary": false,
+      "key": "n30_w3",
+      "note": "",
+      "ratio": null,
+      "raw": "-321/5000",
+      "tex": "-321/5000",
+      "word": null
+    },
+    "n4_a": {
+      "auxiliary": false,
+      "key": "n4_a",
+      "note": "",
+      "ratio": null,
+      "raw": "48761/50000",
+      "tex": "48{,}761/50{,}000",
+      "word": null
+    },
+    "n4_rlo": {
+      "auxiliary": false,
+      "key": "n4_rlo",
+      "note": "",
+      "ratio": null,
+      "raw": "991383/1000000",
+      "tex": "991{,}383/1{,}000{,}000",
+      "word": null
+    },
+    "n5_a": {
+      "auxiliary": false,
+      "key": "n5_a",
+      "note": "",
+      "ratio": null,
+      "raw": "9899/10000",
+      "tex": "9899/10{,}000",
+      "word": null
+    },
+    "n5_rlo": {
+      "auxiliary": false,
+      "key": "n5_rlo",
+      "note": "",
+      "ratio": null,
+      "raw": "49841/50000",
+      "tex": "49{,}841/50{,}000",
+      "word": null
+    },
+    "n6_a": {
+      "auxiliary": false,
+      "key": "n6_a",
+      "note": "",
+      "ratio": null,
+      "raw": "983/1250",
+      "tex": "983/1250",
+      "word": null
+    },
+    "n6_rlo": {
+      "auxiliary": false,
+      "key": "n6_rlo",
+      "note": "",
+      "ratio": null,
+      "raw": "1173/1250",
+      "tex": "1173/1250",
+      "word": null
+    },
+    "n8_a": {
+      "auxiliary": false,
+      "key": "n8_a",
+      "note": "",
+      "ratio": null,
+      "raw": "454/625",
+      "tex": "454/625",
+      "word": null
+    },
+    "n8_rlo": {
+      "auxiliary": false,
+      "key": "n8_rlo",
+      "note": "",
+      "ratio": null,
+      "raw": "4659/5000",
+      "tex": "4659/5000",
+      "word": null
+    },
+    "p6_bern_min": {
+      "auxiliary": false,
+      "key": "p6_bern_min",
+      "note": "",
+      "ratio": null,
+      "raw": "162",
+      "tex": "162",
+      "word": null
+    },
+    "p6_floor": {
+      "auxiliary": false,
+      "key": "p6_floor",
+      "note": "",
+      "ratio": null,
+      "raw": "89",
+      "tex": "89",
+      "word": null
+    },
+    "p6_poly": {
+      "auxiliary": false,
+      "key": "p6_poly",
+      "note": "P_6 recovered by exact division of the scalar identity",
+      "ratio": null,
+      "raw": "P_6",
+      "tex": "a^6-9a^5+45a^4-73a^3+162a+162",
+      "word": null
+    },
+    "p6_rewrite": {
+      "auxiliary": false,
+      "key": "p6_rewrite",
+      "note": "nonnegative decomposition of P_6 on [0,1]",
+      "ratio": null,
+      "raw": "P_6 rewrite",
+      "tex": "a^6+9a^4(5-a)+73(1-a^3)+162a+89",
+      "word": null
+    },
+    "pyth_c10": {
+      "auxiliary": false,
+      "key": "pyth_c10",
+      "note": "",
+      "ratio": null,
+      "raw": "3246809/6669096",
+      "tex": "3{,}246{,}809/6{,}669{,}096",
+      "word": null
+    },
+    "pyth_c11": {
+      "auxiliary": false,
+      "key": "pyth_c11",
+      "note": "",
+      "ratio": null,
+      "raw": "6008831/13368060",
+      "tex": "6{,}008{,}831/13{,}368{,}060",
+      "word": null
+    },
+    "pyth_c9": {
+      "auxiliary": false,
+      "key": "pyth_c9",
+      "note": "",
+      "ratio": null,
+      "raw": "4300/9323",
+      "tex": "4300/9323",
+      "word": null
+    },
+    "q4_checks": {
+      "auxiliary": false,
+      "key": "q4_checks",
+      "note": "",
+      "ratio": null,
+      "raw": "384",
+      "tex": "384",
+      "word": "three hundred eighty-four"
+    },
+    "q4_checks_golden": {
+      "auxiliary": false,
+      "key": "q4_checks_golden",
+      "note": "",
+      "ratio": null,
+      "raw": "46",
+      "tex": "46",
+      "word": "forty-six"
+    },
+    "q4_checks_origin": {
+      "auxiliary": false,
+      "key": "q4_checks_origin",
+      "note": "",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "q4_checks_pos": {
+      "auxiliary": false,
+      "key": "q4_checks_pos",
+      "note": "",
+      "ratio": null,
+      "raw": "382",
+      "tex": "382",
+      "word": "three hundred eighty-two"
+    },
+    "q4_checks_zero": {
+      "auxiliary": false,
+      "key": "q4_checks_zero",
+      "note": "",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "q4_first_cut": {
+      "auxiliary": false,
+      "key": "q4_first_cut",
+      "note": "",
+      "ratio": null,
+      "raw": "147/200",
+      "tex": "147/200",
+      "word": null
+    },
+    "q4_first_cut_dec": {
+      "auxiliary": false,
+      "key": "q4_first_cut_dec",
+      "note": "",
+      "ratio": null,
+      "raw": "0.735",
+      "tex": "0.735",
+      "word": null
+    },
+    "q4_first_polar_min": {
+      "auxiliary": false,
+      "key": "q4_first_polar_min",
+      "note": "",
+      "ratio": null,
+      "raw": "1.140\\times 10^{-2}",
+      "tex": "1.140\\times 10^{-2}",
+      "word": null
+    },
+    "q4_golden_cut": {
+      "auxiliary": false,
+      "key": "q4_golden_cut",
+      "note": "",
+      "ratio": null,
+      "raw": "43/50",
+      "tex": "43/50",
+      "word": null
+    },
+    "q4_golden_cut_dec": {
+      "auxiliary": false,
+      "key": "q4_golden_cut_dec",
+      "note": "",
+      "ratio": null,
+      "raw": "0.86",
+      "tex": "0.86",
+      "word": null
+    },
+    "q4_last_case2_min": {
+      "auxiliary": false,
+      "key": "q4_last_case2_min",
+      "note": "",
+      "ratio": null,
+      "raw": "277/2500",
+      "tex": "277/2500",
+      "word": null
+    },
+    "q4_last_polar_min": {
+      "auxiliary": false,
+      "key": "q4_last_polar_min",
+      "note": "",
+      "ratio": null,
+      "raw": "6/25",
+      "tex": "6/25",
+      "word": null
+    },
+    "q4_pieces": {
+      "auxiliary": false,
+      "key": "q4_pieces",
+      "note": "",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "q4_polar_golden": {
+      "auxiliary": false,
+      "key": "q4_polar_golden",
+      "note": "",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "q4_polar_only": {
+      "auxiliary": false,
+      "key": "q4_polar_only",
+      "note": "",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "q4_polar_origin": {
+      "auxiliary": false,
+      "key": "q4_polar_origin",
+      "note": "",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "quarter_n3": {
+      "auxiliary": false,
+      "key": "quarter_n3",
+      "note": "",
+      "ratio": null,
+      "raw": "105/32",
+      "tex": "105/32",
+      "word": null
+    },
+    "quarter_n4": {
+      "auxiliary": false,
+      "key": "quarter_n4",
+      "note": "",
+      "ratio": null,
+      "raw": "63/16",
+      "tex": "63/16",
+      "word": null
+    },
+    "sc2_hi": {
+      "auxiliary": false,
+      "key": "sc2_hi",
+      "note": "",
+      "ratio": null,
+      "raw": "9/25",
+      "tex": "9/25",
+      "word": null
+    },
+    "sc2_lo": {
+      "auxiliary": false,
+      "key": "sc2_lo",
+      "note": "",
+      "ratio": null,
+      "raw": "3/10",
+      "tex": "3/10",
+      "word": null
+    },
+    "twoch_gap_poly": {
+      "auxiliary": false,
+      "key": "twoch_gap_poly",
+      "note": "quotient polynomial in t = n - 3",
+      "ratio": null,
+      "raw": "gap polynomial",
+      "tex": "10t^2+31t+12",
+      "word": null
+    },
+    "twoch_n3": {
+      "auxiliary": false,
+      "key": "twoch_n3",
+      "note": "",
+      "ratio": null,
+      "raw": "1/3",
+      "tex": "1/3",
+      "word": null
+    },
+    "twoch_n_checked": {
+      "auxiliary": false,
+      "key": "twoch_n_checked",
+      "note": "",
+      "ratio": null,
+      "raw": "98",
+      "tex": "98",
+      "word": "ninety-eight"
+    },
+    "win3_min": {
+      "auxiliary": false,
+      "key": "win3_min",
+      "note": "",
+      "ratio": null,
+      "raw": "1024/2187",
+      "tex": "1024/2187",
+      "word": null
+    },
+    "win4_min": {
+      "auxiliary": false,
+      "key": "win4_min",
+      "note": "",
+      "ratio": null,
+      "raw": "8032905/8388608",
+      "tex": "8{,}032{,}905/8{,}388{,}608",
+      "word": null
+    },
+    "win5_base": {
+      "auxiliary": false,
+      "key": "win5_base",
+      "note": "",
+      "ratio": null,
+      "raw": "4/3",
+      "tex": "4/3",
+      "word": null
+    },
+    "win5_lhs": {
+      "auxiliary": false,
+      "key": "win5_lhs",
+      "note": "",
+      "ratio": null,
+      "raw": "1024/243",
+      "tex": "1024/243",
+      "word": null
+    },
+    "win5_rhs": {
+      "auxiliary": false,
+      "key": "win5_rhs",
+      "note": "",
+      "ratio": null,
+      "raw": "24/5",
+      "tex": "24/5",
+      "word": null
+    },
+    "win_J_bound": {
+      "auxiliary": false,
+      "key": "win_J_bound",
+      "note": "",
+      "ratio": null,
+      "raw": "18/35",
+      "tex": "18/35",
+      "word": null
+    },
+    "win_last_J": {
+      "auxiliary": false,
+      "key": "win_last_J",
+      "note": "",
+      "ratio": null,
+      "raw": "0.084657",
+      "tex": "0.084657",
+      "word": null
+    },
+    "win_last_end": {
+      "auxiliary": false,
+      "key": "win_last_end",
+      "note": "",
+      "ratio": null,
+      "raw": "5/972",
+      "tex": "5/972",
+      "word": null
+    },
+    "win_last_k": {
+      "auxiliary": false,
+      "key": "win_last_k",
+      "note": "",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "win_series": {
+      "auxiliary": false,
+      "key": "win_series",
+      "note": "",
+      "ratio": null,
+      "raw": "6881/1296",
+      "tex": "6881/1296",
+      "word": null
+    },
+    "win_series_rhs": {
+      "auxiliary": false,
+      "key": "win_series_rhs",
+      "note": "",
+      "ratio": null,
+      "raw": "35/6",
+      "tex": "35/6",
+      "word": null
+    },
+    "wit_below_310": {
+      "auxiliary": false,
+      "key": "wit_below_310",
+      "note": "degrees whose certified bound is below 3/10",
+      "ratio": null,
+      "raw": "degree set",
+      "tex": "\\{25,30\\}",
+      "word": null
+    },
+    "wit_below_third": {
+      "auxiliary": false,
+      "key": "wit_below_third",
+      "note": "degrees whose certified bound is below 1/3",
+      "ratio": null,
+      "raw": "degree set",
+      "tex": "\\{5,11,12,15,20,25,30\\}",
+      "word": null
+    },
+    "wit_below_third_count": {
+      "auxiliary": false,
+      "key": "wit_below_third_count",
+      "note": "",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "wit_count": {
+      "auxiliary": false,
+      "key": "wit_count",
+      "note": "",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "wit_degrees": {
+      "auxiliary": false,
+      "key": "wit_degrees",
+      "note": "degrees with real witnesses",
+      "ratio": null,
+      "raw": "degree set",
+      "tex": "\\{4,5,6,8,11,12,15,20,25,30\\}",
+      "word": null
+    },
+    "wit_real_count": {
+      "auxiliary": false,
+      "key": "wit_real_count",
+      "note": "",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "xi_orig4": {
+      "auxiliary": false,
+      "key": "xi_orig4",
+      "note": "",
+      "ratio": null,
+      "raw": "3/700",
+      "tex": "3/700",
+      "word": null
+    },
+    "xi_pol4": {
+      "auxiliary": false,
+      "key": "xi_pol4",
+      "note": "",
+      "ratio": null,
+      "raw": "43/300",
+      "tex": "43/300",
+      "word": null
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+ "schema": "sendov-lean-inventory-v1",
+ "note": "Line counts (newline count), public declaration counts (declarations in axioms.out) and SHA-256 digests of the 18 SendovGap library modules verified in SendovGap/receipt.json.",
+ "files": [
+  {
+   "path": "SendovGap.lean",
+   "lines": 82,
+   "public_decls": 0,
+   "sha256": "bab8decccebc4827fcdbfd94bc17fdbdaa80c930771081a82aadc7798db95e45"
+  },
+  {
+   "path": "SendovGap/Defs.lean",
+   "lines": 174,
+   "public_decls": 26,
+   "sha256": "568b551262a4fbec61442de856db19701e4b3f26821e806e26c32c043829f9d1"
+  },
+  {
+   "path": "SendovGap/Basic.lean",
+   "lines": 1969,
+   "public_decls": 64,
+   "sha256": "abe0201111a2c6e1a3f11800a68ae79c8f41f2bb2060336639edaf218ce0a469"
+  },
+  {
+   "path": "SendovGap/QuarticCert.lean",
+   "lines": 490,
+   "public_decls": 84,
+   "sha256": "a645103b65b34da8e9add2eba70d08693bde143e58f5714821e98d13d05b7a93"
+  },
+  {
+   "path": "SendovGap/CubicAndQuartic.lean",
+   "lines": 3014,
+   "public_decls": 72,
+   "sha256": "9687858a4cedd5b508a9969e33ee0bf6724bddeb7afd40dfa758d16f6735c70c"
+  },
+  {
+   "path": "SendovGap/MillerCert.lean",
+   "lines": 509,
+   "public_decls": 75,
+   "sha256": "804417697fa9f40c3d1ed85236d822407255431a04596b11c09052d6ddf6ae1a"
+  },
+  {
+   "path": "SendovGap/MillerRefutation.lean",
+   "lines": 1455,
+   "public_decls": 60,
+   "sha256": "382f39abf182d3be6699e97f3ec73ae0b138bd45ddc70f9e5154f4dfcf270057"
+  },
+  {
+   "path": "SendovGap/BoundaryAndWindows.lean",
+   "lines": 1346,
+   "public_decls": 40,
+   "sha256": "2249eaf499a2d1cebd100f3dc597148fe04c1960e6a84f17785a31e58159f786"
+  },
+  {
+   "path": "SendovGap/Supporting.lean",
+   "lines": 1436,
+   "public_decls": 8,
+   "sha256": "905708f6eb7c758311e96083d53a4015bc839bd379c22fec6c49a7bdadf97b3b"
+  },
+  {
+   "path": "SendovGap/PackedHorner.lean",
+   "lines": 827,
+   "public_decls": 44,
+   "sha256": "4faba1c915749e4988d6c514149c6135bedf5653ee47e6257f4766993019f899"
+  },
+  {
+   "path": "SendovGap/CompanionAnalytic.lean",
+   "lines": 2228,
+   "public_decls": 66,
+   "sha256": "ab6a9d327cba3b24061b848d073bcd2a2040ad2fcf4ec77b2b798639fd06dca5"
+  },
+  {
+   "path": "SendovGap/CompanionCertA.lean",
+   "lines": 1938,
+   "public_decls": 63,
+   "sha256": "a338cc652c868c27a675c5decb12433d90e9e735bdffc9fc3b8cdfe1664b285e"
+  },
+  {
+   "path": "SendovGap/CompanionCertB.lean",
+   "lines": 2709,
+   "public_decls": 41,
+   "sha256": "89e46efa508a83d5a2407a0a44fa862bc995e90b272e24d8cb4320858e7fa11c"
+  },
+  {
+   "path": "SendovGap/CompanionCertC.lean",
+   "lines": 3537,
+   "public_decls": 35,
+   "sha256": "664e1804ecccc06526d363bc120f6dccc54c72973f56b4f5cae105190f172396"
+  },
+  {
+   "path": "SendovGap/CompanionCertD.lean",
+   "lines": 2375,
+   "public_decls": 22,
+   "sha256": "065572d4f8d8182e28f6958cd22e9f8d428222689d8a621fe649d446231cbc7d"
+  },
+  {
+   "path": "SendovGap/CompanionTwoChannel.lean",
+   "lines": 61,
+   "public_decls": 1,
+   "sha256": "23003714c106e0c6522bdde5d7e03acf36ae741c9e5be86852a8a42913ec58c8"
+  },
+  {
+   "path": "SendovGap/Sanity.lean",
+   "lines": 684,
+   "public_decls": 0,
+   "sha256": "95fe8542b2901c292bcd6eae8285f74896324976ee1d303213f85af9214f1825"
+  },
+  {
+   "path": "SendovGap/Verify.lean",
+   "lines": 1450,
+   "public_decls": 0,
+   "sha256": "1692271e821d05f6f4255cc0b86209536b88796053a41d1101b703f56e8e6576"
+  }
+ ]
+}

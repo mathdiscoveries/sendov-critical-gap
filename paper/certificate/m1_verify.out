@@ -1,0 +1,5 @@
+Theorem 1 (n=4 complex): scalar_polar c=1/6 SOS+Bernstein ok, two-channel upgraded c_4>=11/50
+Theorem 2 (n=4..20 all complex + all-n center window): 17/17 degrees certified (pieces=140, boxes=290, c_4 >= 11/50, c_n >= 1/n on n=5..20)
+Theorem 3 (Gaussian-rational upper bounds & barriers): circle_witnesses=3 interior_3crit=5 n=9_lune_barrier=True
+Theorem 4 (Two-channel boundary threshold c_n^2ch ~ 3/(2n)): 9/9 exact Fraction witness pairs certified
+sha256=1e7981f8ba5214a8eb1e8f0d563fab61834d16a1d836e6a54e13fc4525b22d72
