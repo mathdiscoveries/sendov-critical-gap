@@ -265,6 +265,15 @@ sources:
     location: "arXiv:2611.23039v1 (2026)"
     relationship: background
     note: "Preprint studying higher-derivative analogues of Sendov's conjecture; contextual background cited in the companion paper."
+  - title: "A Positive Answer to Miller's Quadratic Refinement of Sendov's Conjecture"
+    authors:
+      - "J. A. Borrego-Morell"
+    id: "https://arxiv.org/abs/2612.11434"
+    type: paper
+    location: "arXiv:2612.11434v2 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Preprint of 8 December 2026. Theorem 1 claims one positive constant, not given explicitly, for all degrees in Miller's Conjecture 1. Its proof was not checked here, and SendovGap neither proves nor assumes the statement."
 
 related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Complex/Polynomial/GaussLucas.lean"

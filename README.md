@@ -47,6 +47,7 @@ lake build
 - **T. Tao**, *"Sendov's conjecture for sufficiently-high-degree polynomials"* ([doi:10.4310/ACTA.2022.v229.n2.a3](https://doi.org/10.4310/ACTA.2022.v229.n2.a3)) — Acta Math. 229(2) (2022), 347-392. Resolution of Sendov's conjecture for sufficiently large degrees cited as contextual background in the companion paper.
 - **S. An**, *"A scalar optimization proof of Sendov's conjecture with reduced computer assistance"* ([arXiv:2609.04246v1](https://arxiv.org/abs/2609.04246v1)) — Preprint arXiv:2609.04246v1 (2026). Contextual background cited in the companion paper.
 - **M. Ismoilov, Z. Li, K. Rakhimov, C. Tan**, *"Higher-derivative conjectures of Sendov"* ([arXiv:2611.23039](https://arxiv.org/abs/2611.23039)) — Preprint arXiv:2611.23039v1 (2026). Contextual background on higher-derivative Sendov conjectures cited in the companion paper.
+- **J. A. Borrego-Morell**, *"A Positive Answer to Miller's Quadratic Refinement of Sendov's Conjecture"* ([arXiv:2612.11434](https://arxiv.org/abs/2612.11434)) — Preprint arXiv:2612.11434v2 (2026). Theorem 1 claims one positive constant, not given explicitly, for all degrees in Miller's Conjecture 1. Its proof was not checked here, and SendovGap neither proves nor assumes the statement.
 
 ## Provenance and Review Status
 
