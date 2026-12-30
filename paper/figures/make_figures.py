@@ -698,7 +698,6 @@ def architecture_columns(src):
     by_n = src['by_n']
     c4_hi = by_n[4]['c_up']
     n_wit = len(src['wits']) + 1
-    below_third = [w['n'] for w in src['wits'] if w['c_up'] < ONE_THIRD]
     labels = [lab for lab, _ in MAIN_RESULTS]
     compared = {lab for lab, name in MAIN_RESULTS if name is not None}
     uncmp = [lab for lab in labels if lab not in compared]
@@ -748,10 +747,9 @@ def architecture_columns(src):
             f'  {two_channel_threshold(4)} at n = 4',
         ], AMBER_BG, GOLD, DARK_GOLD),
         ('C. Schur–Cohn witnesses over ℤ[i]', [
-            f'Prop 3.1; {n_wit} certified witnesses',
-            f'Thm 1.4: c₅ ≤ {dec(by_n[5]["c_up"], 4, up=True)} < 1/3'
-            f' ({len(below_third)} degrees)',
-            'Thm 1.5: c₂₅, c₃₀ < 3/10',
+            f'Prop 3.1; {n_wit} witnesses in Table 3',
+            f'Table 3: c₅ ≤ {dec(by_n[5]["c_up"], 4, up=True)} < 1/3',
+            'Table 3: c₂₅, c₃₀ < 3/10',
             'Thm 1.6: separation chain',
             'Thm 1.7: nonreal witness, n = 12',
         ], RED_BG, RED, RED),
@@ -998,7 +996,8 @@ def check_two_channel_set(c, pieces, defeat, eps, d_orig, d_pol):
     w_org = float(origin_slack(c, w_e, w_d))
     w_in = w_pol >= 0.0 and w_org >= 0.0
     notes.append(f'Prop 2.9 witness (a, x) = ({defeat["a"]}, '
-                 f'{defeat["x_tilde"]}): polar integral - 1 = {w_pol:.4e}, '
+                 f'{defeat["x_tilde"]}): double-precision estimates, '
+                 f'polar integral - 1 = {w_pol:.4e}, '
                  f'origin slack {w_org:.4e}, '
                  f'{"inside" if w_in else "OUTSIDE"}')
     if not w_in:
@@ -1187,8 +1186,8 @@ def make_schur_cohn_witnesses(outpath, src, dpi):
         (h['exact'], '$c_2 = 1/2$ (Miller); $c_3 = 1/3$ (Thm 1.1)'),
         (h['c4'], 'Thm 1.3: $31/100 \\leq c_4 \\leq '
          f'{dec(c4_hi, 4, up=True)}$'),
-        (h['up'], 'Thms 1.4–1.6: upper bounds'),
-        (h['up310'], 'upper bounds below 3/10 (Thm 1.5)'),
+        (h['up'], 'Table 3 upper bounds'),
+        (h['up310'], 'Table 3 upper bounds below 3/10'),
         (h['qi'], 'Thm 1.7: nonreal witness, $n = 12$'),
         (h['py'], 'Prop 3.2: lower bounds (Python)'),
         (h['2ch'], 'Thm 1.8: two-channel ceiling'),
