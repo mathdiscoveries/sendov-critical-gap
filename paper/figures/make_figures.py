@@ -1048,7 +1048,8 @@ def make_quartic_certificate(outpath, src, dpi):
 
     # (b) boundary zoom: the finite-eps two-channel set against the
     # golden cuts. The rays are the eps -> 0 limiting slopes of
-    # Proposition 4.2; the shading is where both inequalities hold.
+    # Proposition 4.1 used in Proposition 4.2. Shading marks the region
+    # where both inequalities hold.
     eps = np.linspace(1e-4, 0.142, 400)
     d_orig, d_pol, faults = two_channel_set(C4_LOWER_F, eps, 0.06)
     notes, more = check_two_channel_set(C4_LOWER_F, pieces, src['defeat'],

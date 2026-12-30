@@ -1,4 +1,4 @@
-"""Exact recomputation of every computed number in the Sendov critical-gap preprint.
+"""Exact certificate calculations and selected counts for the Sendov critical gap.
 
 The script reads the local files under `data/`, `trust-boundary.json` and
 `certificate/m1_receipt.json`, and re-derives each certificate in
@@ -9,17 +9,25 @@ The script reads the local files under `data/`, `trust-boundary.json` and
 * the cubic identity and sharpness family (Theorem 1.1);
 * the quartic scalar identity and P_6 (Theorem 1.2);
 * all twelve pieces of the c_4 >= 31/100 partition, with every Bernstein
-  check, and the two-channel defeat witness (Theorem 2);
+  check, and the two-channel defeat witness (calculation group 2);
 * all eleven Q[i] witnesses: exact antiderivative, Schur-Cohn open-disk
-  recursion, critical radius and upper bound (Theorem 3);
+  recursion, critical radius and upper bound (calculation group 3);
 * the two-channel ceilings for 3 <= n <= 100, Gauss-Lucas identities, Cohn
-  SC2 sign flips, the Borcea cap family and the centre windows (Theorems 4
-  and 5);
+  SC2 sign flips, the Borcea cap family and the centre windows (calculation
+  groups 4 and 5);
 * the tallies of the companion Python certificates and of the Lean
   receipts (the full Proposition 3.2 positivity replay is
   `certificate/m1_verify.py`).
 
-Every quantity printed in the manuscript is emitted through `Emitter`.
+Emitter records the quantities computed here. Section 1.3 reports the 90
+sanity theorems and 19 selected hypothesis witnesses directly from Sanity.lean
+and trust-boundary.json, respectively.
+
+The 18 hashes in data/lean_inventory.json describe the archived snapshot in
+data/lean_receipt.json (sources_sha256 below). For the verification closure
+of this edition see trust-boundary.json.
+
+    669b4d1c29113d45075196ef9ec042e2190f42fa790dea9773eb5926749a3c69
 """
 
 # Standard Library
@@ -450,7 +458,7 @@ def quartic_scalar_section(em):
 
 
 # ---------------------------------------------------------------------------
-# Theorem 2: the twelve-piece certificate for c_4 >= 31/100
+# Calculation group 2: the twelve-piece certificate for c_4 >= 31/100
 # ---------------------------------------------------------------------------
 
 
@@ -811,7 +819,7 @@ def quartic_section(em, certs, witness_c4_up):
 
 
 # ---------------------------------------------------------------------------
-# Theorem 3: exact Q[i] witnesses and the Schur-Cohn recursion
+# Calculation group 3: exact Q[i] witnesses and the Schur-Cohn recursion
 # ---------------------------------------------------------------------------
 
 
@@ -1048,7 +1056,7 @@ def witness_section(em, certs, m1):
 
 
 # ---------------------------------------------------------------------------
-# Theorem 4: barriers
+# Calculation group 4: barriers
 # ---------------------------------------------------------------------------
 
 
@@ -1230,7 +1238,7 @@ def barrier_section(em):
 
 
 # ---------------------------------------------------------------------------
-# Theorem 5: centre windows
+# Calculation group 5: centre windows
 # ---------------------------------------------------------------------------
 
 

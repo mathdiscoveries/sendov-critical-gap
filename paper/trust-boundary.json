@@ -2236,7 +2236,7 @@
       "decl": "SendovGap.twoChannelBdryThreshold_lt_three_over_two_n",
       "applicability": "instantiable",
       "assumptions_plain": "Natural number n with 3 <= n.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "SendovGap.Sanity.twoChannelBdryThreshold_lt_three_over_two_n_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2246,7 +2246,7 @@
       "decl": "SendovGap.polar_strictly_implies_gt_xtGL",
       "applicability": "instantiable",
       "assumptions_plain": "Natural m >= 1; reals 0 < a < 1, R > 0, xt; -1 <= xtGL a R; -1 <= xt; 1 <= integral over [0,1] of polarQuad a R xt t ^ (m/2).",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "SendovGap.Sanity.polar_strictly_implies_gt_xtGL_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2256,7 +2256,7 @@
       "decl": "SendovGap.sc2SingleClusterMargin_tendsto_slope",
       "applicability": "instantiable",
       "assumptions_plain": "Natural n >= 4 and real c < 1/2; the limit is taken as eps -> 0 from the right.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "SendovGap.Sanity.sc2SingleClusterMargin_tendsto_slope_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2266,7 +2266,7 @@
       "decl": "SendovGap.borcea_two_variance_cannot_exceed_inv_n",
       "applicability": "instantiable",
       "assumptions_plain": "Natural n >= 3 and real c with 1/n < c.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "SendovGap.Sanity.borcea_two_variance_cannot_exceed_inv_n_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2276,7 +2276,7 @@
       "decl": "SendovGap.center_window_inv_n",
       "applicability": "instantiable",
       "assumptions_plain": "Natural n >= 2; HasUnitDiskRoots p n a; a <= 1/n.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "SendovGap.Sanity.center_window_inv_n_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2286,7 +2286,7 @@
       "decl": "SendovGap.center_window_nat_log",
       "applicability": "instantiable",
       "assumptions_plain": "Natural n >= 6; HasUnitDiskRoots p n a; a <= Nat.log 3 (n / 2) / (2 n) with natural-number division n / 2.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "SendovGap.Sanity.center_window_nat_log_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2296,7 +2296,7 @@
       "decl": "SendovGap.isValidSendovGapConst_iff_le_sendovGapConst",
       "applicability": "instantiable",
       "assumptions_plain": "Natural n >= 2.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "SendovGap.Sanity.isValidSendovGapConst_iff_le_sendovGapConst_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2306,7 +2306,7 @@
       "decl": "SendovGap.polar_channel_P_R",
       "applicability": "instantiable",
       "assumptions_plain": "Natural m >= 1; reals 0 < a < 1 and R > 0; z, w : Fin m -> C; p = (X - a) prod (X - z k); derivative p = (m+1) prod (X - w j); |z k| <= 1; R <= |w j - a|.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "SendovGap.Sanity.polar_channel_P_R_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2316,7 +2316,7 @@
       "decl": "SendovGap.origin_channel_exact",
       "applicability": "instantiable",
       "assumptions_plain": "Natural m >= 2; reals 0 < a < R <= 1; z, w : Fin m -> C; p = (X - a) prod (X - z k); derivative p = (m+1) prod (X - w j); |z k| <= 1; R <= |w j - a|.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "SendovGap.Sanity.origin_channel_exact_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2326,7 +2326,7 @@
       "decl": "SendovGap.origin_channel_tangent_elim",
       "applicability": "instantiable",
       "assumptions_plain": "Reals A, B, xt, yt, P, cJ with xt^2 + yt^2 <= 1, 0 <= P <= 1, 0 <= A, 0 <= B, 0 < A - B, 0 <= cJ and 2 cJ <= A - B.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "SendovGap.Sanity.origin_channel_tangent_elim_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2336,7 +2336,7 @@
       "decl": "SendovGap.cohn_SC2_general",
       "applicability": "instantiable",
       "assumptions_plain": "Natural m and z : Fin m -> C with |z j| <= 1 for every j.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "SendovGap.Sanity.cohn_SC2_general_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2346,7 +2346,7 @@
       "decl": "SendovGap.quartic_golden_identity",
       "applicability": "instantiable",
       "assumptions_plain": "Real a and R > 0; z, w : Fin 3 -> C; p = (X - a) prod (X - z k); derivative p = 4 prod (X - w j); |z k| <= 1; R <= |w j - a|.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "SendovGap.Sanity.quartic_golden_identity_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2356,7 +2356,7 @@
       "decl": "SendovGap.quartic_polar_secant_majorant",
       "applicability": "instantiable",
       "assumptions_plain": "Reals 0 < a < 1, R > 0, -1 <= xt <= 1; 1 <= integral over [0,1] of polarQuad a R xt t ^ (3/2).",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "SendovGap.Sanity.quartic_polar_secant_majorant_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2376,7 +2376,7 @@
       "decl": "SendovGap.quartic_scalar_polar_sharp_one_sixth",
       "applicability": "instantiable",
       "assumptions_plain": "Real c with 1/6 < c.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "SendovGap.Sanity.quartic_scalar_polar_sharp_one_sixth_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2386,7 +2386,7 @@
       "decl": "SendovGap.schurCohn_step_open_disk",
       "applicability": "instantiable",
       "assumptions_plain": "Natural d >= 1; complex polynomials p, q with natDegree p <= d, |coeff 0| < |coeff d| and X q = conj(p_d) p - p_0 polyRev d p; every root of q has norm < 1.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "SendovGap.Sanity.schurCohn_step_open_disk_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2404,7 +2404,7 @@
       "decl": "SendovGap.xiOrig_lt_xiPol_iff",
       "applicability": "instantiable",
       "assumptions_plain": "Natural n >= 3 and real c.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "SendovGap.Sanity.xiOrig_lt_xiPol_iff_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2414,7 +2414,7 @@
       "decl": "SendovGap.two_channel_boundary_feasible",
       "applicability": "instantiable",
       "assumptions_plain": "Natural n >= 4 and real c with twoChannelBdryThreshold n < c <= 1.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "SendovGap.Sanity.two_channel_boundary_feasible_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2424,7 +2424,7 @@
       "decl": "SendovGap.sc2_single_cluster_eliminates_below_one_third",
       "applicability": "instantiable",
       "assumptions_plain": "Natural n >= 4 and real c < 1/3.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "SendovGap.Sanity.sc2_single_cluster_eliminates_below_one_third_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -2436,7 +2436,7 @@
       "assumptions_plain": "Natural n >= 2 and hypothesis hBorcea: for every p, a with HasUnitDiskRoots p n a and every root listing z with p = prod (X - z k), some critical point zeta has |zeta - a|^2 <= rootTwoVarianceSq z.",
       "witness_status": "n/a",
       "witness_decl": "",
-      "carrier_status": "pending_replay",
+      "carrier_status": "verified",
       "carrier_witness_decl": "SendovGap.Sanity.borcea_two_variance_implies_inv_n_nonvacuous"
     },
     {
@@ -2444,7 +2444,7 @@
       "decl": "SendovGap.quarter_window_third_inv_n",
       "applicability": "instantiable",
       "assumptions_plain": "Natural n >= 3 and real a with 0 <= a <= 1/(2n).",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "SendovGap.Sanity.quarter_window_third_inv_n_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
