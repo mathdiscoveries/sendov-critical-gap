@@ -47,17 +47,6 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 177,
-      "kind": "nat_truncating_sub",
-      "declaration": "SendovGap.borceaCapRoots",
-      "snippet": "| j => if j % 2 = 1 then 1 else -1",
-      "details": [],
-      "sources": [
-        "static"
-      ]
-    },
-    {
-      "file": "Challenge.lean",
       "line": 167,
       "kind": "division_operator",
       "declaration": "SendovGap.borceaEvenOmega",
@@ -1463,60 +1452,68 @@
     "schema_version": 2,
     "strict": true,
     "kernel_bound": true,
-    "total_claims": 46,
+    "total_claims": 47,
     "exact_lean_claims": 46,
-    "lean_coverage_pct": 100.0,
+    "lean_coverage_pct": 97.9,
     "counts_by_fidelity": {
       "exact": 46,
       "weaker": 0,
       "different": 0,
-      "unformalized": 0
+      "unformalized": 1
     },
-    "errors": []
+    "errors": [],
+    "unformalized_claims": [
+      {
+        "claim_id": "C30",
+        "fidelity": "unformalized",
+        "outside_lean_class": "external_literature_not_in_mathlib",
+        "outside_lean_barrier": "M. J. Miller (2005), A quadratic approximation to the Sendov radius near the unit circle, Theorem 1 with the Section 2 table, supplies the expansion r₄(a) = 1 − (1 − a)/3 + O((1 − a)²) near 1. The package lacks this literature input and the resulting limiting upper bound for the interior ratio."
+      }
+    ]
   },
   "target": "SendovGap",
   "spec_file": "Challenge.lean",
   "sanity_file": "SendovGap/Sanity.lean",
   "source_files": 18,
-  "sources_sha256": "fcf5807615513f4096255cd584fd4b75ad3747de67980385f78247718e2fc59b",
+  "sources_sha256": "f41646eef918bdc6560f3e9f470de3196a1143ab58ffc4a70777acce4230967b",
   "per_file_sha256": {
-    "SendovGap.lean": "bab8decccebc4827fcdbfd94bc17fdbdaa80c930771081a82aadc7798db95e45",
-    "SendovGap/Basic.lean": "abe0201111a2c6e1a3f11800a68ae79c8f41f2bb2060336639edaf218ce0a469",
-    "SendovGap/BoundaryAndWindows.lean": "2249eaf499a2d1cebd100f3dc597148fe04c1960e6a84f17785a31e58159f786",
-    "SendovGap/CompanionAnalytic.lean": "ab6a9d327cba3b24061b848d073bcd2a2040ad2fcf4ec77b2b798639fd06dca5",
-    "SendovGap/CompanionCertA.lean": "a338cc652c868c27a675c5decb12433d90e9e735bdffc9fc3b8cdfe1664b285e",
-    "SendovGap/CompanionCertB.lean": "89e46efa508a83d5a2407a0a44fa862bc995e90b272e24d8cb4320858e7fa11c",
-    "SendovGap/CompanionCertC.lean": "664e1804ecccc06526d363bc120f6dccc54c72973f56b4f5cae105190f172396",
-    "SendovGap/CompanionCertD.lean": "065572d4f8d8182e28f6958cd22e9f8d428222689d8a621fe649d446231cbc7d",
-    "SendovGap/CompanionTwoChannel.lean": "23003714c106e0c6522bdde5d7e03acf36ae741c9e5be86852a8a42913ec58c8",
-    "SendovGap/CubicAndQuartic.lean": "9687858a4cedd5b508a9969e33ee0bf6724bddeb7afd40dfa758d16f6735c70c",
-    "SendovGap/Defs.lean": "568b551262a4fbec61442de856db19701e4b3f26821e806e26c32c043829f9d1",
-    "SendovGap/MillerCert.lean": "804417697fa9f40c3d1ed85236d822407255431a04596b11c09052d6ddf6ae1a",
-    "SendovGap/MillerRefutation.lean": "382f39abf182d3be6699e97f3ec73ae0b138bd45ddc70f9e5154f4dfcf270057",
-    "SendovGap/PackedHorner.lean": "4faba1c915749e4988d6c514149c6135bedf5653ee47e6257f4766993019f899",
-    "SendovGap/QuarticCert.lean": "a645103b65b34da8e9add2eba70d08693bde143e58f5714821e98d13d05b7a93",
-    "SendovGap/Sanity.lean": "a2e642e1abe4834ae2e2ef495ae243a231c66db13d3b4a78551fa4a1249d72d8",
-    "SendovGap/Supporting.lean": "905708f6eb7c758311e96083d53a4015bc839bd379c22fec6c49a7bdadf97b3b",
+    "SendovGap.lean": "319920296978440834bc0dbb8b6d2809bb592df099d9f392e2dce74abc4ccd7d",
+    "SendovGap/Basic.lean": "a9a41ac4b662ddc2d4e46abeafe99edd448acccfd214ae5c07c9b6e798e5b52b",
+    "SendovGap/BoundaryAndWindows.lean": "fd4e58ed566f54311bd143a0e9bbbac6795d72033471b6b8c7d9e9076e955665",
+    "SendovGap/CompanionAnalytic.lean": "b065ebdbfe3f216b9c0448e38d7410e0df819b62f6980fa642b5d5f8f27b35d1",
+    "SendovGap/CompanionCertA.lean": "089f672c69e4901130edd01cfa491922345db1c08b0560950bb3169505b1bc34",
+    "SendovGap/CompanionCertB.lean": "4fb3e395600fe1afa58ee64786e9211b0585b5c8adac7cd76699cff5bc31d734",
+    "SendovGap/CompanionCertC.lean": "24eeb533b9e46bb48c101a3392438f3ced4b2cccdc1372a4ac30d3077d0787cd",
+    "SendovGap/CompanionCertD.lean": "4c0528b69397e5c7a478ac9866bc33d6dfe89c2580ebfbb59a656c633207b98d",
+    "SendovGap/CompanionTwoChannel.lean": "f28c6f5e1edc04c68457a2187a250353e7c4445a29ff334020d4d88ca94e480c",
+    "SendovGap/CubicAndQuartic.lean": "67e05249902089d60d7825a59460e38c55e4450f9801ebb76986db32c800bb25",
+    "SendovGap/Defs.lean": "c61c63868311697034ffe94187d7368ff75ac905717d2332adc9ba142b9dc960",
+    "SendovGap/MillerCert.lean": "6cab3ecc6be58df826f7c1a4d4cc284f4deea0dc2444adfa25c757df52fa06f1",
+    "SendovGap/MillerRefutation.lean": "f9ec46d91fd54ee36170c3df9dd06d881342d151ae473de0de0e33e8b099251a",
+    "SendovGap/PackedHorner.lean": "f019ead975c745a84c2349117b2053c4a67cc03521e5a36326488c6880ba5a4d",
+    "SendovGap/QuarticCert.lean": "25c7dde6845a408c29ed3422c8b95fcef027360c1b3673f76477ea942f408b62",
+    "SendovGap/Sanity.lean": "e7809f18bf435080a81c0c714e81ced773e5536485bc956676ef78e49248fdfb",
+    "SendovGap/Supporting.lean": "9d66a30719cf9bc15109f8f31241fd75efa93995ac59bc569c57fdf2f3694591",
     "SendovGap/Verify.lean": "3cd4faf726a5b08a107d0d6971568b3d314122daf2a15f37659d033663142e1a"
   },
   "inputs_sha256": {
     "SendovGap/Verify.lean": "3cd4faf726a5b08a107d0d6971568b3d314122daf2a15f37659d033663142e1a",
-    "SendovGap.lean": "bab8decccebc4827fcdbfd94bc17fdbdaa80c930771081a82aadc7798db95e45",
-    "SendovGap/Basic.lean": "abe0201111a2c6e1a3f11800a68ae79c8f41f2bb2060336639edaf218ce0a469",
-    "SendovGap/BoundaryAndWindows.lean": "2249eaf499a2d1cebd100f3dc597148fe04c1960e6a84f17785a31e58159f786",
-    "SendovGap/CompanionAnalytic.lean": "ab6a9d327cba3b24061b848d073bcd2a2040ad2fcf4ec77b2b798639fd06dca5",
-    "SendovGap/CompanionCertA.lean": "a338cc652c868c27a675c5decb12433d90e9e735bdffc9fc3b8cdfe1664b285e",
-    "SendovGap/CompanionCertB.lean": "89e46efa508a83d5a2407a0a44fa862bc995e90b272e24d8cb4320858e7fa11c",
-    "SendovGap/CompanionCertC.lean": "664e1804ecccc06526d363bc120f6dccc54c72973f56b4f5cae105190f172396",
-    "SendovGap/CompanionCertD.lean": "065572d4f8d8182e28f6958cd22e9f8d428222689d8a621fe649d446231cbc7d",
-    "SendovGap/CompanionTwoChannel.lean": "23003714c106e0c6522bdde5d7e03acf36ae741c9e5be86852a8a42913ec58c8",
-    "SendovGap/CubicAndQuartic.lean": "9687858a4cedd5b508a9969e33ee0bf6724bddeb7afd40dfa758d16f6735c70c",
-    "SendovGap/Defs.lean": "568b551262a4fbec61442de856db19701e4b3f26821e806e26c32c043829f9d1",
-    "SendovGap/MillerCert.lean": "804417697fa9f40c3d1ed85236d822407255431a04596b11c09052d6ddf6ae1a",
-    "SendovGap/MillerRefutation.lean": "382f39abf182d3be6699e97f3ec73ae0b138bd45ddc70f9e5154f4dfcf270057",
-    "SendovGap/PackedHorner.lean": "4faba1c915749e4988d6c514149c6135bedf5653ee47e6257f4766993019f899",
-    "SendovGap/QuarticCert.lean": "a645103b65b34da8e9add2eba70d08693bde143e58f5714821e98d13d05b7a93",
-    "SendovGap/Supporting.lean": "905708f6eb7c758311e96083d53a4015bc839bd379c22fec6c49a7bdadf97b3b",
+    "SendovGap.lean": "319920296978440834bc0dbb8b6d2809bb592df099d9f392e2dce74abc4ccd7d",
+    "SendovGap/Basic.lean": "a9a41ac4b662ddc2d4e46abeafe99edd448acccfd214ae5c07c9b6e798e5b52b",
+    "SendovGap/BoundaryAndWindows.lean": "fd4e58ed566f54311bd143a0e9bbbac6795d72033471b6b8c7d9e9076e955665",
+    "SendovGap/CompanionAnalytic.lean": "b065ebdbfe3f216b9c0448e38d7410e0df819b62f6980fa642b5d5f8f27b35d1",
+    "SendovGap/CompanionCertA.lean": "089f672c69e4901130edd01cfa491922345db1c08b0560950bb3169505b1bc34",
+    "SendovGap/CompanionCertB.lean": "4fb3e395600fe1afa58ee64786e9211b0585b5c8adac7cd76699cff5bc31d734",
+    "SendovGap/CompanionCertC.lean": "24eeb533b9e46bb48c101a3392438f3ced4b2cccdc1372a4ac30d3077d0787cd",
+    "SendovGap/CompanionCertD.lean": "4c0528b69397e5c7a478ac9866bc33d6dfe89c2580ebfbb59a656c633207b98d",
+    "SendovGap/CompanionTwoChannel.lean": "f28c6f5e1edc04c68457a2187a250353e7c4445a29ff334020d4d88ca94e480c",
+    "SendovGap/CubicAndQuartic.lean": "67e05249902089d60d7825a59460e38c55e4450f9801ebb76986db32c800bb25",
+    "SendovGap/Defs.lean": "c61c63868311697034ffe94187d7368ff75ac905717d2332adc9ba142b9dc960",
+    "SendovGap/MillerCert.lean": "6cab3ecc6be58df826f7c1a4d4cc284f4deea0dc2444adfa25c757df52fa06f1",
+    "SendovGap/MillerRefutation.lean": "f9ec46d91fd54ee36170c3df9dd06d881342d151ae473de0de0e33e8b099251a",
+    "SendovGap/PackedHorner.lean": "f019ead975c745a84c2349117b2053c4a67cc03521e5a36326488c6880ba5a4d",
+    "SendovGap/QuarticCert.lean": "25c7dde6845a408c29ed3422c8b95fcef027360c1b3673f76477ea942f408b62",
+    "SendovGap/Supporting.lean": "9d66a30719cf9bc15109f8f31241fd75efa93995ac59bc569c57fdf2f3694591",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "66243548c13a4874316a736c9eab8aac63a72d6cf1f23d62fb161e518d9ac681"
   },
@@ -1536,7 +1533,7 @@
       "unclosed_string": false
     },
     "SendovGap/Basic.lean": {
-      "code_sha256": "bb4a4367facc39214450f36de5f49798442fd4ad28093d7a06aa134e3a609083",
+      "code_sha256": "c30185d0442e825c7902a95b35341120bbd2974cfafce56796cec111f800a016",
       "code_lines": 1789,
       "doc_slots": [
         [
@@ -1805,7 +1802,7 @@
       "unclosed_string": false
     },
     "SendovGap/BoundaryAndWindows.lean": {
-      "code_sha256": "f9c80a706ec64fc9392c6c448490f0f40e7d3c228a2eec7437ce553e35650177",
+      "code_sha256": "d2edaf2a386c8ffe95968d7f2fdee306e8c10fbfefea8e637a1c212bc9c70b7b",
       "code_lines": 1185,
       "doc_slots": [
         [
@@ -1974,7 +1971,7 @@
       "unclosed_string": false
     },
     "SendovGap/CompanionAnalytic.lean": {
-      "code_sha256": "f5c7c015b1ec75ccdc4d409f74120ecc860ca636ec1242cd8814bf80b32c4042",
+      "code_sha256": "0e2cca13ed579c6fcb286b61f3f6d6b2bcb1a3e536e61ff2b5feb038846b0623",
       "code_lines": 2047,
       "doc_slots": [
         [
@@ -2188,7 +2185,7 @@
       "unclosed_string": false
     },
     "SendovGap/CompanionCertA.lean": {
-      "code_sha256": "6f312faf90eeafe4b23b333241527e86e5972449325d29ce8acd4fe81691dc6f",
+      "code_sha256": "f8b315f55e21daac61cde07f376c1658d5536b5821adeb8a0198e8c47bcef9d3",
       "code_lines": 1784,
       "doc_slots": [
         [
@@ -2282,7 +2279,7 @@
       "unclosed_string": false
     },
     "SendovGap/CompanionCertB.lean": {
-      "code_sha256": "3ab44b7c736e8d835a4084dc15dad1dc707298217ea418a1fad0c032f041c3ef",
+      "code_sha256": "92de2aa9f375d8aec20b5737fec16d49caf5bbe817b77bbc7ee36b6402b8afdf",
       "code_lines": 2603,
       "doc_slots": [
         [
@@ -2336,7 +2333,7 @@
       "unclosed_string": false
     },
     "SendovGap/CompanionCertC.lean": {
-      "code_sha256": "a25a36c76da4250a1962cb87879ae7d2a4a807afba48a8809c6cc266c0766587",
+      "code_sha256": "a9351a91688e9e5b95f2dd9982c569832199b246f989f71105bf489ccb2b59b7",
       "code_lines": 3444,
       "doc_slots": [
         [
@@ -2380,7 +2377,7 @@
       "unclosed_string": false
     },
     "SendovGap/CompanionCertD.lean": {
-      "code_sha256": "54155d4bc504dbcebe2d357f60adb7b63937302a64c90a12c7df03c94b57db93",
+      "code_sha256": "197d63ec27df7eebf58b62300850a0aea49f923a2821270b75837239a73aba24",
       "code_lines": 2309,
       "doc_slots": [
         [
@@ -2414,7 +2411,7 @@
       "unclosed_string": false
     },
     "SendovGap/CompanionTwoChannel.lean": {
-      "code_sha256": "b5c5aa75bb5c6ba5e4b8d901e8c52efe6fae2e006cbc45c520db2b95236dd62e",
+      "code_sha256": "32ad41f095f924b507d31b16e037bce5c90ced5565fe332c0c04d5ca8e203f91",
       "code_lines": 31,
       "doc_slots": [
         [
@@ -2433,7 +2430,7 @@
       "unclosed_string": false
     },
     "SendovGap/CubicAndQuartic.lean": {
-      "code_sha256": "1f39c51739cc1244ae6a7a3adaa74d33eff955851242c03f3dbc359effcc1fff",
+      "code_sha256": "5315a5163b1c67484eb18122f028e70f1fdb2d5fea6134c5b73d71183cf4d0b0",
       "code_lines": 2837,
       "doc_slots": [
         [
@@ -2781,7 +2778,7 @@
       "unclosed_string": false
     },
     "SendovGap/MillerCert.lean": {
-      "code_sha256": "3a4a83b16d044cda0b997aabf48ed79b95673f6bc0c489bc45553519aea2c818",
+      "code_sha256": "1d26556b708bbc29326c19a10e90862ca7f9826c342963b6ea79a11661941293",
       "code_lines": 401,
       "doc_slots": [
         [
@@ -2880,7 +2877,7 @@
       "unclosed_string": false
     },
     "SendovGap/MillerRefutation.lean": {
-      "code_sha256": "ec06e760720a53ea9f770474dbe10f029bfb08f8141122613cdffaa765d9bd77",
+      "code_sha256": "572653ffefabab41528ceee6a7c81918780265b6c1686e2073e0ab2d27f7dc4e",
       "code_lines": 1292,
       "doc_slots": [
         [
@@ -3039,7 +3036,7 @@
       "unclosed_string": false
     },
     "SendovGap/PackedHorner.lean": {
-      "code_sha256": "4346ffca6e2d00163c505ca90a7ff1efd1d48197bea94d58170fde6c97535b58",
+      "code_sha256": "11a0e5903e2e7378fa33205f53ad33f3049cc0e6125860734a82a8ec8c7c3e53",
       "code_lines": 707,
       "doc_slots": [
         [
@@ -3188,7 +3185,7 @@
       "unclosed_string": false
     },
     "SendovGap/QuarticCert.lean": {
-      "code_sha256": "0787be233f69c05f1dc96284d6a8234b83f1348f835cae33df0b5daa3aae4b8e",
+      "code_sha256": "9ca9659d2b86c5065e1b3227b9670cc9299f9e0ff2080d9194862affc000441e",
       "code_lines": 362,
       "doc_slots": [
         [
@@ -3372,7 +3369,7 @@
       "unclosed_string": false
     },
     "SendovGap/Sanity.lean": {
-      "code_sha256": "d15dac447aaa0e5088e618c25f7666749fb3c618fe28f553feb0cfe94696a5a1",
+      "code_sha256": "f4ef9fe0a7d6c515e5667212a9687230dad8692d76a970f71d9d5be192a36a65",
       "code_lines": 562,
       "doc_slots": [
         [
@@ -3401,7 +3398,7 @@
       "unclosed_string": false
     },
     "SendovGap/Supporting.lean": {
-      "code_sha256": "6405954b713b7d573de371dc741f18ccc86c37d6fa7ffe919dd3d55de217d1ad",
+      "code_sha256": "6351afd18f70be4c4e13f47a7171353009d1e6fd33b0ba58951e2f50c8ef9ce0",
       "code_lines": 1348,
       "doc_slots": [
         [
@@ -4311,11 +4308,15 @@
       "SendovGap.companion_valid_n20": "SendovGap.IsValidSendovGapConst 20 (1 / 20)",
       "SendovGap.companion_two_channel_bounds_4_to_20": "And (SendovGap.IsValidSendovGapConst 4 (11 / 50))   (∀ (n : Nat), instLENat.le 5 n → instLENat.le n 20 → SendovGap.IsValidSendovGapConst n (instHDiv.hDiv 1 n.cast))"
     },
+    "verify_axiom_queries_count": 701,
     "trusted_definition_surface": [
       "SendovGap.SPoly.den (SendovGap.QuarticCert)"
     ],
     "custom_definition_count": 1,
-    "spec_comparator_checked": 74,
+    "spec_comparator_checked": 79,
+    "spec_comparator_theorems_checked": 46,
+    "spec_comparator_definitions_checked": 33,
+    "spec_helpers_compared": [],
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -4465,6 +4466,54 @@
       "SendovGap.two_channel_boundary_feasible": 5,
       "SendovGap.quarter_window_third_inv_n": 5,
       "SendovGap.companion_two_channel_bounds_4_to_20": 0
+    },
+    "witness_coverage": {
+      "SendovGap.gauss_lucas_unit_disk": "required",
+      "SendovGap.satisfiesSendovGap_zero": "required",
+      "SendovGap.satisfiesSendovGap_one": "required",
+      "SendovGap.cubic_sendov_gap_one_third": "required",
+      "SendovGap.cubic_sendov_gap_le_one_third": "required",
+      "SendovGap.cubic_sendov_gap_exact": "inapplicable",
+      "SendovGap.quartic_sendov_gap_one_sixth": "required",
+      "SendovGap.quartic_sendov_gap_31_100": "required",
+      "SendovGap.miller_upper_n4": "required",
+      "SendovGap.miller_upper_n5": "required",
+      "SendovGap.miller_upper_n6": "required",
+      "SendovGap.miller_upper_n8": "required",
+      "SendovGap.miller_upper_n11": "required",
+      "SendovGap.miller_upper_n12": "required",
+      "SendovGap.miller_upper_n15": "required",
+      "SendovGap.miller_upper_n20": "required",
+      "SendovGap.miller_upper_n25": "required",
+      "SendovGap.miller_upper_n30": "required",
+      "SendovGap.miller_nonconj_qi_n12": "inapplicable",
+      "SendovGap.refute_universal_one_third": "inapplicable",
+      "SendovGap.refute_miller_2004_three_tenths": "inapplicable",
+      "SendovGap.quartic_two_sided_sandwich": "inapplicable",
+      "SendovGap.unconditional_separation_c30_lt_3_10_lt_31_100_le_c4": "inapplicable",
+      "SendovGap.center_window_inv_n": "required",
+      "SendovGap.center_window_log": "required",
+      "SendovGap.center_window_nat_log": "required",
+      "SendovGap.twoChannelBdryThreshold_lt_three_over_two_n": "required",
+      "SendovGap.polar_strictly_implies_gt_xtGL": "required",
+      "SendovGap.sc2SingleClusterMargin_tendsto_slope": "required",
+      "SendovGap.sc2_single_cluster_eliminates_below_one_third": "required",
+      "SendovGap.borcea_two_variance_cannot_exceed_inv_n": "required",
+      "SendovGap.polar_channel_P_R": "required",
+      "SendovGap.origin_channel_exact": "required",
+      "SendovGap.origin_channel_tangent_elim": "required",
+      "SendovGap.cohn_SC2_general": "required",
+      "SendovGap.quartic_golden_identity": "required",
+      "SendovGap.quartic_polar_secant_majorant": "required",
+      "SendovGap.quartic_two_channel_defeat_witness": "inapplicable",
+      "SendovGap.schurCohn_step_open_disk": "required",
+      "SendovGap.xiOrig_lt_xiPol_iff": "required",
+      "SendovGap.borcea_two_variance_implies_inv_n": "required",
+      "SendovGap.isValidSendovGapConst_iff_le_sendovGapConst": "required",
+      "SendovGap.quartic_scalar_polar_sharp_one_sixth": "required",
+      "SendovGap.two_channel_boundary_feasible": "required",
+      "SendovGap.quarter_window_third_inv_n": "required",
+      "SendovGap.companion_two_channel_bounds_4_to_20": "inapplicable"
     },
     "nonvacuity": {
       "SendovGap.gauss_lucas_unit_disk": "∃ (p : Polynomial ℂ) (n : ℕ) (a : ℝ) (_ : SendovGap.HasUnitDiskRoots p n a) (w : ℂ) (_ : (Polynomial.derivative p).IsRoot w), True",

@@ -114,34 +114,34 @@ noncomputable def xiOrig (n : ℕ) (c : ℝ) : ℝ :=
 noncomputable def xtGL (a R : ℝ) : ℝ :=
   (R ^ 2 + a ^ 2 - 1) / (((2 : ℕ) : ℝ) * a * R)
 
-/-- Single-cluster boundary test polynomial `p(z) = (z + (R - a))^n - R^n`,
-whose `n - 1` critical points all coincide at `a - R`. -/
+/-- Single-cluster boundary test polynomial `p(z) = (z + (R - a))^n - R^n`.
+For `n ≥ 2`, the derivative has `n - 1` zeros counted with multiplicity, all at `a - R`. For `n = 0`, the polynomial is zero. -/
 noncomputable def singleClusterPoly (n : ℕ) (a R : ℝ) : Polynomial ℂ :=
   (X + C ((R - a : ℝ) : ℂ)) ^ n - C ((R ^ n : ℝ) : ℂ)
 
-/-- Constant term `Q(0)` of the cofactor `Q(z) = singleClusterPoly n (1 - ε) R / (z - a)`. -/
+/-- For `n ≥ 2` and `a = 1 - ε ≠ 0`, the constant term of `Q(z) = singleClusterPoly n a (1 - c a ε) / (z - a)`. -/
 noncomputable def sc2SingleClusterQ0 (n : ℕ) (c ε : ℝ) : ℝ :=
   let a := 1 - ε
   let R := 1 - c * a * ε
   let α := R - a
   (R ^ n - α ^ n) / a
 
-/-- Derivative value `Q'(0)` of the cofactor on `singleClusterPoly`. -/
+/-- For `n ≥ 2` and `a = 1 - ε ≠ 0`, the derivative at zero of `Q(z) = singleClusterPoly n a (1 - c a ε) / (z - a)`. -/
 noncomputable def sc2SingleClusterQp0 (n : ℕ) (c ε : ℝ) : ℝ :=
   let a := 1 - ε
   let R := 1 - c * a * ε
   let α := R - a
   (sc2SingleClusterQ0 n c ε - (n : ℝ) * α ^ (n - 1)) / a
 
-/-- First elementary symmetric sum `e_1` of the `n - 1` cofactor roots of `singleClusterPoly`. -/
+/-- For `n ≥ 2`, the first elementary symmetric sum `e_1` of the cofactor roots at `a = 1 - ε`, `R = 1 - c a ε`. -/
 noncomputable def sc2SingleClusterE1 (n : ℕ) (c ε : ℝ) : ℝ :=
   let a := 1 - ε
   let R := 1 - c * a * ε
   let α := R - a
   (-a) - (n : ℝ) * α
 
-/-- Exact Cohn `SC2` margin `(1 - |e_{n-1}|^2) - |e_{n-2} - e_1 e_{n-1}|` on
-`singleClusterPoly n (1 - ε) (1 - c (1 - ε) ε)`. -/
+/-- For `a = 1 - ε ≠ 0` and `n ≥ 3`, the Cohn `SC2` margin `(1 - |e_{n-1}|^2) - |e_{n-2} - e_1 e_{n-1}|`
+of the cofactor `Q(z) = singleClusterPoly n a (1 - c a ε) / (z - a)`. For the same `a` and `n = 2`, the formula also holds since `Q` is monic linear and `Q'(0) = e_0 = 1`. -/
 noncomputable def sc2SingleClusterMargin (n : ℕ) (c ε : ℝ) : ℝ :=
   (1 - (sc2SingleClusterQ0 n c ε) ^ 2) -
     |sc2SingleClusterQp0 n c ε + sc2SingleClusterE1 n c ε * sc2SingleClusterQ0 n c ε|

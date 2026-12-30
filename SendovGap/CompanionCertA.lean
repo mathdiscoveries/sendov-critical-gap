@@ -7,7 +7,7 @@ module
 
 public import SendovGap.CompanionAnalytic
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.NormNum
 
 /-!
 # SendovGap.CompanionCertA

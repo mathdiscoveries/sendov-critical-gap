@@ -7,7 +7,7 @@ module
 
 public import SendovGap
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.FinCases
 
 /-!
 # SendovGap.Sanity

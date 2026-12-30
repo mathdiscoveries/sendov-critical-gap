@@ -10,7 +10,7 @@ public import SendovGap.Basic
 public import SendovGap.BoundaryAndWindows
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Tactic
+public import Mathlib.Tactic.Linarith
 
 /-!
 # SendovGap.Supporting

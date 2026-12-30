@@ -14,11 +14,11 @@ public import Mathlib.Data.EReal.Basic
 /-!
 # Palomar Challenge: Quantitative Sendov Critical Gap (`sendov-critical-gap`)
 
-Self-contained definitions of `HasUnitDiskRoots`, `SatisfiesSendovGap`,
-`IsValidSendovGapConst`, extremal quantities (`nearestCritDist`, `sendovRadius`,
-`sendovGapConst`), channel and structural-barrier helpers, together with 46 compared
-theorems covering all 10 of 10 main results (including numbered `C03`: `31/100 ≤ c_4 ≤ 3077500/8630697`), 6 of 7 abstract claims in full plus `C03` partially formalized at the abstract `[31/100, 1/3]` level (sharper upper endpoint `1/3` is Miller's 2005 external expansion),
-and all 19 of 19 supporting claims (including `C04`–`C06`, `29 of 29` numbered claims total; zero compute barriers):
+The 46 compared theorems use the self-contained definitions below and cover 29 of the paper's 30 numbered claims.
+The library proves 28 of the 30 in full (10 of 10 main and 18 of 20 supporting, including `C04`–`C06`).
+Supporting claim `C28` is conditional on Borcea's 2-variance inequality (`hBorcea`). Supporting claim `C30`
+(`c_4 ≤ 1/3`) is cited from Miller (2005) and has no Lean statement. Of the 8 tracked abstract claims Lean proves 7 in
+full, including `C03` as numbered (`31/100 ≤ c_4 ≤ 3077500/8630697`). The eighth is `C30`, the sharper upper endpoint.
 - Exact complex cubic constant `c_3 = 1 / 3` (`cubic_sendov_gap_exact`)
 - Computer-free complex quartic SOS bound `c_4 ≥ 1 / 6` and scalar polar sharpness (`quartic_scalar_polar_sharp_one_sixth`)
 - Unconditional complex quartic bound `c_4 ≥ 31 / 100` (`quartic_sendov_gap_31_100`) and Golden-Quartic / secant-majorant lemmas
@@ -126,34 +126,34 @@ noncomputable def xiOrig (n : ℕ) (c : ℝ) : ℝ :=
 noncomputable def xtGL (a R : ℝ) : ℝ :=
   (R ^ 2 + a ^ 2 - 1) / (((2 : ℕ) : ℝ) * a * R)
 
-/-- Single-cluster boundary test polynomial `p(z) = (z + (R - a))^n - R^n`,
-whose `n - 1` critical points all coincide at `a - R`. -/
+/-- Single-cluster boundary test polynomial `p(z) = (z + (R - a))^n - R^n`.
+For `n ≥ 2`, the derivative has `n - 1` zeros counted with multiplicity, all at `a - R`. For `n = 0`, the polynomial is zero. -/
 noncomputable def singleClusterPoly (n : ℕ) (a R : ℝ) : Polynomial ℂ :=
   (X + C ((R - a : ℝ) : ℂ)) ^ n - C ((R ^ n : ℝ) : ℂ)
 
-/-- Constant term `Q(0)` of the cofactor `Q(z) = singleClusterPoly n (1 - ε) R / (z - a)`. -/
+/-- For `n ≥ 2` and `a = 1 - ε ≠ 0`, the constant term of `Q(z) = singleClusterPoly n a (1 - c a ε) / (z - a)`. -/
 noncomputable def sc2SingleClusterQ0 (n : ℕ) (c ε : ℝ) : ℝ :=
   let a := 1 - ε
   let R := 1 - c * a * ε
   let α := R - a
   (R ^ n - α ^ n) / a
 
-/-- Derivative value `Q'(0)` of the cofactor on `singleClusterPoly`. -/
+/-- For `n ≥ 2` and `a = 1 - ε ≠ 0`, the derivative at zero of `Q(z) = singleClusterPoly n a (1 - c a ε) / (z - a)`. -/
 noncomputable def sc2SingleClusterQp0 (n : ℕ) (c ε : ℝ) : ℝ :=
   let a := 1 - ε
   let R := 1 - c * a * ε
   let α := R - a
   (sc2SingleClusterQ0 n c ε - (n : ℝ) * α ^ (n - 1)) / a
 
-/-- First elementary symmetric sum `e_1` of the `n - 1` cofactor roots of `singleClusterPoly`. -/
+/-- For `n ≥ 2`, the first elementary symmetric sum `e_1` of the cofactor roots at `a = 1 - ε`, `R = 1 - c a ε`. -/
 noncomputable def sc2SingleClusterE1 (n : ℕ) (c ε : ℝ) : ℝ :=
   let a := 1 - ε
   let R := 1 - c * a * ε
   let α := R - a
   (-a) - (n : ℝ) * α
 
-/-- Exact Cohn `SC2` margin `(1 - |e_{n-1}|^2) - |e_{n-2} - e_1 e_{n-1}|` on
-`singleClusterPoly n (1 - ε) (1 - c (1 - ε) ε)`. -/
+/-- For `a = 1 - ε ≠ 0` and `n ≥ 3`, the Cohn `SC2` margin `(1 - |e_{n-1}|^2) - |e_{n-2} - e_1 e_{n-1}|`
+of the cofactor `Q(z) = singleClusterPoly n a (1 - c a ε) / (z - a)`. For the same `a` and `n = 2`, the formula also holds since `Q` is monic linear and `Q'(0) = e_0 = 1`. -/
 noncomputable def sc2SingleClusterMargin (n : ℕ) (c ε : ℝ) : ℝ :=
   (1 - (sc2SingleClusterQ0 n c ε) ^ 2) -
     |sc2SingleClusterQp0 n c ε + sc2SingleClusterE1 n c ε * sc2SingleClusterQ0 n c ε|
@@ -285,7 +285,7 @@ theorem refute_universal_one_third : ¬ (∀ n ≥ 3, IsValidSendovGapConst n (1
   sorry
 
 /-- Unconditional refutation of Miller's 2004 conjecture `c_n ≥ 3 / 10` for all `n ≥ 2`
-(refuted at `n = 25` and `n = 30`). -/
+using the degree-30 bound. The degree-25 bound gives a separate counterexample. -/
 theorem refute_miller_2004_three_tenths : ¬ (∀ n ≥ 2, IsValidSendovGapConst n (3 / 10)) := by
   sorry
 
@@ -373,8 +373,8 @@ theorem borcea_two_variance_cannot_exceed_inv_n {n : ℕ} (hn : 3 ≤ n) {c : �
 
 /-! ## Compared Supporting Propositions & Structural Lemmas -/
 
-/-- Lemma 2.2 (`R`-Scaled Polar Channel):
-under `‖w j - a‖ ≥ R`, `1 ≤ ∫_0^1 P_R(t, xt)^(m/2) dt`. -/
+/-- Lemma 2.2 (`R`-Scaled Polar Channel): let `m ≥ 1`, `0 < a < 1`, `R > 0`, and let `p ∈ S_{m+1}(a)` have critical points `w j`, listed with
+multiplicity, with `‖w j - a‖ ≥ R` for all `j`. For `xt = (1 / m) ∑ j, Re (R / (a - w j))`, `1 ≤ ∫_0^1 P_R(t, xt)^(m/2) dt`. -/
 theorem polar_channel_P_R {p : Polynomial ℂ} {m : ℕ} {a R : ℝ}
     {z w : Fin m → ℂ} (hm : 1 ≤ m) (ha0 : 0 < a) (ha1 : a < 1) (hR : 0 < R)
     (hp : p = (X - C (a : ℂ)) * ∏ k : Fin m, (X - C (z k)))
@@ -385,8 +385,8 @@ theorem polar_channel_P_R {p : Polynomial ℂ} {m : ℕ} {a R : ℝ}
     1 ≤ ∫ t in (0 : ℝ)..1, (polarQuad a R xt t) ^ ((m : ℝ) / 2) := by
   sorry
 
-/-- Lemma 2.3 (`R`-Scaled Origin Channel, exact inequality for all `m ≥ 2`, `n = m + 1 ≥ 3`):
-under `0 < a < R ≤ 1` and `∀ j, R ≤ ‖w j - a‖`,
+/-- Lemma 2.3 (`R`-Scaled Origin Channel, exact inequality for all `m ≥ 2`, `n = m + 1 ≥ 3`): let `0 < a < R ≤ 1` and `p ∈ S_n(a)`, with other
+roots `z k` and critical points `w j`, listed with multiplicity, and `R ≤ ‖w j - a‖` for all `j`. With `Jt`, `WR`, `xt` formed from `z`, `w` as below,
 `n * R^m ≤ ‖Jt‖ * ‖WR‖ + (a * n / m) * (1 - ‖Jt‖^2) + n * m * R^m * (a/R)^2 * ∫_0^1 t * Q(t, xt)^((m-1)/2) dt`. -/
 theorem origin_channel_exact {p : Polynomial ℂ} {m : ℕ} {a R : ℝ}
     {z w : Fin m → ℂ} (hm : 2 ≤ m) (ha0 : 0 < a) (haR : a < R) (hR1 : R ≤ 1)

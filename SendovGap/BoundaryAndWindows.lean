@@ -7,7 +7,7 @@ module
 
 public import SendovGap.Basic
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # SendovGap.BoundaryAndWindows
@@ -23,13 +23,13 @@ Pure-kernel Lean 4 formalization of:
      `|Jt| = |μ| = 1`, with `n ≥ 4` and `twoChannelBdryThreshold n < c ≤ 1`, is proved as
      `SendovGap.two_channel_boundary_feasible` in `SendovGap/Supporting.lean`, `C26 / prop:feasible`).
 2. **Theorems 1.9–1.10 & Corollary 4.3 (Redundancy of Scalar Gauss–Lucas & `n ≥ 4` Cohn `SC2` Limit `1/3`):**
-   - Gauss–Lucas lower bound `xt ≥ xtGL a R = (R^2 + a^2 - 1) / (2 a R)`.
+   - Gauss–Lucas lower bound `xt ≥ xtGL a R = (R^2 + a^2 - 1) / (2 a R)` for the mean `xt` of `Re (R / (a - w j))` over the critical points `w j` of `p ∈ S_{m+1}(a)`, when `m ≥ 1`, `0 < a < 1` and `d(p, a) ≥ R > 0`.
    - Exact algebraic identity `polarQuad a R (xtGL a R) t = 1 - (1 - a^2)(1 - t) - ((1 - a^2)/R)^2 t (1 - t)`
      (for `a > 0`, `R > 0`), strictly `< 1` for every `a ∈ (0, 1)`, `R > 0`, and `0 ≤ t < 1` (with equality `= 1` at `t = 1`),
      proving `polar_strictly_implies_gt_xtGL`: for every `m ≥ 1` (`n = m + 1 ≥ 2`), `a ∈ (0, 1)`,
      `R > 0`, and scalar domain `-1 ≤ xt` with `-1 ≤ xtGL a R`, the Polar integral inequality
      `1 ≤ ∫ t in (0 : ℝ)..1, (polarQuad a R xt t) ^ ((m : ℝ) / 2)` strictly implies `xtGL a R < xt`.
-   - `n ≥ 4` Cohn `SC2` single-cluster boundary escape: on `p(z) = (z + R - a)^n - R^n`,
+   - `n ≥ 4` Cohn `SC2` single-cluster boundary escape: for `a = 1 - ε`, `R = 1 - c a ε` and `p(z) = (z + R - a)^n - R^n`,
      the `SC2` margin has exact `ε → 0⁺` slope `(3 c - 1) * n` for ALL `n ≥ 4`, `c < 1/2`,
      eliminating the single-cluster obstruction for every `n ≥ 4` and every `c < 1/3`.
 3. **Theorems 1.12–1.13 (Centre `[0, 1/n]` Window for `n ≥ 2` & Logarithmic `[0, ⌊log_3(n/2)⌋/(2n)]` Window for `n ≥ 6`):**
@@ -153,8 +153,8 @@ theorem xiOrig_lt_xiPol_iff {n : ℕ} (hn : 3 ≤ n) (c : ℝ) :
 
 /-! ## Theorem 1.9: Universal Redundancy of Scalar Gauss–Lucas Behind Polar -/
 
-/-- Theorem 1.9 (Gauss–Lucas bound): for every polynomial with unit-disk roots and `d(p, a) ≥ R > 0`,
-Gauss–Lucas implies `xt ≥ xtGL a R`. -/
+/-- Theorem 1.9 (Gauss–Lucas bound): for `m ≥ 1`, `0 < a < 1` and every `p ∈ S_{m+1}(a)` with `d(p, a) ≥ R > 0`,
+Gauss–Lucas implies `xt ≥ xtGL a R` for the mean `xt` of `Re (R / (a - w j))` over all critical points `w j`. -/
 theorem gauss_lucas_x_tilde_lower_bound {p : Polynomial ℂ} {m : ℕ} {a R : ℝ} {w : Fin m → ℂ}
     (hm : 1 ≤ m) (ha0 : 0 < a) (ha1 : a < 1) (hR : 0 < R)
     (hp : HasUnitDiskRoots p (m + 1) a)
@@ -601,7 +601,7 @@ theorem sc2SingleClusterMargin_tendsto_slope {n : ℕ} (hn : 4 ≤ n) {c : ℝ} 
   rw [habs]
 
 /-- Corollary 4.3 (elimination below `1/3`): for EVERY `n ≥ 4` and EVERY `c < 1 / 3`,
-there exists `ε₀ > 0` such that for all `ε ∈ (0, ε₀)`, `singleClusterPoly n (1 - ε) R`
+there exists `ε₀ > 0` such that for all `ε ∈ (0, ε₀)`, `singleClusterPoly n (1 - ε) (1 - c * (1 - ε) * ε)`
 CANNOT have all roots in the closed unit disk (eliminated by Cohn's `SC2`). -/
 theorem sc2_single_cluster_eliminates_below_one_third {n : ℕ} (hn : 4 ≤ n) {c : ℝ} (hc : c < 1 / 3) :
     ∃ ε₀ > 0, ∀ ε ∈ Set.Ioo (0 : ℝ) ε₀,

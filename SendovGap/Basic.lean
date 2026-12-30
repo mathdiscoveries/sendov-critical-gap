@@ -7,7 +7,7 @@ module
 
 public import SendovGap.Defs
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # SendovGap.Basic
@@ -564,8 +564,8 @@ theorem polar_channel_complex_identity {p : Polynomial ℂ} {m : ℕ} {a R : ℝ
   rw [← h1, ← hftc, ← intervalIntegral.integral_const_mul]
   exact intervalIntegral.integral_congr fun t _ => hscale t
 
-/-- Lemma 2.2 (`R`-Scaled Polar Channel):
-under `‖w j - a‖ ≥ R`, `1 ≤ ∫_0^1 P_R(t, xt)^(m/2) dt`. -/
+/-- Lemma 2.2 (`R`-Scaled Polar Channel): let `m ≥ 1`, `0 < a < 1`, `R > 0`, and let `p ∈ S_{m+1}(a)` have critical points `w j`, listed with
+multiplicity, with `‖w j - a‖ ≥ R` for all `j`. For `xt = (1 / m) ∑ j, Re (R / (a - w j))`, `1 ≤ ∫_0^1 P_R(t, xt)^(m/2) dt`. -/
 theorem polar_channel_P_R {p : Polynomial ℂ} {m : ℕ} {a R : ℝ}
     {z w : Fin m → ℂ} (hm : 1 ≤ m) (ha0 : 0 < a) (ha1 : a < 1) (hR : 0 < R)
     (hp : p = (X - C (a : ℂ)) * ∏ k : Fin m, (X - C (z k)))
@@ -976,8 +976,8 @@ theorem origin_F_hasDerivAt {m : ℕ} (c : ℂ) (q : Fin m → ℂ) (t : ℝ) :
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [hsplit j]; simp only [smul_eq_mul]; ring
 
-/-- Lemma 2.3 (`R`-Scaled Origin Channel, exact inequality for all `m ≥ 2`, `n = m + 1 ≥ 3`):
-under `0 < a < R ≤ 1` and `∀ j, R ≤ ‖w j - a‖`,
+/-- Lemma 2.3 (`R`-Scaled Origin Channel, exact inequality for all `m ≥ 2`, `n = m + 1 ≥ 3`): let `0 < a < R ≤ 1` and `p ∈ S_n(a)`, with other
+roots `z k` and critical points `w j`, listed with multiplicity, and `R ≤ ‖w j - a‖` for all `j`. With `Jt`, `WR`, `xt` formed from `z`, `w` as below,
 `n * R^m ≤ ‖Jt‖ * ‖WR‖ + (a * n / m) * (1 - ‖Jt‖^2) + n * m * R^m * (a/R)^2 * ∫_0^1 t * Q(t, xt)^((m-1)/2) dt`. -/
 theorem origin_channel_exact {p : Polynomial ℂ} {m : ℕ} {a R : ℝ}
     {z w : Fin m → ℂ} (hm : 2 ≤ m) (ha0 : 0 < a) (haR : a < R) (hR1 : R ≤ 1)
@@ -1699,7 +1699,7 @@ def zPolyDiv1mX (p : List ℤ) : ℕ → List ℤ
   | 0 => p
   | k + 1 => zPolyDiv1mX (zPolyDiv1mXStep p 0) k
 
-/-- Trim trailing zeros for exact polynomial equality checks. -/
+/-- Drop the zeros at the front of a list. `zPolyTrim` applies it to the reversed list to remove trailing zeros. -/
 def zPolyTrimAux : List ℤ → List ℤ
   | [] => []
   | c :: cs => if c == 0 then zPolyTrimAux cs else c :: cs

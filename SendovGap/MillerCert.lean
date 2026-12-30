@@ -7,7 +7,7 @@ module
 
 public import SendovGap.Basic
 
-import Mathlib.Tactic
+public import Mathlib.Data.List.Basic
 
 /-!
 # SendovGap.MillerCert
@@ -30,7 +30,7 @@ namespace SendovGap
 
 /-! ## Real Integer (`List ℤ`) Bareiss Schur–Cohn & Witness Checker -/
 
-/-- Exact integer derivative of a polynomial `cs = [c_0, c_1, ..., c_n]`. -/
+/-- Multiply the entries of a list by `k, k + 1, k + 2, ...` in turn. `zDeriv` applies it with `k = 1` after dropping the constant term. -/
 def zDerivAux : ℕ → List ℤ → List ℤ
   | _, [] => []
   | k, c :: rest => ((k : ℤ) * c) :: zDerivAux (k + 1) rest

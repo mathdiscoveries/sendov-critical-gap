@@ -24,13 +24,13 @@ public import SendovGap.CompanionTwoChannel
 /-!
 # SendovGap
 
-Pure-kernel Lean 4 (`v4.35.0`) formalization of quantitative Sendov critical-gap
-constants `c_n` (`sendov-critical-gap`), covering 29 of 29 paper claims (`100%`,
-46 theorems selected in `comparator.json` for Palomar comparison — completed local
-verification is recorded in `SendovGap/receipt.json` while independent Palomar
-Comparator replay is pending submission; `0 sorry` in `Solution.lean` and the
-audited `SendovGap` library declarations outside the `46` intentional `Challenge.lean`
-specification placeholders, `0 native_decide`, standard 3 axioms only):
+Pure-kernel Lean 4 (`v4.35.0`) formalization of quantitative Sendov critical-gap constants `c_n`.
+The library proves 28 of the paper's 30 numbered claims in full (10 of 10 main and 18 of 20 supporting).
+Supporting claim `C28` is conditional on Borcea's 2-variance inequality (`hBorcea`), and `C30` (`c_4 ≤ 1/3`) is cited from Miller (2005).
+For the 46 theorems selected in `comparator.json` for Palomar comparison, completed local verification
+is recorded in `SendovGap/receipt.json` while independent Palomar Comparator replay is pending submission.
+`Solution.lean` and the audited `SendovGap` library declarations use only the standard 3 axioms, with
+`0 sorry` and `0 native_decide`. The 46 intentional placeholders are in `Challenge.lean`.
 
 - `SendovGap.Basic`: Unit-disk polynomial framework (`HasUnitDiskRoots`,
   `SatisfiesSendovGap`, `IsValidSendovGapConst`), Gauss–Lucas, universal Cohn `SC2`

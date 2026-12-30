@@ -8,7 +8,7 @@ module
 public import SendovGap.Basic
 public import SendovGap.QuarticCert
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # SendovGap.CubicAndQuartic
@@ -1227,8 +1227,8 @@ theorem quad_le_max_endpoints {A B C lo hi x : ℝ} (hA : 0 ≤ A)
     exact hconv.trans hmax
 
 /-- Helper: quadratic `q0 + q1 * λ + q2 * λ^2` is strictly negative for all `λ ∈ [0, 1]`
-whenever its three degree-2 Bernstein control values `-q0`, `-(q0 + q1/2)`, `-(q0 + q1 + q2)`
-are strictly positive. -/
+whenever the three degree-2 Bernstein control values of its negative, `-q0`, `-(q0 + q1/2)` and
+`-(q0 + q1 + q2)`, are strictly positive. -/
 theorem quad_neg_on_unit_interval {q0 q1 q2 lam : ℝ} (h0 : 0 ≤ lam) (h1 : lam ≤ 1)
     (hb0 : 0 < -q0) (hb1 : 0 < -(q0 + q1 / 2)) (hb2 : 0 < -(q0 + q1 + q2)) :
     q0 + q1 * lam + q2 * lam ^ 2 < 0 := by
@@ -1249,11 +1249,11 @@ theorem quad_neg_on_unit_interval {q0 q1 q2 lam : ℝ} (h0 : 0 ≤ lam) (h1 : la
       linarith
   linarith
 
-/-- Helper: `SLin.eval` evaluated at `(a, λ)` is `l.1.eval a + l.2.eval a * λ`. -/
+/-- Helper: `sLinEval l` evaluated at `(a, λ)` is `l.1.eval a + l.2.eval a * λ`. -/
 noncomputable def sLinEval (l : SLin) (a lam : ℝ) : ℝ :=
   l.1.eval a + l.2.eval a * lam
 
-/-- Helper: `SQuad.eval` evaluated at `(a, λ)` is `q.1.eval a + q.2.1.eval a * λ + q.2.2.eval a * λ^2`. -/
+/-- Helper: `sQuadEval q` evaluated at `(a, λ)` is `q.1.eval a + q.2.1.eval a * λ + q.2.2.eval a * λ^2`. -/
 noncomputable def sQuadEval (q : SQuad) (a lam : ℝ) : ℝ :=
   q.1.eval a + q.2.1.eval a * lam + q.2.2.eval a * lam ^ 2
 

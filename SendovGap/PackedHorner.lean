@@ -7,7 +7,7 @@ module
 
 public import SendovGap.Defs
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.Linarith
 
 /-!
 # SendovGap.PackedHorner

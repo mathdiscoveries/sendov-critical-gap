@@ -12,7 +12,7 @@ public import Mathlib.Analysis.Complex.AbsMax
 public import Mathlib.Topology.Connected.Basic
 public import Mathlib.Topology.Order.IntermediateValue
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # SendovGap.MillerRefutation
@@ -30,7 +30,7 @@ Pure-kernel Lean 4 formalization of Theorems 1.4–1.7:
    nonreal `ℚ[i][z]` witness at `n = 12`).
 4. **Unconditional Refutation & Separation Theorems:**
    - `refute_universal_one_third`: `¬ (∀ n ≥ 3, IsValidSendovGapConst n (1 / 3))` (refuted at `n = 5`, `c_5 ≤ 318000 / 999799 < 1 / 3`).
-   - `refute_miller_2004_three_tenths`: `¬ (∀ n ≥ 2, IsValidSendovGapConst n (3 / 10))` (refuted at `n = 25` and `n = 30`).
+   - `refute_miller_2004_three_tenths`: `¬ (∀ n ≥ 2, IsValidSendovGapConst n (3 / 10))` (using `miller_upper_n30`).
    - `quartic_two_sided_sandwich`: `31 / 100 ≤ c_4 ≤ 3077500 / 8630697`.
    - `unconditional_separation_c30_lt_3_10_lt_31_100_le_c4`:
      `c_30 ≤ 7600 / 26477 < 3 / 10 < 31 / 100 ≤ c_4`.
@@ -1426,7 +1426,7 @@ theorem refute_universal_one_third : ¬ (∀ n ≥ 3, IsValidSendovGapConst n (1
   norm_num at h5
 
 /-- Unconditional refutation of Miller's 2004 conjecture `c_n ≥ 3 / 10` for all `n ≥ 2`
-(refuted at `n = 25` and `n = 30`, where `c_30 ≤ 7600 / 26477 < 3 / 10`). -/
+using `c_30 ≤ 7600 / 26477 < 3 / 10`. The degree-25 bound gives a separate counterexample. -/
 theorem refute_miller_2004_three_tenths : ¬ (∀ n ≥ 2, IsValidSendovGapConst n (3 / 10)) := by
   intro hall
   have h30 := miller_upper_n30 (3 / 10) (hall 30 (by omega))

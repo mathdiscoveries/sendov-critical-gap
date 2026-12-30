@@ -10,7 +10,7 @@ public import SendovGap.CompanionCertB
 public import SendovGap.CompanionCertC
 public import SendovGap.CompanionCertD
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.IntervalCases
 
 /-!
 # SendovGap.CompanionTwoChannel

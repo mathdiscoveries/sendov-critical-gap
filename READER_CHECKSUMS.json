@@ -1,23 +1,23 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, `dossier_code_sha256` equals the normalized Lean code SHA-256 of the shipped file under the rule above, and matches `receipt.json` `per_file_code_signatures[path].code_sha256` for audited proof-library files listed in that map (specification files such as `Challenge.lean` are not listed in `per_file_code_signatures` and are verified directly by normalizing the shipped file). In verification receipts and fidelity manifests, `sources_sha256` hashes the shipped `.lean` source files, whereas `source_doc_sha256` (when present) hashes the shipped `source_doc` file itself.",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
       "path": ".zenodo.json",
-      "source_sha256": "6433da11338b2fa24f8394bde06fec62d7070511366db6d0bd78f83d51c685b3",
-      "source_lines": 150,
-      "reader_sha256": "e57ec4111e73e1e73d40ea5e6b1c1d4f378d3fb8e37e84dd02b0886f46ef4658",
-      "reader_lines": 155,
+      "source_sha256": "e972692ad46cd5de8536d185433f0d2cedac52cc6dcea47cfe68c2c71d217415",
+      "source_lines": 160,
+      "reader_sha256": "8cb7eb71129feb44426fd885f8228b3149fb7167dcd3223dc55ed88f765317c5",
+      "reader_lines": 205,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "Challenge.lean",
-      "source_sha256": "52ddb479984de7d1ce373eee9daf9c192a6a95042885e6f371aa91dc9241ce6b",
+      "source_sha256": "466f1f5a9c5262c74cacf829391696a23458f26de90aa570663c7dce8bcb6d06",
       "source_lines": 568,
-      "reader_sha256": "52ddb479984de7d1ce373eee9daf9c192a6a95042885e6f371aa91dc9241ce6b",
+      "reader_sha256": "466f1f5a9c5262c74cacf829391696a23458f26de90aa570663c7dce8bcb6d06",
       "reader_lines": 568,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "bfd8e21e6d5da8d265eecd25538261c3c36054ecc39a9912c3fe774aa4901310",
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "52ddb479984de7d1ce373eee9daf9c192a6a95042885e6f371aa91dc9241ce6b",
       "dossier_code_sha256": "2de43adf5e6d0f6ead5595a9f33120b70dac1342d1fb8e3223db47e8078476a0",
       "dossier_doc_slots": [
         [
@@ -402,18 +402,19 @@
         ]
       ],
       "dossier_sha256s": [
+        "52ddb479984de7d1ce373eee9daf9c192a6a95042885e6f371aa91dc9241ce6b",
         "bfd8e21e6d5da8d265eecd25538261c3c36054ecc39a9912c3fe774aa4901310",
         "d64df12ef10d50d80a23a11100c759ffba99a745e6ea7e2540b293be20b2f882"
       ]
     },
     {
       "path": "SendovGap.lean",
-      "source_sha256": "bab8decccebc4827fcdbfd94bc17fdbdaa80c930771081a82aadc7798db95e45",
+      "source_sha256": "319920296978440834bc0dbb8b6d2809bb592df099d9f392e2dce74abc4ccd7d",
       "source_lines": 82,
-      "reader_sha256": "bab8decccebc4827fcdbfd94bc17fdbdaa80c930771081a82aadc7798db95e45",
+      "reader_sha256": "319920296978440834bc0dbb8b6d2809bb592df099d9f392e2dce74abc4ccd7d",
       "reader_lines": 82,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "ffc322ac39b9f1fd638fe4d64687231e32157ae4b5260497902df8a5bf6fac46",
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "bab8decccebc4827fcdbfd94bc17fdbdaa80c930771081a82aadc7798db95e45",
       "dossier_code_sha256": "c0c1cbbdc3f936484f6b5e618a7fc63ebead62b51a47abfebc6c937850bc6abc",
       "dossier_doc_slots": [
         [
@@ -421,32 +422,26 @@
           false,
           "mod_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "bab8decccebc4827fcdbfd94bc17fdbdaa80c930771081a82aadc7798db95e45",
+        "ffc322ac39b9f1fd638fe4d64687231e32157ae4b5260497902df8a5bf6fac46"
       ]
     },
     {
-      "path": "SendovGap/Basic.lean",
-      "source_sha256": "abe0201111a2c6e1a3f11800a68ae79c8f41f2bb2060336639edaf218ce0a469",
-      "source_lines": 1969,
-      "reader_sha256": "abe0201111a2c6e1a3f11800a68ae79c8f41f2bb2060336639edaf218ce0a469",
-      "reader_lines": 1969,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "d24431dc13e8630eaaa88c7122d7d298e3cae10d2068fc2fdba3441062d5f152",
-      "dossier_code_sha256": "bb4a4367facc39214450f36de5f49798442fd4ad28093d7a06aa134e3a609083",
+      "path": "SendovGap/Defs.lean",
+      "source_sha256": "c61c63868311697034ffe94187d7368ff75ac905717d2332adc9ba142b9dc960",
+      "source_lines": 174,
+      "reader_sha256": "c61c63868311697034ffe94187d7368ff75ac905717d2332adc9ba142b9dc960",
+      "reader_lines": 174,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "568b551262a4fbec61442de856db19701e4b3f26821e806e26c32c043829f9d1",
+      "dossier_code_sha256": "494bb5556ce3676e4888edab781ef885bd76254e93ab9de84337aa515b2f4019",
       "dossier_doc_slots": [
         [
-          3,
+          6,
           false,
           "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
         ],
         [
           10,
@@ -455,440 +450,6 @@
         ],
         [
           10,
-          false,
-          "decl_doc"
-        ],
-        [
-          17,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "decl_doc"
-        ],
-        [
-          50,
-          false,
-          "decl_doc"
-        ],
-        [
-          73,
-          false,
-          "decl_doc"
-        ],
-        [
-          144,
-          false,
-          "decl_doc"
-        ],
-        [
-          157,
-          false,
-          "decl_doc"
-        ],
-        [
-          182,
-          false,
-          "decl_doc"
-        ],
-        [
-          233,
-          false,
-          "mod_doc"
-        ],
-        [
-          233,
-          false,
-          "decl_doc"
-        ],
-        [
-          244,
-          false,
-          "decl_doc"
-        ],
-        [
-          256,
-          false,
-          "decl_doc"
-        ],
-        [
-          300,
-          false,
-          "mod_doc"
-        ],
-        [
-          300,
-          false,
-          "decl_doc"
-        ],
-        [
-          331,
-          false,
-          "decl_doc"
-        ],
-        [
-          363,
-          false,
-          "mod_doc"
-        ],
-        [
-          388,
-          false,
-          "decl_doc"
-        ],
-        [
-          402,
-          false,
-          "decl_doc"
-        ],
-        [
-          486,
-          false,
-          "decl_doc"
-        ],
-        [
-          610,
-          false,
-          "decl_doc"
-        ],
-        [
-          688,
-          false,
-          "mod_doc"
-        ],
-        [
-          688,
-          false,
-          "decl_doc"
-        ],
-        [
-          824,
-          false,
-          "decl_doc"
-        ],
-        [
-          856,
-          false,
-          "decl_doc"
-        ],
-        [
-          881,
-          false,
-          "decl_doc"
-        ],
-        [
-          1316,
-          false,
-          "mod_doc"
-        ],
-        [
-          1316,
-          false,
-          "decl_doc"
-        ],
-        [
-          1340,
-          false,
-          "decl_doc"
-        ],
-        [
-          1345,
-          false,
-          "decl_doc"
-        ],
-        [
-          1378,
-          false,
-          "mod_doc"
-        ],
-        [
-          1378,
-          false,
-          "decl_doc"
-        ],
-        [
-          1381,
-          false,
-          "decl_doc"
-        ],
-        [
-          1386,
-          false,
-          "decl_doc"
-        ],
-        [
-          1397,
-          false,
-          "decl_doc"
-        ],
-        [
-          1400,
-          false,
-          "decl_doc"
-        ],
-        [
-          1485,
-          false,
-          "decl_doc"
-        ],
-        [
-          1489,
-          false,
-          "decl_doc"
-        ],
-        [
-          1501,
-          false,
-          "decl_doc"
-        ],
-        [
-          1518,
-          false,
-          "decl_doc"
-        ],
-        [
-          1523,
-          false,
-          "decl_doc"
-        ],
-        [
-          1528,
-          false,
-          "decl_doc"
-        ],
-        [
-          1531,
-          false,
-          "decl_doc"
-        ],
-        [
-          1534,
-          false,
-          "decl_doc"
-        ],
-        [
-          1543,
-          false,
-          "decl_doc"
-        ],
-        [
-          1622,
-          false,
-          "decl_doc"
-        ],
-        [
-          1688,
-          false,
-          "decl_doc"
-        ],
-        [
-          1744,
-          false,
-          "decl_doc"
-        ],
-        [
-          1780,
-          false,
-          "decl_doc"
-        ]
-      ]
-    },
-    {
-      "path": "SendovGap/BoundaryAndWindows.lean",
-      "source_sha256": "2249eaf499a2d1cebd100f3dc597148fe04c1960e6a84f17785a31e58159f786",
-      "source_lines": 1346,
-      "reader_sha256": "2249eaf499a2d1cebd100f3dc597148fe04c1960e6a84f17785a31e58159f786",
-      "reader_lines": 1346,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "982869fec07033bff010808cac0c432a8382e390d8d4017983032a609ad5c7ef",
-      "dossier_code_sha256": "f9c80a706ec64fc9392c6c448490f0f40e7d3c228a2eec7437ce553e35650177",
-      "dossier_doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          31,
-          false,
-          "decl_doc"
-        ],
-        [
-          48,
-          false,
-          "decl_doc"
-        ],
-        [
-          91,
-          false,
-          "mod_doc"
-        ],
-        [
-          91,
-          false,
-          "decl_doc"
-        ],
-        [
-          139,
-          false,
-          "decl_doc"
-        ],
-        [
-          145,
-          false,
-          "decl_doc"
-        ],
-        [
-          154,
-          false,
-          "decl_doc"
-        ],
-        [
-          204,
-          false,
-          "decl_doc"
-        ],
-        [
-          220,
-          false,
-          "mod_doc"
-        ],
-        [
-          220,
-          false,
-          "decl_doc"
-        ],
-        [
-          384,
-          false,
-          "decl_doc"
-        ],
-        [
-          410,
-          false,
-          "decl_doc"
-        ],
-        [
-          437,
-          false,
-          "decl_doc"
-        ],
-        [
-          500,
-          false,
-          "decl_doc"
-        ],
-        [
-          524,
-          false,
-          "decl_doc"
-        ],
-        [
-          541,
-          false,
-          "mod_doc"
-        ],
-        [
-          541,
-          false,
-          "decl_doc"
-        ],
-        [
-          563,
-          false,
-          "decl_doc"
-        ],
-        [
-          591,
-          false,
-          "decl_doc"
-        ],
-        [
-          600,
-          false,
-          "decl_doc"
-        ],
-        [
-          610,
-          false,
-          "decl_doc"
-        ],
-        [
-          623,
-          false,
-          "decl_doc"
-        ],
-        [
-          659,
-          false,
-          "decl_doc"
-        ],
-        [
-          707,
-          false,
-          "decl_doc"
-        ],
-        [
-          834,
-          false,
-          "decl_doc"
-        ],
-        [
-          845,
-          false,
-          "decl_doc"
-        ],
-        [
-          925,
-          false,
-          "decl_doc"
-        ],
-        [
-          936,
-          false,
-          "mod_doc"
-        ],
-        [
-          955,
-          false,
-          "decl_doc"
-        ],
-        [
-          1140,
-          false,
-          "decl_doc"
-        ]
-      ]
-    },
-    {
-      "path": "SendovGap/CubicAndQuartic.lean",
-      "source_sha256": "9687858a4cedd5b508a9969e33ee0bf6724bddeb7afd40dfa758d16f6735c70c",
-      "source_lines": 3014,
-      "reader_sha256": "9687858a4cedd5b508a9969e33ee0bf6724bddeb7afd40dfa758d16f6735c70c",
-      "reader_lines": 3014,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "db459430440f08bc808086b50f0416cccc86476b8e5f4e01e0ec92a675cabcbb",
-      "dossier_code_sha256": "1f39c51739cc1244ae6a7a3adaa74d33eff955851242c03f3dbc359effcc1fff",
-      "dossier_doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
           false,
           "decl_doc"
         ],
@@ -898,228 +459,17 @@
           "decl_doc"
         ],
         [
-          17,
-          false,
-          "decl_doc"
-        ],
-        [
-          48,
-          false,
-          "decl_doc"
-        ],
-        [
-          50,
-          false,
-          "decl_doc"
-        ],
-        [
-          71,
-          false,
-          "decl_doc"
-        ],
-        [
-          106,
-          false,
-          "decl_doc"
-        ],
-        [
-          156,
-          false,
-          "decl_doc"
-        ],
-        [
-          169,
-          false,
-          "decl_doc"
-        ],
-        [
-          205,
-          false,
-          "decl_doc"
-        ],
-        [
-          209,
-          false,
-          "mod_doc"
-        ],
-        [
-          209,
-          false,
-          "decl_doc"
-        ],
-        [
-          214,
-          false,
-          "decl_doc"
-        ],
-        [
-          223,
-          false,
-          "decl_doc"
-        ],
-        [
-          255,
-          false,
-          "mod_doc"
-        ],
-        [
-          255,
-          false,
-          "decl_doc"
-        ],
-        [
-          374,
-          false,
-          "decl_doc"
-        ],
-        [
-          398,
-          false,
-          "decl_doc"
-        ],
-        [
-          479,
-          false,
-          "decl_doc"
-        ],
-        [
-          497,
-          false,
-          "decl_doc"
-        ],
-        [
-          619,
-          false,
-          "mod_doc"
-        ],
-        [
-          788,
-          false,
-          "mod_doc"
-        ],
-        [
-          788,
-          false,
-          "decl_doc"
-        ],
-        [
-          857,
-          false,
-          "decl_doc"
-        ],
-        [
-          898,
-          false,
-          "mod_doc"
-        ],
-        [
-          898,
-          false,
-          "decl_doc"
-        ],
-        [
-          1073,
-          false,
-          "decl_doc"
-        ],
-        [
-          1104,
-          false,
-          "decl_doc"
-        ],
-        [
-          1123,
-          false,
-          "decl_doc"
-        ],
-        [
-          1125,
-          false,
-          "decl_doc"
-        ],
-        [
-          1148,
-          false,
-          "decl_doc"
-        ],
-        [
-          1149,
-          false,
-          "decl_doc"
-        ],
-        [
-          2584,
-          false,
-          "decl_doc"
-        ],
-        [
-          2740,
-          false,
-          "mod_doc"
-        ],
-        [
-          2740,
-          false,
-          "decl_doc"
-        ],
-        [
-          2817,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "dossier_sha256s": [
-        "db459430440f08bc808086b50f0416cccc86476b8e5f4e01e0ec92a675cabcbb",
-        "5525dd5a77388190a4e9f5d13c21384ef88ee6293fb156b6dbe109f04627821f"
-      ]
-    },
-    {
-      "path": "SendovGap/MillerCert.lean",
-      "source_sha256": "804417697fa9f40c3d1ed85236d822407255431a04596b11c09052d6ddf6ae1a",
-      "source_lines": 509,
-      "reader_sha256": "804417697fa9f40c3d1ed85236d822407255431a04596b11c09052d6ddf6ae1a",
-      "reader_lines": 509,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "011a1a90821173e48c369f8cbaae16a61ac9616d08e1a81d6535804f1e420fa0",
-      "dossier_code_sha256": "3a4a83b16d044cda0b997aabf48ed79b95673f6bc0c489bc45553519aea2c818",
-      "dossier_doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
           15,
           false,
           "decl_doc"
         ],
         [
-          17,
+          18,
           false,
           "decl_doc"
         ],
         [
-          19,
+          20,
           false,
           "decl_doc"
         ],
@@ -1129,241 +479,27 @@
           "decl_doc"
         ],
         [
-          37,
+          24,
           false,
           "decl_doc"
         ],
         [
-          48,
+          26,
           false,
           "decl_doc"
         ],
         [
-          50,
+          28,
           false,
           "decl_doc"
         ],
         [
-          68,
-          false,
-          "mod_doc"
-        ],
-        [
-          104,
+          30,
           false,
           "decl_doc"
         ],
         [
-          120,
-          false,
-          "decl_doc"
-        ],
-        [
-          132,
-          false,
-          "decl_doc"
-        ],
-        [
-          134,
-          false,
-          "decl_doc"
-        ],
-        [
-          151,
-          false,
-          "mod_doc"
-        ]
-      ]
-    },
-    {
-      "path": "SendovGap/MillerRefutation.lean",
-      "source_sha256": "382f39abf182d3be6699e97f3ec73ae0b138bd45ddc70f9e5154f4dfcf270057",
-      "source_lines": 1455,
-      "reader_sha256": "382f39abf182d3be6699e97f3ec73ae0b138bd45ddc70f9e5154f4dfcf270057",
-      "reader_lines": 1455,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "6fa5c9f786327cd7b178dad1ad465e0a70c59d3982811e68a322e3f35da955e1",
-      "dossier_code_sha256": "ec06e760720a53ea9f770474dbe10f029bfb08f8141122613cdffaa765d9bd77",
-      "dossier_doc_slots": [
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          12,
-          false,
-          "mod_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          69,
-          false,
-          "decl_doc"
-        ],
-        [
-          96,
-          false,
-          "decl_doc"
-        ],
-        [
-          129,
-          false,
-          "decl_doc"
-        ],
-        [
-          436,
-          false,
-          "mod_doc"
-        ],
-        [
-          436,
-          false,
-          "decl_doc"
-        ],
-        [
-          726,
-          false,
-          "decl_doc"
-        ],
-        [
-          839,
-          false,
-          "mod_doc"
-        ],
-        [
-          839,
-          false,
-          "decl_doc"
-        ],
-        [
-          840,
-          false,
-          "decl_doc"
-        ],
-        [
-          1107,
-          false,
-          "decl_doc"
-        ],
-        [
-          1217,
-          false,
-          "mod_doc"
-        ],
-        [
-          1217,
-          false,
-          "decl_doc"
-        ],
-        [
-          1221,
-          false,
-          "decl_doc"
-        ],
-        [
-          1225,
-          false,
-          "decl_doc"
-        ],
-        [
-          1229,
-          false,
-          "decl_doc"
-        ],
-        [
-          1233,
-          false,
-          "decl_doc"
-        ],
-        [
-          1237,
-          false,
-          "decl_doc"
-        ],
-        [
-          1241,
-          false,
-          "decl_doc"
-        ],
-        [
-          1245,
-          false,
-          "decl_doc"
-        ],
-        [
-          1249,
-          false,
-          "decl_doc"
-        ],
-        [
-          1253,
-          false,
-          "decl_doc"
-        ],
-        [
-          1257,
-          false,
-          "decl_doc"
-        ],
-        [
-          1270,
-          false,
-          "mod_doc"
-        ],
-        [
-          1270,
-          false,
-          "decl_doc"
-        ],
-        [
-          1274,
-          false,
-          "decl_doc"
-        ],
-        [
-          1278,
-          false,
-          "decl_doc"
-        ],
-        [
-          1282,
-          false,
-          "decl_doc"
-        ]
-      ]
-    },
-    {
-      "path": "SendovGap/QuarticCert.lean",
-      "source_sha256": "a645103b65b34da8e9add2eba70d08693bde143e58f5714821e98d13d05b7a93",
-      "source_lines": 490,
-      "reader_sha256": "a645103b65b34da8e9add2eba70d08693bde143e58f5714821e98d13d05b7a93",
-      "reader_lines": 490,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "64b5115b5d6d5bdf757f6add2f10f04e2d1ddefada5cb2d337d86d8d97447cfc",
-      "dossier_code_sha256": "0787be233f69c05f1dc96284d6a8234b83f1348f835cae33df0b5daa3aae4b8e",
-      "dossier_doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          9,
+          33,
           false,
           "decl_doc"
         ],
@@ -1383,256 +519,62 @@
           "decl_doc"
         ],
         [
-          43,
-          false,
-          "mod_doc"
-        ],
-        [
-          144,
-          false,
-          "mod_doc"
-        ],
-        [
-          148,
-          false,
-          "decl_doc"
-        ],
-        [
-          153,
-          false,
-          "decl_doc"
-        ],
-        [
-          163,
-          false,
-          "decl_doc"
-        ],
-        [
-          165,
-          false,
-          "decl_doc"
-        ],
-        [
-          176,
-          false,
-          "decl_doc"
-        ],
-        [
-          182,
-          false,
-          "decl_doc"
-        ],
-        [
-          195,
-          false,
-          "decl_doc"
-        ],
-        [
-          201,
-          false,
-          "mod_doc"
-        ],
-        [
-          209,
-          false,
-          "decl_doc"
-        ],
-        [
-          238,
-          false,
-          "decl_doc"
-        ],
-        [
-          248,
-          false,
-          "decl_doc"
-        ],
-        [
-          256,
-          false,
-          "decl_doc"
-        ],
-        [
-          301,
-          false,
-          "decl_doc"
-        ],
-        [
-          349,
-          false,
-          "mod_doc"
-        ],
-        [
-          349,
-          false,
-          "decl_doc"
-        ],
-        [
-          350,
-          false,
-          "decl_doc"
-        ],
-        [
-          351,
-          false,
-          "decl_doc"
-        ],
-        [
-          352,
-          false,
-          "decl_doc"
-        ],
-        [
-          353,
-          false,
-          "decl_doc"
-        ],
-        [
-          354,
-          false,
-          "decl_doc"
-        ],
-        [
-          355,
-          false,
-          "decl_doc"
-        ],
-        [
-          356,
-          false,
-          "decl_doc"
-        ],
-        [
-          357,
-          false,
-          "decl_doc"
-        ],
-        [
-          358,
-          false,
-          "decl_doc"
-        ],
-        [
-          359,
-          false,
-          "decl_doc"
-        ],
-        [
-          360,
-          false,
-          "decl_doc"
-        ]
-      ]
-    },
-    {
-      "path": "SendovGap/Sanity.lean",
-      "source_sha256": "a2e642e1abe4834ae2e2ef495ae243a231c66db13d3b4a78551fa4a1249d72d8",
-      "source_lines": 684,
-      "reader_sha256": "a2e642e1abe4834ae2e2ef495ae243a231c66db13d3b4a78551fa4a1249d72d8",
-      "reader_lines": 684,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "95fe8542b2901c292bcd6eae8285f74896324976ee1d303213f85af9214f1825",
-      "dossier_code_sha256": "d15dac447aaa0e5088e618c25f7666749fb3c618fe28f553feb0cfe94696a5a1",
-      "dossier_doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
           41,
           false,
-          "mod_doc"
+          "decl_doc"
         ],
         [
-          217,
-          false,
-          "mod_doc"
-        ]
-      ]
-    },
-    {
-      "path": "SendovGap/Supporting.lean",
-      "source_sha256": "905708f6eb7c758311e96083d53a4015bc839bd379c22fec6c49a7bdadf97b3b",
-      "source_lines": 1436,
-      "reader_sha256": "905708f6eb7c758311e96083d53a4015bc839bd379c22fec6c49a7bdadf97b3b",
-      "reader_lines": 1436,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "bbf4032ae6578ae0a8d7964d06567ae666c77ea968cbe0ef05aca38a6ddb252c",
-      "dossier_code_sha256": "6405954b713b7d573de371dc741f18ccc86c37d6fa7ffe919dd3d55de217d1ad",
-      "dossier_doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
+          44,
           false,
           "decl_doc"
         ],
         [
-          43,
+          46,
           false,
           "decl_doc"
         ],
         [
-          59,
+          49,
           false,
           "decl_doc"
         ],
         [
-          90,
+          51,
           false,
           "decl_doc"
         ],
         [
-          146,
-          false,
-          "mod_doc"
-        ],
-        [
-          146,
+          53,
           false,
           "decl_doc"
         ],
         [
-          214,
-          false,
-          "mod_doc"
-        ],
-        [
-          227,
+          58,
           false,
           "decl_doc"
         ],
         [
-          359,
-          false,
-          "mod_doc"
-        ],
-        [
-          1079,
+          63,
           false,
           "decl_doc"
         ],
         [
-          1122,
+          68,
           false,
-          "mod_doc"
+          "decl_doc"
         ],
         [
-          1213,
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
           false,
           "decl_doc"
         ]
@@ -1644,7 +586,7 @@
       "source_lines": 1450,
       "reader_sha256": "3cd4faf726a5b08a107d0d6971568b3d314122daf2a15f37659d033663142e1a",
       "reader_lines": 1450,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "summary": "Comments edited after the audit; Lean code unchanged.",
       "dossier_sha256": "1692271e821d05f6f4255cc0b86209536b88796053a41d1101b703f56e8e6576",
       "dossier_code_sha256": "cc599573d6ee5a602042d78beb78adb83c46eb27cd201111e91cb75460a2638d",
       "dossier_doc_slots": [
@@ -1669,26 +611,26 @@
     },
     {
       "path": "SendovGap/fidelity.json",
-      "source_sha256": "121c2f61faf01f62913d3f035b938a858619cfe257815b46597887af90a991af",
-      "source_lines": 1118,
-      "reader_sha256": "34a5bb17c1f0ee19a9fdb8a3a5fea4501181a21310b38efc85975421753b680a",
-      "reader_lines": 1060,
+      "source_sha256": "8e98e0c8a59dadf17bc4d069e449939b94a48c344027933820f43d55a70f278c",
+      "source_lines": 1206,
+      "reader_sha256": "3d25b1d3a0c21c48614f18a6aada46d12421d5ab84a65b28e0a5def273d9c2a8",
+      "reader_lines": 1188,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "SendovGap/receipt.json",
-      "source_sha256": "dbdb9da0f51d640393fd377511e9ad2865e7253a0414a16e65facb32aa7da2d0",
-      "source_lines": 7403,
-      "reader_sha256": "6e28e8899c681d62dbbdc7f0ccb0aada14e48f37d482a6fc0c0a8f459b040169",
-      "reader_lines": 6839,
+      "source_sha256": "86473df01ca1c35ad823da16541de7aab8c6595aa31916ee03f2f9646cc5a621",
+      "source_lines": 7497,
+      "reader_sha256": "cc6f3409e1755d17f1f0e2da79e79bb563006f0e021d678cc77d7fadeeecda7c",
+      "reader_lines": 6888,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "30981f7d91468d3cfdd78c020b3690d5d18e8cd757a88f915d1fdaa8e0fd745b",
-      "source_lines": 407,
-      "reader_sha256": "f82e80bb6015c13715a0867a58ef696eac4f7969f81b8ed83a8344b9e9616440",
-      "reader_lines": 414,
+      "source_sha256": "dce0e22eda05b11d3447eeccd55fef65784e7108e9f131178dcde62a0ebd87cb",
+      "source_lines": 447,
+      "reader_sha256": "caa9ae4615b20e10e13f5d3d1041eea1cbe2cda046604d4e5909d062efffa4e1",
+      "reader_lines": 445,
       "summary": "standalone reader metadata export"
     },
     {

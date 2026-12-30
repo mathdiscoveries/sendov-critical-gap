@@ -7,7 +7,7 @@ module
 
 public import SendovGap.Basic
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # SendovGap.QuarticCert
@@ -26,7 +26,7 @@ namespace SendovGap
 
 /-! ## Scaled Integer Polynomial Engine (`SPoly`, Zero GCD) -/
 
-/-- A rational univariate polynomial represented as `num(x) / den` with `den > 0`. -/
+/-- A rational univariate polynomial represented as `num(x) / den`. The structure allows any integer `den`. The certificate checks test `den > 0`. `SPoly.eval_add` and `SPoly.eval_sub` require both input denominators to be positive. `SPoly.eval_ofRat` and `SPoly.eval_mul` have no positivity hypothesis. -/
 structure SPoly where
   num : List ℤ
   den : ℤ

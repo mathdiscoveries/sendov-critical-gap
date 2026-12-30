@@ -8,7 +8,7 @@ module
 public import SendovGap.Basic
 public import SendovGap.PackedHorner
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # SendovGap.CompanionAnalytic
@@ -23,8 +23,8 @@ reductions and pure-kernel certificate checker for Proposition 3.2 (`C24`):
   and box-counting conventions.
 - Even-`m` (exact polynomial integral) and odd-`m` (Cauchy–Schwarz) Polar channel
   contradiction lemmas.
-- Even-`(n - 2)` (exact polynomial integral) and odd-`(n - 2)` (`m_cap` secant
-  majorant `(u^2 + δ)^(3/2) ≤ u^3 + (3/2) u δ + M δ`) Origin channel contradiction lemmas.
+- Even-`(n - 2)` (exact polynomial integral) and odd-`(n - 2)` (`m_cap` secant majorant
+  `(u^2 + δ)^(3/2) ≤ u^3 + (3/2) u δ + M δ` for `u, M ≥ 0` and `0 ≤ δ ≤ M^2`) Origin channel contradiction lemmas.
 - Pure-kernel cut checker (`checkCut`), global side-condition checker (`checkGlobal`),
   partition checker (`checkPartition`), and assembly theorem `isValidSendovGapConst_of_cuts`.
 
@@ -84,7 +84,7 @@ def lEval {α : Type*} [Semiring α] : List α → α → α
   | [], _ => 0
   | c :: cs, t => c + t * lEval cs t
 
-/-- Weighted integer-cleared integral `L * ∫_0^1 t^d * (lEval xs t) dt` in any semiring. -/
+/-- The sum of `(L / (d + j + 1)) * xs[j]` over `j`, with natural-number quotients, in any semiring. Over `ℝ` it equals `L * ∫_0^1 t^d * (lEval xs t) dt` if every `d + j + 1` with `j < xs.length` divides `L`. -/
 def lIntWeighted {α : Type*} [Semiring α] (L : ℕ) : ℕ → List α → α
   | _, [] => 0
   | d, c :: cs => ((L / (d + 1) : ℕ) : α) * c + lIntWeighted L (d + 1) cs
@@ -1861,7 +1861,7 @@ def checkGlobal (n cNum cDen : ℕ) (b1 b2 b3 : List BoxSpec) : Bool :=
   checkBoxesCover (dpList n cNum cDen) 0 1 1 1 b2 &&
   checkBoxesCover (growList n cNum cDen) 0 1 1 1 b3
 
-/-- Check that a non-empty list of cuts tiles `[0, 1]` contiguously. -/
+/-- Check that the upper endpoint of each cut equals the lower endpoint of the next and that the last upper endpoint is `1`, with positive denominators in these comparisons. -/
 def checkPartitionChain : CutSpec → List CutSpec → Bool
   | cur, [] => (0 < cur.hiD) && (cur.hiN == cur.hiD)
   | cur, nxt :: rest =>
