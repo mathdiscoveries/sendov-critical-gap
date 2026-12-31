@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "paper_title": "Sendov Critical Gap: c_4 >= 31/100 & Refutation of Miller c_n >= 3/10",
+  "paper_title": "Bounds on the Sendov critical gap in degrees 4 and 30",
   "human_referee_status": "pending",
   "lean": {
     "enabled": true,
@@ -2174,12 +2174,12 @@
     {
       "claim_id": "C02",
       "decl": "SendovGap.quartic_sendov_gap_one_sixth",
-      "applicability": "unconditional",
+      "applicability": "instantiable",
       "assumptions_plain": "None: closed statement IsValidSendovGapConst 4 (1/6).",
-      "witness_status": "n/a",
-      "witness_decl": "",
+      "witness_status": "verified",
       "carrier_status": "n/a",
-      "carrier_witness_decl": ""
+      "carrier_witness_decl": "",
+      "witness_decl": "SendovGap.Sanity.quartic_sendov_gap_one_sixth_nonvacuous"
     },
     {
       "claim_id": "C03",
