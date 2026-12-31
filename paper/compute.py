@@ -20,7 +20,7 @@ The script reads the local files under `data/`, `trust-boundary.json` and
   `certificate/m1_verify.py`).
 
 Emitter records the quantities computed here. Section 1.3 reports the 90
-sanity theorems and 19 selected hypothesis witnesses directly from Sanity.lean
+sanity theorems and 20 selected hypothesis witnesses directly from Sanity.lean
 and trust-boundary.json, respectively.
 
 The 18 hashes in data/lean_inventory.json describe the archived snapshot in

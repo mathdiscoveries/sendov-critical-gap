@@ -45,9 +45,9 @@ Read by `compute.py`:
 - `data/m1_certs_4_20.json`: a copy; the path to the original draft is replaced by the path to the identical source in this repository. SHA-256 of the original: `038c1b232b327a8d1f634cbce655548dea461d066d4a7381b50003aac1b33fd5`; of this copy: `2007ad75f6722515b414205342fd8440fc6369984655453c242f96c9b8a58de1`.
 - `data/m1_aux_witnesses.json`: a copy; the path to the original draft is replaced by the path to the identical source in this repository. SHA-256 of the original: `4961b1c5f64ad091b532ec372d9b9deb9ec7a3dc9ccea8c37b434b317d7048be`; of this copy: `db95a53487ff285783a76b92b1a410e23a05262eea033c89dc685fded617cb31`.
 
-These files belong to the edition 2026-12-31-v14 of the paper.
+These files belong to the edition 2026-12-31-v15 of the paper.
 <!-- One edition, two numbers: readers count the editions that were published, the folder below is numbered by draft. -->
-<!-- edition folder 2026-12-31-v16 -->
+<!-- edition folder 2026-12-31-v17 -->
 
 ## Checksums
 
