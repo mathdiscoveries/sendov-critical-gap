@@ -45,7 +45,7 @@ is recorded in `SendovGap/receipt.json` while independent Palomar Comparator rep
   (`quartic_golden_identity`), and unconditional complex quartic lower bound `c_4 ≥ 31 / 100` (Theorem 1.3).
 - `SendovGap.MillerCert`: Zero-GCD Bareiss-scaled real-integer (`List ℤ`) and
   Gaussian-integer (`List (ℤ × ℤ)`) Marden–Schur–Cohn witness checkers and pure-kernel
-  `decide` certificates for all `11` exact `ℚ[i]` adversarial witnesses (Theorems 1.4–1.7).
+  `decide` certificates for all `11` exact `ℚ[i]` adversarial witnesses (Table 3).
 - `SendovGap.MillerRefutation`: Pure-kernel Marden–Schur–Cohn open-unit-disk theorem
   (`schurCohn_step_open_disk`), soundness bridges, all `11` certified upper bounds
   (`n ∈ {4, 5, 6, 8, 11, 12, 15, 20, 25, 30}` plus non-conjugate nonreal `n = 12`),

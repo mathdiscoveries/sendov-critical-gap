@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "discipline": "pure-math",
-  "sources_sha256": "f41646eef918bdc6560f3e9f470de3196a1143ab58ffc4a70777acce4230967b",
+  "sources_sha256": "4122cae5860bdb3d03ddf8e994b207ad793087ba2134b4b35cfddceec0cc1896",
   "scope": {
     "axiom_reports": 701,
     "specification_definitions": 26,
@@ -1184,5 +1184,6 @@
       "paper_claim": "C28",
       "statement": "At the fixed degree n, every eligible p,a and every complete factorization by z have a critical point with squared distance from a at most rootTwoVarianceSq z."
     }
-  ]
+  ],
+  "shipped_source_files": 18
 }

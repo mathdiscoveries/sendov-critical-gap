@@ -409,12 +409,12 @@
     },
     {
       "path": "SendovGap.lean",
-      "source_sha256": "319920296978440834bc0dbb8b6d2809bb592df099d9f392e2dce74abc4ccd7d",
+      "source_sha256": "7ae2ff181ca53b40ef53d15c0c4a634814cb36fc1ee9a3c54703f5089a539ec6",
       "source_lines": 82,
-      "reader_sha256": "319920296978440834bc0dbb8b6d2809bb592df099d9f392e2dce74abc4ccd7d",
+      "reader_sha256": "7ae2ff181ca53b40ef53d15c0c4a634814cb36fc1ee9a3c54703f5089a539ec6",
       "reader_lines": 82,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "bab8decccebc4827fcdbfd94bc17fdbdaa80c930771081a82aadc7798db95e45",
+      "dossier_sha256": "319920296978440834bc0dbb8b6d2809bb592df099d9f392e2dce74abc4ccd7d",
       "dossier_code_sha256": "c0c1cbbdc3f936484f6b5e618a7fc63ebead62b51a47abfebc6c937850bc6abc",
       "dossier_doc_slots": [
         [
@@ -424,6 +424,7 @@
         ]
       ],
       "dossier_sha256s": [
+        "319920296978440834bc0dbb8b6d2809bb592df099d9f392e2dce74abc4ccd7d",
         "bab8decccebc4827fcdbfd94bc17fdbdaa80c930771081a82aadc7798db95e45",
         "ffc322ac39b9f1fd638fe4d64687231e32157ae4b5260497902df8a5bf6fac46"
       ]
@@ -581,6 +582,270 @@
       ]
     },
     {
+      "path": "SendovGap/MillerCert.lean",
+      "source_sha256": "fbb8c2b051c354b5cca652bd68710e186edfa5a3382316f843a2647ef4d7f6df",
+      "source_lines": 509,
+      "reader_sha256": "fbb8c2b051c354b5cca652bd68710e186edfa5a3382316f843a2647ef4d7f6df",
+      "reader_lines": 509,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "6cab3ecc6be58df826f7c1a4d4cc284f4deea0dc2444adfa25c757df52fa06f1",
+      "dossier_code_sha256": "1d26556b708bbc29326c19a10e90862ca7f9826c342963b6ea79a11661941293",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "mod_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "SendovGap/MillerRefutation.lean",
+      "source_sha256": "d9a63eb3adee9872d51936b9ef0a47f9ecd2069720cfa5ac0f6e1c8991726b35",
+      "source_lines": 1455,
+      "reader_sha256": "d9a63eb3adee9872d51936b9ef0a47f9ecd2069720cfa5ac0f6e1c8991726b35",
+      "reader_lines": 1455,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "f9ec46d91fd54ee36170c3df9dd06d881342d151ae473de0de0e33e8b099251a",
+      "dossier_code_sha256": "572653ffefabab41528ceee6a7c81918780265b6c1686e2073e0ab2d27f7dc4e",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          436,
+          false,
+          "mod_doc"
+        ],
+        [
+          436,
+          false,
+          "decl_doc"
+        ],
+        [
+          726,
+          false,
+          "decl_doc"
+        ],
+        [
+          839,
+          false,
+          "mod_doc"
+        ],
+        [
+          839,
+          false,
+          "decl_doc"
+        ],
+        [
+          840,
+          false,
+          "decl_doc"
+        ],
+        [
+          1107,
+          false,
+          "decl_doc"
+        ],
+        [
+          1217,
+          false,
+          "mod_doc"
+        ],
+        [
+          1217,
+          false,
+          "decl_doc"
+        ],
+        [
+          1221,
+          false,
+          "decl_doc"
+        ],
+        [
+          1225,
+          false,
+          "decl_doc"
+        ],
+        [
+          1229,
+          false,
+          "decl_doc"
+        ],
+        [
+          1233,
+          false,
+          "decl_doc"
+        ],
+        [
+          1237,
+          false,
+          "decl_doc"
+        ],
+        [
+          1241,
+          false,
+          "decl_doc"
+        ],
+        [
+          1245,
+          false,
+          "decl_doc"
+        ],
+        [
+          1249,
+          false,
+          "decl_doc"
+        ],
+        [
+          1253,
+          false,
+          "decl_doc"
+        ],
+        [
+          1257,
+          false,
+          "decl_doc"
+        ],
+        [
+          1270,
+          false,
+          "mod_doc"
+        ],
+        [
+          1270,
+          false,
+          "decl_doc"
+        ],
+        [
+          1274,
+          false,
+          "decl_doc"
+        ],
+        [
+          1278,
+          false,
+          "decl_doc"
+        ],
+        [
+          1282,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "SendovGap/Verify.lean",
       "source_sha256": "3cd4faf726a5b08a107d0d6971568b3d314122daf2a15f37659d033663142e1a",
       "source_lines": 1450,
@@ -613,15 +878,15 @@
       "path": "SendovGap/fidelity.json",
       "source_sha256": "8e98e0c8a59dadf17bc4d069e449939b94a48c344027933820f43d55a70f278c",
       "source_lines": 1206,
-      "reader_sha256": "3d25b1d3a0c21c48614f18a6aada46d12421d5ab84a65b28e0a5def273d9c2a8",
-      "reader_lines": 1188,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "9c6369ff0928e0401b0bcd32ce79839c7c0feef503119e14cda86c70e7240320",
+      "reader_lines": 1189,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "SendovGap/receipt.json",
-      "source_sha256": "86473df01ca1c35ad823da16541de7aab8c6595aa31916ee03f2f9646cc5a621",
-      "source_lines": 7497,
-      "reader_sha256": "cc6f3409e1755d17f1f0e2da79e79bb563006f0e021d678cc77d7fadeeecda7c",
+      "source_sha256": "0db6cbd7305b0fd37961755168cc80fdd8e034d3720db60f29811d9a13855947",
+      "source_lines": 7511,
+      "reader_sha256": "cb4b89de813578893f7f87b62ff77a3b9776bcb7b0349853d9929abe1e77e6e7",
       "reader_lines": 6888,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
