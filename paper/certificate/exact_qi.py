@@ -304,7 +304,8 @@ def poly_from_roots(roots: list[GaussRat], lead: GaussRat = QI_ONE) -> PolyQi:
 
 
 def schur_cohn_open_disk(poly: PolyQi) -> tuple[bool, list[dict[str, str]]]:
-    """Certify iff all deg(poly) roots lie strictly inside |w| < 1.
+    """For nonzero poly, the first return value is True iff all roots lie
+    in |w| < 1. The zero polynomial gives False and a zero_polynomial trace.
 
     Uses the exact Marden-Schur-Cohn reduction:
       h^{(m)} has all m roots in |w| < 1
@@ -353,7 +354,9 @@ def schur_cohn_open_disk(poly: PolyQi) -> tuple[bool, list[dict[str, str]]]:
 
 
 def is_self_inversive(poly: PolyQi) -> bool:
-    """Return True iff poly^*(z) == omega * poly(z) with |omega|^2 == 1."""
+    """Return True iff poly is nonzero and poly^* == omega * poly
+    for some omega with |omega|^2 == 1.
+    """
     poly = poly_trim(poly)
     if not poly or qi_is_zero(poly[0]):
         return False
@@ -451,7 +454,10 @@ def certify_all_roots_outside_closed_disk(
     center: GaussRat,
     radius: Fraction,
 ) -> tuple[bool, list[dict[str, str]]]:
-    """Return True iff every root zeta of poly obeys |zeta - center| > R."""
+    """For nonzero poly and radius R > 0, the first return value is True
+    iff every root zeta satisfies |zeta - center| > R. A zero polynomial
+    or nonpositive radius gives False and an invalid_input trace.
+    """
     poly = poly_trim(poly)
     if poly_deg(poly) < 0 or radius <= 0:
         return (False, [{'reason': 'invalid_input'}])
@@ -471,7 +477,11 @@ def has_root_in_closed_disk(
     center: GaussRat,
     radius: Fraction,
 ) -> tuple[bool, list[dict[str, str]]]:
-    """Return True iff poly has at least one root in |zeta - center| <= R."""
+    """For nonzero poly and radius R > 0, the first return value is True
+    iff some root zeta satisfies |zeta - center| <= R. A zero polynomial
+    or nonpositive radius gives True by negation of the exterior test.
+    The invalid_input trace indicates that this certifies no root location.
+    """
     outside_all, trace = certify_all_roots_outside_closed_disk(
         poly, center, radius
     )
@@ -483,7 +493,10 @@ def certify_all_roots_outside_open_disk(
     center: GaussRat,
     radius: Fraction,
 ) -> tuple[bool, dict[str, object]]:
-    """Return True iff every root zeta of poly obeys |zeta - center| >= R."""
+    """For nonzero poly and radius R > 0, the first return value is True
+    iff every root zeta satisfies |zeta - center| >= R. A zero polynomial
+    or nonpositive radius gives False and an invalid_input diagnostic.
+    """
     poly = poly_trim(poly)
     if poly_deg(poly) < 0 or radius <= 0:
         return (False, {'reason': 'invalid_input'})
@@ -503,7 +516,11 @@ def has_root_in_open_disk(
     center: GaussRat,
     radius: Fraction,
 ) -> tuple[bool, dict[str, object]]:
-    """Return True iff poly has at least one root in |zeta - center| < R."""
+    """For nonzero poly and radius R > 0, the first return value is True
+    iff some root zeta satisfies |zeta - center| < R. A zero polynomial
+    or nonpositive radius gives True by negation of the exterior test.
+    The invalid_input diagnostic means this certifies no root location.
+    """
     outside_open, info = certify_all_roots_outside_open_disk(
         poly, center, radius
     )

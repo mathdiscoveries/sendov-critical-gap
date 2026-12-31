@@ -76,7 +76,7 @@ def dec6(value):
 
 
 def dec_ceil(value, digits=6):
-    """Round a non-negative Fraction upward (strict upper bound)."""
+    """Round a non-negative Fraction upward, leaving exact values at this precision unchanged."""
     scale = 10**digits
     scaled = Fraction(value) * scale
     q = math.floor(scaled) + (0 if scaled.denominator == 1 else 1)
@@ -86,7 +86,7 @@ def dec_ceil(value, digits=6):
 
 
 def dec_floor(value, digits=6):
-    """Round a non-negative Fraction downward (strict lower bound)."""
+    """Round a non-negative Fraction downward, leaving exact values at this precision unchanged."""
     scale = 10**digits
     q = math.floor(Fraction(value) * scale)
     if Fraction(q, scale) > value:
@@ -1732,7 +1732,7 @@ def main():
     certificate_section(em)
 
     # Cross-check against the archived quartic verifier receipt, including
-    # strict outward-upward rounding on every *_dec6 upper-bound field.
+    # upward rounding on every *_dec6 upper-bound field.
     eps_dec6 = Fraction(1, 10**6)
     t1 = qrec['theorem_1_cubic']
     for i, w in enumerate(t1['sharpness_witnesses']):

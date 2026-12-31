@@ -1,6 +1,6 @@
 {
  "schema": "sendov-lean-inventory-v1",
- "note": "Line counts (newline count), public declaration counts (declarations in axioms.out) and SHA-256 digests of the 18 SendovGap library modules verified in SendovGap/receipt.json.",
+ "note": "Line counts (newline count), public declaration counts (declarations in axioms.out) and SHA-256 digests of the 18 SendovGap library modules in the archived snapshot recorded in data/lean_receipt.json. The current verification hashes are in trust-boundary.json.",
  "files": [
   {
    "path": "SendovGap.lean",
