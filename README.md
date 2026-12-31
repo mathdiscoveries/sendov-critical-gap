@@ -1,4 +1,4 @@
-# Sendov Critical Gap: c_4 >= 31/100 & Refutation of Miller c_n >= 3/10
+# Bounds on the Sendov critical gap in degrees 4 and 30
 
 Lean 4 + Mathlib formalization (`SendovGap`, 701 explicitly queried declarations in `SendovGap/Verify.lean`, zero `sorry` in `Solution.lean` and the audited `SendovGap` implementation declarations outside the 46 intentional `Challenge.lean` specification placeholders, zero `native_decide`, standard axioms only) packaged for the Palomar Registry.
 

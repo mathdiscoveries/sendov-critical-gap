@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Sendov Critical Gap: c_4 >= 31/100 & Refutation of Miller c_n >= 3/10"
+  name: "Bounds on the Sendov critical gap in degrees 4 and 30"
   description: "For n>=2, let c_n be the largest c such that every complex degree-n polynomial with zeros in the closed unit disk and a zero a in [0,1] has a critical point within 1-c a(1-a) of a. We reprove c_3=1/3 (Rahman, Miller), prove c_4>=31/100 via Cohn's second inequality and 384 Bernstein certificates (certifying c_4 in [31/100,3077500/8630697]; Miller 2005 sharpens the upper endpoint to 1/3), and prove c_n>=1/n unconditionally on [0,1] for 5<=n<=20 without Borcea's variance hypothesis. Gaussian-rational witnesses give c_30<=7600/26477<3/10, refuting Miller's 2004 constant 3/10. For n>=3, the two-channel boundary threshold is <3/(2n) and Borcea's variance method caps at 1/n; for n>=4 and c<1/3, Cohn's inequality shows p(z)=(z+R-a)^n-R^n at R=1-c a(1-a) (coincident critical points at a-R) has a zero outside the closed unit disk for a sufficiently close to 1; for n>=6, a critical point lies within 1-1/2 a(1-a) of a when a<=k/(2n) (k>=1, 3^k<=n/2). Lean 4 checks 10 of 10 main and 28 of 30 numbered claims in full, C28 given Borcea's 2-variance bound, C30 cited from Miller 2005. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/sendov-critical-gap"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["30C15"]
 
 sources:
-  - title: "Sendov Critical Gap: c_4 >= 31/100 & Refutation of Miller c_n >= 3/10"
+  - title: "Bounds on the Sendov critical gap in degrees 4 and 30"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.24793723"
